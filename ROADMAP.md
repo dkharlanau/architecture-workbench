@@ -6,7 +6,7 @@ produce a concrete artifact. These are proposed, not completed items.
 
 | Priority | Investigation | Deliverable and acceptance evidence |
 |---|---|---|
-| P0 | Architecture Modeling | Same synthetic order process in C4, BPMN and ArchiMate; explain what each representation hides |
+| P0 | Architecture Modeling — model pack delivered | [Order-to-Cash model pack](reference-architectures/order-to-cash/README.md); next verify import/rendering in modelling tools and try the learner exercise |
 | P0 | Kafka vs RabbitMQ | Compare delivery, retention, routing, replay and operational ownership; demonstrate a use case in each |
 | P0 | Saga | Simulate failure after payment and stock reservation; show compensation and reconciliation |
 | P0 | Retry and circuit breaker | Measure requests and recovery under a fault; compare bounded retries with immediate retry |

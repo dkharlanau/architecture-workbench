@@ -14,6 +14,8 @@ cloud account, SAP installation, external packages or API key is required.
 python labs/order-confirmation/lab.py
 python -m unittest discover -s labs/order-confirmation -v
 python tools/check_catalog.py
+python tools/check_models.py
+python -m unittest discover -s tests -v
 ```
 
 ## Workbench
@@ -24,9 +26,9 @@ python tools/check_catalog.py
 | Patterns | [Idempotent consumer](patterns/idempotent-consumer.md), [Transactional outbox](patterns/transactional-outbox.md) |
 | Anti-pattern | [Blind retry](anti-patterns/blind-retry.md) |
 | Decisions | [Reliable integration](decision-playbooks/reliable-integration.md) |
-| Models | [Order confirmation architecture](reference-architectures/order-confirmation.md) |
-| Comparisons | [Synchronous calls vs asynchronous messages](technology-comparisons/sync-vs-async.md) |
-| AI review skill | [Distributed process review](skills/distributed-process-review/SKILL.md) |
+| Models | [Order confirmation architecture](reference-architectures/order-confirmation.md), [Order-to-Cash in C4, BPMN and ArchiMate](reference-architectures/order-to-cash/README.md) |
+| Comparisons | [Synchronous calls vs asynchronous messages](technology-comparisons/sync-vs-async.md), [C4 vs BPMN vs ArchiMate](technology-comparisons/architecture-notations.md) |
+| AI review skill | [Distributed process review](skills/distributed-process-review/SKILL.md), [Architecture model review](skills/architecture-model-review/SKILL.md) |
 | Roadmap | [Upcoming experiments](ROADMAP.md) |
 
 ## For agents
@@ -45,5 +47,5 @@ production implementation.
 5. Write a decision and explain it in two minutes.
 
 All examples use synthetic data. No customer systems or confidential project
-details are included. The initial version is an educational prototype, not a
+details are included. The workbench is an educational prototype, not a
 production framework.

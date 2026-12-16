@@ -1,0 +1,261 @@
+<?xml version='1.0' encoding='utf-8'?>
+<model xmlns="http://www.opengroup.org/xsd/archimate/3.0/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" identifier="model-otc">
+  <name>Order-to-Cash architecture</name>
+  <documentation>Synthetic B2B distribution example. Logical roles, processes, services and technology. Not a vendor implementation.</documentation>
+  <elements>
+    <element identifier="am-otc" xsi:type="BusinessProcess">
+      <name>Order-to-Cash</name>
+    </element>
+    <element identifier="am-sales" xsi:type="BusinessRole">
+      <name>Sales Operations</name>
+    </element>
+    <element identifier="am-warehouse" xsi:type="BusinessRole">
+      <name>Warehouse Operations</name>
+    </element>
+    <element identifier="am-finance" xsi:type="BusinessRole">
+      <name>Finance Operations</name>
+    </element>
+    <element identifier="am-portal" xsi:type="ApplicationComponent">
+      <name>Order portal</name>
+    </element>
+    <element identifier="am-erp" xsi:type="ApplicationComponent">
+      <name>ERP</name>
+    </element>
+    <element identifier="am-wms" xsi:type="ApplicationComponent">
+      <name>Warehouse system</name>
+    </element>
+    <element identifier="am-bank" xsi:type="ApplicationComponent">
+      <name>Bank feed</name>
+    </element>
+    <element identifier="am-intake-function" xsi:type="ApplicationFunction">
+      <name>Capture and review intake</name>
+    </element>
+    <element identifier="am-intake-service" xsi:type="ApplicationService">
+      <name>Order intake</name>
+    </element>
+    <element identifier="am-order-function" xsi:type="ApplicationFunction">
+      <name>Order and fulfilment coordination</name>
+    </element>
+    <element identifier="am-order-service" xsi:type="ApplicationService">
+      <name>Order processing</name>
+    </element>
+    <element identifier="am-warehouse-function" xsi:type="ApplicationFunction">
+      <name>Physical execution</name>
+    </element>
+    <element identifier="am-warehouse-service" xsi:type="ApplicationService">
+      <name>Fulfilment execution</name>
+    </element>
+    <element identifier="am-finance-function" xsi:type="ApplicationFunction">
+      <name>Billing and clearing</name>
+    </element>
+    <element identifier="am-finance-service" xsi:type="ApplicationService">
+      <name>Finance processing</name>
+    </element>
+    <element identifier="am-advice-function" xsi:type="ApplicationFunction">
+      <name>Provide payment evidence</name>
+    </element>
+    <element identifier="am-advice-service" xsi:type="ApplicationService">
+      <name>Payment advice</name>
+    </element>
+    <element identifier="am-capture" xsi:type="BusinessProcess">
+      <name>Capture order</name>
+    </element>
+    <element identifier="am-validate" xsi:type="BusinessProcess">
+      <name>Validate order</name>
+    </element>
+    <element identifier="am-review" xsi:type="BusinessProcess">
+      <name>Review held order</name>
+    </element>
+    <element identifier="am-create" xsi:type="BusinessProcess">
+      <name>Create sales order</name>
+    </element>
+    <element identifier="am-release" xsi:type="BusinessProcess">
+      <name>Release fulfilment</name>
+    </element>
+    <element identifier="am-ship" xsi:type="BusinessProcess">
+      <name>Confirm shipment</name>
+    </element>
+    <element identifier="am-invoice" xsi:type="BusinessProcess">
+      <name>Issue invoice</name>
+    </element>
+    <element identifier="am-advice" xsi:type="BusinessProcess">
+      <name>Payment advice received</name>
+    </element>
+    <element identifier="am-match" xsi:type="BusinessProcess">
+      <name>Match and clear payment</name>
+    </element>
+    <element identifier="am-investigate" xsi:type="BusinessProcess">
+      <name>Investigate payment</name>
+    </element>
+    <element identifier="am-runtime-node" xsi:type="Node">
+      <name>Portal hosting environment</name>
+    </element>
+    <element identifier="am-runtime-function" xsi:type="TechnologyFunction">
+      <name>Host portal runtime</name>
+    </element>
+    <element identifier="am-runtime-service" xsi:type="TechnologyService">
+      <name>Portal runtime</name>
+    </element>
+  </elements>
+  <relationships>
+    <relationship identifier="rel-1" xsi:type="Assignment" source="am-portal" target="am-intake-function" />
+    <relationship identifier="rel-2" xsi:type="Realization" source="am-intake-function" target="am-intake-service" />
+    <relationship identifier="rel-3" xsi:type="Assignment" source="am-erp" target="am-order-function" />
+    <relationship identifier="rel-4" xsi:type="Realization" source="am-order-function" target="am-order-service" />
+    <relationship identifier="rel-5" xsi:type="Assignment" source="am-wms" target="am-warehouse-function" />
+    <relationship identifier="rel-6" xsi:type="Realization" source="am-warehouse-function" target="am-warehouse-service" />
+    <relationship identifier="rel-7" xsi:type="Assignment" source="am-erp" target="am-finance-function" />
+    <relationship identifier="rel-8" xsi:type="Realization" source="am-finance-function" target="am-finance-service" />
+    <relationship identifier="rel-9" xsi:type="Assignment" source="am-bank" target="am-advice-function" />
+    <relationship identifier="rel-10" xsi:type="Realization" source="am-advice-function" target="am-advice-service" />
+    <relationship identifier="rel-11" xsi:type="Composition" source="am-otc" target="am-capture" />
+    <relationship identifier="rel-12" xsi:type="Assignment" source="am-sales" target="am-capture" />
+    <relationship identifier="rel-13" xsi:type="Serving" source="am-intake-service" target="am-capture" />
+    <relationship identifier="rel-14" xsi:type="Composition" source="am-otc" target="am-validate" />
+    <relationship identifier="rel-15" xsi:type="Assignment" source="am-sales" target="am-validate" />
+    <relationship identifier="rel-16" xsi:type="Serving" source="am-order-service" target="am-validate" />
+    <relationship identifier="rel-17" xsi:type="Composition" source="am-otc" target="am-review" />
+    <relationship identifier="rel-18" xsi:type="Assignment" source="am-sales" target="am-review" />
+    <relationship identifier="rel-19" xsi:type="Serving" source="am-intake-service" target="am-review" />
+    <relationship identifier="rel-20" xsi:type="Composition" source="am-otc" target="am-create" />
+    <relationship identifier="rel-21" xsi:type="Assignment" source="am-sales" target="am-create" />
+    <relationship identifier="rel-22" xsi:type="Serving" source="am-order-service" target="am-create" />
+    <relationship identifier="rel-23" xsi:type="Composition" source="am-otc" target="am-release" />
+    <relationship identifier="rel-24" xsi:type="Assignment" source="am-warehouse" target="am-release" />
+    <relationship identifier="rel-25" xsi:type="Serving" source="am-order-service" target="am-release" />
+    <relationship identifier="rel-26" xsi:type="Composition" source="am-otc" target="am-ship" />
+    <relationship identifier="rel-27" xsi:type="Assignment" source="am-warehouse" target="am-ship" />
+    <relationship identifier="rel-28" xsi:type="Serving" source="am-warehouse-service" target="am-ship" />
+    <relationship identifier="rel-29" xsi:type="Composition" source="am-otc" target="am-invoice" />
+    <relationship identifier="rel-30" xsi:type="Assignment" source="am-finance" target="am-invoice" />
+    <relationship identifier="rel-31" xsi:type="Serving" source="am-finance-service" target="am-invoice" />
+    <relationship identifier="rel-32" xsi:type="Composition" source="am-otc" target="am-advice" />
+    <relationship identifier="rel-33" xsi:type="Assignment" source="am-finance" target="am-advice" />
+    <relationship identifier="rel-34" xsi:type="Serving" source="am-advice-service" target="am-advice" />
+    <relationship identifier="rel-35" xsi:type="Composition" source="am-otc" target="am-match" />
+    <relationship identifier="rel-36" xsi:type="Assignment" source="am-finance" target="am-match" />
+    <relationship identifier="rel-37" xsi:type="Serving" source="am-finance-service" target="am-match" />
+    <relationship identifier="rel-38" xsi:type="Composition" source="am-otc" target="am-investigate" />
+    <relationship identifier="rel-39" xsi:type="Assignment" source="am-finance" target="am-investigate" />
+    <relationship identifier="rel-40" xsi:type="Serving" source="am-finance-service" target="am-investigate" />
+    <relationship identifier="rel-41" xsi:type="Assignment" source="am-runtime-node" target="am-runtime-function" />
+    <relationship identifier="rel-42" xsi:type="Realization" source="am-runtime-function" target="am-runtime-service" />
+    <relationship identifier="rel-43" xsi:type="Serving" source="am-runtime-service" target="am-portal" />
+  </relationships>
+  <views>
+    <diagrams>
+      <view identifier="view-lane-sales" xsi:type="Diagram">
+        <name>Sales Operations support</name>
+        <node identifier="view-lane-sales-am-sales" xsi:type="Element" elementRef="am-sales" x="330" y="25" w="180" h="65" />
+        <node identifier="view-lane-sales-am-capture" xsi:type="Element" elementRef="am-capture" x="30" y="150" w="175" h="70" />
+        <node identifier="view-lane-sales-am-validate" xsi:type="Element" elementRef="am-validate" x="240" y="150" w="175" h="70" />
+        <node identifier="view-lane-sales-am-review" xsi:type="Element" elementRef="am-review" x="450" y="150" w="175" h="70" />
+        <node identifier="view-lane-sales-am-create" xsi:type="Element" elementRef="am-create" x="660" y="150" w="175" h="70" />
+        <node identifier="view-lane-sales-am-intake-service" xsi:type="Element" elementRef="am-intake-service" x="122" y="285" w="175" h="70" />
+        <node identifier="view-lane-sales-am-intake-function" xsi:type="Element" elementRef="am-intake-function" x="122" y="405" w="175" h="70" />
+        <node identifier="view-lane-sales-am-order-service" xsi:type="Element" elementRef="am-order-service" x="542" y="285" w="175" h="70" />
+        <node identifier="view-lane-sales-am-order-function" xsi:type="Element" elementRef="am-order-function" x="542" y="405" w="175" h="70" />
+        <node identifier="view-lane-sales-am-portal" xsi:type="Element" elementRef="am-portal" x="122" y="530" w="175" h="70" />
+        <node identifier="view-lane-sales-am-erp" xsi:type="Element" elementRef="am-erp" x="542" y="530" w="175" h="70" />
+        <connection identifier="view-lane-sales-rel-1" xsi:type="Relationship" relationshipRef="rel-1" source="view-lane-sales-am-portal" target="view-lane-sales-am-intake-function" />
+        <connection identifier="view-lane-sales-rel-2" xsi:type="Relationship" relationshipRef="rel-2" source="view-lane-sales-am-intake-function" target="view-lane-sales-am-intake-service" />
+        <connection identifier="view-lane-sales-rel-3" xsi:type="Relationship" relationshipRef="rel-3" source="view-lane-sales-am-erp" target="view-lane-sales-am-order-function" />
+        <connection identifier="view-lane-sales-rel-4" xsi:type="Relationship" relationshipRef="rel-4" source="view-lane-sales-am-order-function" target="view-lane-sales-am-order-service" />
+        <connection identifier="view-lane-sales-rel-12" xsi:type="Relationship" relationshipRef="rel-12" source="view-lane-sales-am-sales" target="view-lane-sales-am-capture" />
+        <connection identifier="view-lane-sales-rel-13" xsi:type="Relationship" relationshipRef="rel-13" source="view-lane-sales-am-intake-service" target="view-lane-sales-am-capture" />
+        <connection identifier="view-lane-sales-rel-15" xsi:type="Relationship" relationshipRef="rel-15" source="view-lane-sales-am-sales" target="view-lane-sales-am-validate" />
+        <connection identifier="view-lane-sales-rel-16" xsi:type="Relationship" relationshipRef="rel-16" source="view-lane-sales-am-order-service" target="view-lane-sales-am-validate" />
+        <connection identifier="view-lane-sales-rel-18" xsi:type="Relationship" relationshipRef="rel-18" source="view-lane-sales-am-sales" target="view-lane-sales-am-review" />
+        <connection identifier="view-lane-sales-rel-19" xsi:type="Relationship" relationshipRef="rel-19" source="view-lane-sales-am-intake-service" target="view-lane-sales-am-review" />
+        <connection identifier="view-lane-sales-rel-21" xsi:type="Relationship" relationshipRef="rel-21" source="view-lane-sales-am-sales" target="view-lane-sales-am-create" />
+        <connection identifier="view-lane-sales-rel-22" xsi:type="Relationship" relationshipRef="rel-22" source="view-lane-sales-am-order-service" target="view-lane-sales-am-create" />
+      </view>
+      <view identifier="view-lane-warehouse" xsi:type="Diagram">
+        <name>Warehouse Operations support</name>
+        <node identifier="view-lane-warehouse-am-warehouse" xsi:type="Element" elementRef="am-warehouse" x="230" y="25" w="180" h="65" />
+        <node identifier="view-lane-warehouse-am-release" xsi:type="Element" elementRef="am-release" x="30" y="150" w="175" h="70" />
+        <node identifier="view-lane-warehouse-am-ship" xsi:type="Element" elementRef="am-ship" x="240" y="150" w="175" h="70" />
+        <node identifier="view-lane-warehouse-am-order-service" xsi:type="Element" elementRef="am-order-service" x="72" y="285" w="175" h="70" />
+        <node identifier="view-lane-warehouse-am-order-function" xsi:type="Element" elementRef="am-order-function" x="72" y="405" w="175" h="70" />
+        <node identifier="view-lane-warehouse-am-warehouse-service" xsi:type="Element" elementRef="am-warehouse-service" x="392" y="285" w="175" h="70" />
+        <node identifier="view-lane-warehouse-am-warehouse-function" xsi:type="Element" elementRef="am-warehouse-function" x="392" y="405" w="175" h="70" />
+        <node identifier="view-lane-warehouse-am-erp" xsi:type="Element" elementRef="am-erp" x="72" y="530" w="175" h="70" />
+        <node identifier="view-lane-warehouse-am-wms" xsi:type="Element" elementRef="am-wms" x="392" y="530" w="175" h="70" />
+        <connection identifier="view-lane-warehouse-rel-3" xsi:type="Relationship" relationshipRef="rel-3" source="view-lane-warehouse-am-erp" target="view-lane-warehouse-am-order-function" />
+        <connection identifier="view-lane-warehouse-rel-4" xsi:type="Relationship" relationshipRef="rel-4" source="view-lane-warehouse-am-order-function" target="view-lane-warehouse-am-order-service" />
+        <connection identifier="view-lane-warehouse-rel-5" xsi:type="Relationship" relationshipRef="rel-5" source="view-lane-warehouse-am-wms" target="view-lane-warehouse-am-warehouse-function" />
+        <connection identifier="view-lane-warehouse-rel-6" xsi:type="Relationship" relationshipRef="rel-6" source="view-lane-warehouse-am-warehouse-function" target="view-lane-warehouse-am-warehouse-service" />
+        <connection identifier="view-lane-warehouse-rel-24" xsi:type="Relationship" relationshipRef="rel-24" source="view-lane-warehouse-am-warehouse" target="view-lane-warehouse-am-release" />
+        <connection identifier="view-lane-warehouse-rel-25" xsi:type="Relationship" relationshipRef="rel-25" source="view-lane-warehouse-am-order-service" target="view-lane-warehouse-am-release" />
+        <connection identifier="view-lane-warehouse-rel-27" xsi:type="Relationship" relationshipRef="rel-27" source="view-lane-warehouse-am-warehouse" target="view-lane-warehouse-am-ship" />
+        <connection identifier="view-lane-warehouse-rel-28" xsi:type="Relationship" relationshipRef="rel-28" source="view-lane-warehouse-am-warehouse-service" target="view-lane-warehouse-am-ship" />
+      </view>
+      <view identifier="view-lane-finance" xsi:type="Diagram">
+        <name>Finance Operations support</name>
+        <node identifier="view-lane-finance-am-finance" xsi:type="Element" elementRef="am-finance" x="330" y="25" w="180" h="65" />
+        <node identifier="view-lane-finance-am-invoice" xsi:type="Element" elementRef="am-invoice" x="30" y="150" w="175" h="70" />
+        <node identifier="view-lane-finance-am-advice" xsi:type="Element" elementRef="am-advice" x="240" y="150" w="175" h="70" />
+        <node identifier="view-lane-finance-am-match" xsi:type="Element" elementRef="am-match" x="450" y="150" w="175" h="70" />
+        <node identifier="view-lane-finance-am-investigate" xsi:type="Element" elementRef="am-investigate" x="660" y="150" w="175" h="70" />
+        <node identifier="view-lane-finance-am-finance-service" xsi:type="Element" elementRef="am-finance-service" x="122" y="285" w="175" h="70" />
+        <node identifier="view-lane-finance-am-finance-function" xsi:type="Element" elementRef="am-finance-function" x="122" y="405" w="175" h="70" />
+        <node identifier="view-lane-finance-am-advice-service" xsi:type="Element" elementRef="am-advice-service" x="542" y="285" w="175" h="70" />
+        <node identifier="view-lane-finance-am-advice-function" xsi:type="Element" elementRef="am-advice-function" x="542" y="405" w="175" h="70" />
+        <node identifier="view-lane-finance-am-erp" xsi:type="Element" elementRef="am-erp" x="122" y="530" w="175" h="70" />
+        <node identifier="view-lane-finance-am-bank" xsi:type="Element" elementRef="am-bank" x="542" y="530" w="175" h="70" />
+        <connection identifier="view-lane-finance-rel-7" xsi:type="Relationship" relationshipRef="rel-7" source="view-lane-finance-am-erp" target="view-lane-finance-am-finance-function" />
+        <connection identifier="view-lane-finance-rel-8" xsi:type="Relationship" relationshipRef="rel-8" source="view-lane-finance-am-finance-function" target="view-lane-finance-am-finance-service" />
+        <connection identifier="view-lane-finance-rel-9" xsi:type="Relationship" relationshipRef="rel-9" source="view-lane-finance-am-bank" target="view-lane-finance-am-advice-function" />
+        <connection identifier="view-lane-finance-rel-10" xsi:type="Relationship" relationshipRef="rel-10" source="view-lane-finance-am-advice-function" target="view-lane-finance-am-advice-service" />
+        <connection identifier="view-lane-finance-rel-30" xsi:type="Relationship" relationshipRef="rel-30" source="view-lane-finance-am-finance" target="view-lane-finance-am-invoice" />
+        <connection identifier="view-lane-finance-rel-31" xsi:type="Relationship" relationshipRef="rel-31" source="view-lane-finance-am-finance-service" target="view-lane-finance-am-invoice" />
+        <connection identifier="view-lane-finance-rel-33" xsi:type="Relationship" relationshipRef="rel-33" source="view-lane-finance-am-finance" target="view-lane-finance-am-advice" />
+        <connection identifier="view-lane-finance-rel-34" xsi:type="Relationship" relationshipRef="rel-34" source="view-lane-finance-am-advice-service" target="view-lane-finance-am-advice" />
+        <connection identifier="view-lane-finance-rel-36" xsi:type="Relationship" relationshipRef="rel-36" source="view-lane-finance-am-finance" target="view-lane-finance-am-match" />
+        <connection identifier="view-lane-finance-rel-37" xsi:type="Relationship" relationshipRef="rel-37" source="view-lane-finance-am-finance-service" target="view-lane-finance-am-match" />
+        <connection identifier="view-lane-finance-rel-39" xsi:type="Relationship" relationshipRef="rel-39" source="view-lane-finance-am-finance" target="view-lane-finance-am-investigate" />
+        <connection identifier="view-lane-finance-rel-40" xsi:type="Relationship" relationshipRef="rel-40" source="view-lane-finance-am-finance-service" target="view-lane-finance-am-investigate" />
+      </view>
+      <view identifier="view-tech" xsi:type="Diagram">
+        <name>Portal technology dependency</name>
+        <node identifier="view-tech-am-capture" xsi:type="Element" elementRef="am-capture" x="180" y="35" w="180" h="65" />
+        <node identifier="view-tech-am-intake-service" xsi:type="Element" elementRef="am-intake-service" x="180" y="140" w="180" h="65" />
+        <node identifier="view-tech-am-intake-function" xsi:type="Element" elementRef="am-intake-function" x="180" y="245" w="180" h="65" />
+        <node identifier="view-tech-am-portal" xsi:type="Element" elementRef="am-portal" x="180" y="350" w="180" h="65" />
+        <node identifier="view-tech-am-runtime-service" xsi:type="Element" elementRef="am-runtime-service" x="180" y="455" w="180" h="65" />
+        <node identifier="view-tech-am-runtime-function" xsi:type="Element" elementRef="am-runtime-function" x="180" y="560" w="180" h="65" />
+        <node identifier="view-tech-am-runtime-node" xsi:type="Element" elementRef="am-runtime-node" x="180" y="665" w="180" h="65" />
+        <connection identifier="view-tech-rel-1" xsi:type="Relationship" relationshipRef="rel-1" source="view-tech-am-portal" target="view-tech-am-intake-function" />
+        <connection identifier="view-tech-rel-2" xsi:type="Relationship" relationshipRef="rel-2" source="view-tech-am-intake-function" target="view-tech-am-intake-service" />
+        <connection identifier="view-tech-rel-13" xsi:type="Relationship" relationshipRef="rel-13" source="view-tech-am-intake-service" target="view-tech-am-capture" />
+        <connection identifier="view-tech-rel-41" xsi:type="Relationship" relationshipRef="rel-41" source="view-tech-am-runtime-node" target="view-tech-am-runtime-function" />
+        <connection identifier="view-tech-rel-42" xsi:type="Relationship" relationshipRef="rel-42" source="view-tech-am-runtime-function" target="view-tech-am-runtime-service" />
+        <connection identifier="view-tech-rel-43" xsi:type="Relationship" relationshipRef="rel-43" source="view-tech-am-runtime-service" target="view-tech-am-portal" />
+      </view>
+      <view identifier="view-scope" xsi:type="Diagram">
+        <name>Order-to-Cash process decomposition</name>
+        <node identifier="view-scope-am-otc" xsi:type="Element" elementRef="am-otc" x="470" y="30" w="200" h="60" />
+        <node identifier="view-scope-am-capture" xsi:type="Element" elementRef="am-capture" x="30" y="170" w="185" h="65" />
+        <node identifier="view-scope-am-validate" xsi:type="Element" elementRef="am-validate" x="250" y="170" w="185" h="65" />
+        <node identifier="view-scope-am-review" xsi:type="Element" elementRef="am-review" x="470" y="170" w="185" h="65" />
+        <node identifier="view-scope-am-create" xsi:type="Element" elementRef="am-create" x="690" y="170" w="185" h="65" />
+        <node identifier="view-scope-am-release" xsi:type="Element" elementRef="am-release" x="910" y="170" w="185" h="65" />
+        <node identifier="view-scope-am-ship" xsi:type="Element" elementRef="am-ship" x="30" y="290" w="185" h="65" />
+        <node identifier="view-scope-am-invoice" xsi:type="Element" elementRef="am-invoice" x="250" y="290" w="185" h="65" />
+        <node identifier="view-scope-am-advice" xsi:type="Element" elementRef="am-advice" x="470" y="290" w="185" h="65" />
+        <node identifier="view-scope-am-match" xsi:type="Element" elementRef="am-match" x="690" y="290" w="185" h="65" />
+        <node identifier="view-scope-am-investigate" xsi:type="Element" elementRef="am-investigate" x="910" y="290" w="185" h="65" />
+        <connection identifier="view-scope-rel-11" xsi:type="Relationship" relationshipRef="rel-11" source="view-scope-am-otc" target="view-scope-am-capture" />
+        <connection identifier="view-scope-rel-14" xsi:type="Relationship" relationshipRef="rel-14" source="view-scope-am-otc" target="view-scope-am-validate" />
+        <connection identifier="view-scope-rel-17" xsi:type="Relationship" relationshipRef="rel-17" source="view-scope-am-otc" target="view-scope-am-review" />
+        <connection identifier="view-scope-rel-20" xsi:type="Relationship" relationshipRef="rel-20" source="view-scope-am-otc" target="view-scope-am-create" />
+        <connection identifier="view-scope-rel-23" xsi:type="Relationship" relationshipRef="rel-23" source="view-scope-am-otc" target="view-scope-am-release" />
+        <connection identifier="view-scope-rel-26" xsi:type="Relationship" relationshipRef="rel-26" source="view-scope-am-otc" target="view-scope-am-ship" />
+        <connection identifier="view-scope-rel-29" xsi:type="Relationship" relationshipRef="rel-29" source="view-scope-am-otc" target="view-scope-am-invoice" />
+        <connection identifier="view-scope-rel-32" xsi:type="Relationship" relationshipRef="rel-32" source="view-scope-am-otc" target="view-scope-am-advice" />
+        <connection identifier="view-scope-rel-35" xsi:type="Relationship" relationshipRef="rel-35" source="view-scope-am-otc" target="view-scope-am-match" />
+        <connection identifier="view-scope-rel-38" xsi:type="Relationship" relationshipRef="rel-38" source="view-scope-am-otc" target="view-scope-am-investigate" />
+      </view>
+    </diagrams>
+  </views>
+</model>

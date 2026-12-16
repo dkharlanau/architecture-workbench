@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "artifacts": [
     {
       "id": "LAB-001",
@@ -87,6 +87,41 @@
       "related": [
         "DEC-001",
         "LAB-001"
+      ]
+    },
+    {
+      "id": "ARCH-002",
+      "type": "model",
+      "path": "reference-architectures/order-to-cash/README.md",
+      "maturity": "locally-checked",
+      "business_symptom": "Conflicting process, application and architecture models",
+      "related": [
+        "CMP-002",
+        "SKILL-002",
+        "ARCH-001"
+      ]
+    },
+    {
+      "id": "CMP-002",
+      "type": "comparison",
+      "path": "technology-comparisons/architecture-notations.md",
+      "maturity": "source-informed",
+      "business_symptom": "Choose architecture modelling notation for a decision",
+      "related": [
+        "ARCH-002",
+        "SKILL-002"
+      ]
+    },
+    {
+      "id": "SKILL-002",
+      "type": "skill",
+      "path": "skills/architecture-model-review/SKILL.md",
+      "maturity": "proposed",
+      "business_symptom": "Find contradictions across architecture viewpoints",
+      "related": [
+        "ARCH-002",
+        "CMP-002",
+        "SKILL-001"
       ]
     }
   ]

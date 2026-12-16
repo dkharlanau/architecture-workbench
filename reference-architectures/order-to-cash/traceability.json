@@ -1,0 +1,32 @@
+{
+  "scenario": "synthetic-b2b-order-to-cash",
+  "scope": "Order receipt to cash clearance or controlled exception handover",
+  "systems": {
+    "portal": "am-portal",
+    "erp": "am-erp",
+    "wms": "am-wms",
+    "bank": "am-bank"
+  },
+  "roles": {
+    "lane-sales": {"c4": "sales", "archimate": "am-sales"},
+    "lane-warehouse": {"c4": "warehouse", "archimate": "am-warehouse"},
+    "lane-finance": {"c4": "finance", "archimate": "am-finance"}
+  },
+  "steps": [
+    {"bpmn": "b-capture", "archimate": "am-capture", "lane": "lane-sales", "system": "portal", "service": "am-intake-service"},
+    {"bpmn": "b-validate", "archimate": "am-validate", "lane": "lane-sales", "system": "erp", "service": "am-order-service"},
+    {"bpmn": "b-review", "archimate": "am-review", "lane": "lane-sales", "system": "portal", "service": "am-intake-service"},
+    {"bpmn": "b-create", "archimate": "am-create", "lane": "lane-sales", "system": "erp", "service": "am-order-service"},
+    {"bpmn": "b-release", "archimate": "am-release", "lane": "lane-warehouse", "system": "erp", "service": "am-order-service"},
+    {"bpmn": "b-ship", "archimate": "am-ship", "lane": "lane-warehouse", "system": "wms", "service": "am-warehouse-service"},
+    {"bpmn": "b-invoice", "archimate": "am-invoice", "lane": "lane-finance", "system": "erp", "service": "am-finance-service"},
+    {"bpmn": "b-advice", "archimate": "am-advice", "lane": "lane-finance", "system": "bank", "service": "am-advice-service"},
+    {"bpmn": "b-match", "archimate": "am-match", "lane": "lane-finance", "system": "erp", "service": "am-finance-service"},
+    {"bpmn": "b-investigate", "archimate": "am-investigate", "lane": "lane-finance", "system": "erp", "service": "am-finance-service"}
+  ],
+  "outcomes": [
+    {"bpmn": "b-hold", "classification": "exception-handover", "owner": "lane-sales"},
+    {"bpmn": "b-cash", "classification": "cash-cleared", "owner": "lane-finance"},
+    {"bpmn": "b-exception", "classification": "exception-handover", "owner": "lane-finance"}
+  ]
+}

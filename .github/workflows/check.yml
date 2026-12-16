@@ -14,3 +14,5 @@ jobs:
           python-version: '3.11'
       - run: python tools/check_catalog.py
       - run: python -m unittest discover -s labs/order-confirmation -v
+      - run: python tools/check_models.py
+      - run: python -m unittest discover -s tests -v
