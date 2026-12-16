@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "version": "0.1.0",
+  "artifacts": [
+    {
+      "id": "LAB-001",
+      "type": "lab",
+      "path": "labs/order-confirmation/README.md",
+      "maturity": "tested",
+      "business_symptom": "Lost confirmation after order commit",
+      "related": [
+        "PAT-001",
+        "PAT-002",
+        "ARCH-001"
+      ]
+    },
+    {
+      "id": "PAT-001",
+      "type": "pattern",
+      "path": "patterns/transactional-outbox.md",
+      "maturity": "demonstrated",
+      "business_symptom": "Lost message after business commit",
+      "related": [
+        "LAB-001",
+        "PAT-002"
+      ]
+    },
+    {
+      "id": "PAT-002",
+      "type": "pattern",
+      "path": "patterns/idempotent-consumer.md",
+      "maturity": "demonstrated",
+      "business_symptom": "Repeated delivery or request",
+      "related": [
+        "LAB-001",
+        "ANTI-001"
+      ]
+    },
+    {
+      "id": "ANTI-001",
+      "type": "anti-pattern",
+      "path": "anti-patterns/blind-retry.md",
+      "maturity": "source-informed",
+      "business_symptom": "Timeout with unknown outcome",
+      "related": [
+        "PAT-002"
+      ]
+    },
+    {
+      "id": "DEC-001",
+      "type": "decision-guide",
+      "path": "decision-playbooks/reliable-integration.md",
+      "maturity": "proposed",
+      "business_symptom": "Choose integration and recovery design",
+      "related": [
+        "CMP-001",
+        "PAT-001",
+        "PAT-002"
+      ]
+    },
+    {
+      "id": "ARCH-001",
+      "type": "model",
+      "path": "reference-architectures/order-confirmation.md",
+      "maturity": "conceptual",
+      "business_symptom": "Model independent commits and relay",
+      "related": [
+        "LAB-001"
+      ]
+    },
+    {
+      "id": "CMP-001",
+      "type": "comparison",
+      "path": "technology-comparisons/sync-vs-async.md",
+      "maturity": "source-informed",
+      "business_symptom": "Choose synchronization approach",
+      "related": [
+        "DEC-001"
+      ]
+    },
+    {
+      "id": "SKILL-001",
+      "type": "skill",
+      "path": "skills/distributed-process-review/SKILL.md",
+      "maturity": "proposed",
+      "business_symptom": "Review cross-system process failures",
+      "related": [
+        "DEC-001",
+        "LAB-001"
+      ]
+    }
+  ]
+}
