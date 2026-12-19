@@ -19,3 +19,10 @@ produce a concrete artifact. These are proposed, not completed items.
 
 For each investigation deliver a one-page explanation, a model or reproducible
 tool, decision criteria, evidence and a short learner exercise.
+
+## Technology practice track
+
+- P0: local API lab, Bruno and Postman collections, OpenAPI contract and executed checks.
+- P0: Kafka runnable customer replication demo with replay and duplicate handling.
+- P1: HiveMQ MQTT telemetry demo with reconnect and QoS exercises.
+- P1: validate local Apple Silicon compatibility and record learner outcomes.
