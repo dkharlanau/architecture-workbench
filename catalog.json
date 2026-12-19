@@ -123,6 +123,16 @@
         "CMP-002",
         "SKILL-001"
       ]
+    },
+    {
+      "id": "LAB-002",
+      "type": "lab",
+      "path": "labs/technology-api/README.md",
+      "maturity": "proposed",
+      "business_symptom": "Need to practice API requests against a reproducible local service",
+      "related": [
+        "LAB-001"
+      ]
     }
   ]
 }

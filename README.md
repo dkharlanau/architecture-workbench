@@ -49,3 +49,7 @@ production implementation.
 All examples use synthetic data. No customer systems or confidential project
 details are included. The workbench is an educational prototype, not a
 production framework.
+
+## Hands-on technology engineering
+
+Start with the [technology learning path](technologies/README.md), [local API lab](labs/technology-api/README.md), [technology radar](radar/README.md) and [Factory workflow](factory/README.md). The goal is personal operational competence and reusable demos, not a catalog of definitions.
