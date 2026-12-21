@@ -57,3 +57,32 @@ payment need their own idempotency or reconciliation mechanism.
 Related: [outbox](../../patterns/transactional-outbox.md),
 [idempotency](../../patterns/idempotent-consumer.md),
 [architecture model](../../reference-architectures/order-confirmation.md).
+
+## What survives a restart?
+
+The [alert exercise](ALERTS.md) repeats the delay with a process restart
+at minute four. Compare a clock in memory, a saved first observation and
+a timestamp saved with the order. Run `python3 tools/workbench.py demo alerts`
+to see when each alert opens.
+
+## Two-minute demo · Who notices the delay?
+
+Run `python3 labs/order-confirmation/overdue.py`. The clock uses simulated
+minutes. A person can read the pending list, but only when they remember to
+look. A small watch compares each ID with the time it first saw that ID.
+
+| Minute | What the audience sees | Question to ask |
+|---|---|---|
+| 0–4 | One order finishes quickly. A second waits for the relay. | Which order needs attention? |
+| 5 | One alert opens for Order operations. | Does this prove the receiver has no record? |
+| 6 | The receiver saves a confirmation but the reply is lost. The alert stays open. | Is it safe to send another email? |
+| 7 | A repeated delivery finds the same record. The alert clears. | What should the operator verify? |
+
+The operator should check the receiver by ID before taking further action.
+The signal measures pending delivery from the first observation. A missing
+reply can keep the signal open even after a successful write. The simulation
+ends with two orders, two confirmations and no pending work.
+
+Five minutes is a teaching choice. The watch stores its clock in memory.
+A restart loses the first observation. It cannot measure time before it
+first saw the order. No alert is sent to a real person.

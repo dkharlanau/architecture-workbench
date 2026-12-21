@@ -1,0 +1,4 @@
+interface:
+  display_name: "Workbench Demo"
+  short_description: "Rehearse a demo with recorded lab results"
+  default_prompt: "Use $workbench-demo to prepare a three-minute warehouse demo."

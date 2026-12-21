@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_OTC" targetNamespace="urn:workbench:order-to-cash">
+  <bpmn:message id="Message_PaymentAdvice" name="Payment advice" />
+  <bpmn:process id="Process_OTC" name="Order-to-Cash" isExecutable="false">
+    <bpmn:laneSet id="Lanes_OTC">
+      <bpmn:lane id="lane-sales" name="Sales Operations">
+        <bpmn:flowNodeRef>b-start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>b-capture</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>b-validate</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>b-accepted</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>b-review</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>b-hold</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>b-create</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="lane-warehouse" name="Warehouse Operations">
+        <bpmn:flowNodeRef>b-release</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>b-ship</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="lane-finance" name="Finance Operations">
+        <bpmn:flowNodeRef>b-invoice</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>b-advice</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>b-match</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>b-cleared</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>b-cash</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>b-investigate</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>b-exception</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="b-start" name="Order received">
+      <bpmn:outgoing>f-1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="b-capture" name="Capture order">
+      <bpmn:incoming>f-1</bpmn:incoming>
+      <bpmn:outgoing>f-2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:serviceTask id="b-validate" name="Validate order">
+      <bpmn:incoming>f-2</bpmn:incoming>
+      <bpmn:outgoing>f-3</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="b-accepted" name="Accepted?" gatewayDirection="Diverging">
+      <bpmn:incoming>f-3</bpmn:incoming>
+      <bpmn:outgoing>f-4</bpmn:outgoing>
+      <bpmn:outgoing>f-6</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="b-review" name="Review held order">
+      <bpmn:incoming>f-4</bpmn:incoming>
+      <bpmn:outgoing>f-5</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="b-hold" name="Hold handed over">
+      <bpmn:incoming>f-5</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="b-create" name="Create sales order">
+      <bpmn:incoming>f-6</bpmn:incoming>
+      <bpmn:outgoing>f-7</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="b-release" name="Release fulfilment">
+      <bpmn:incoming>f-7</bpmn:incoming>
+      <bpmn:outgoing>f-8</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:task id="b-ship" name="Confirm shipment">
+      <bpmn:incoming>f-8</bpmn:incoming>
+      <bpmn:outgoing>f-9</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:serviceTask id="b-invoice" name="Issue invoice">
+      <bpmn:incoming>f-9</bpmn:incoming>
+      <bpmn:outgoing>f-10</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:intermediateCatchEvent id="b-advice" name="Payment advice received">
+      <bpmn:incoming>f-10</bpmn:incoming>
+      <bpmn:outgoing>f-11</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="EventDef_Advice" messageRef="Message_PaymentAdvice" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:serviceTask id="b-match" name="Match and clear payment">
+      <bpmn:incoming>f-11</bpmn:incoming>
+      <bpmn:outgoing>f-12</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="b-cleared" name="Cleared?" gatewayDirection="Diverging">
+      <bpmn:incoming>f-12</bpmn:incoming>
+      <bpmn:outgoing>f-13</bpmn:outgoing>
+      <bpmn:outgoing>f-14</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="b-cash" name="Cash cleared">
+      <bpmn:incoming>f-13</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:userTask id="b-investigate" name="Investigate payment">
+      <bpmn:incoming>f-14</bpmn:incoming>
+      <bpmn:outgoing>f-15</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="b-exception" name="Exception handed over">
+      <bpmn:incoming>f-15</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="f-1" sourceRef="b-start" targetRef="b-capture" />
+    <bpmn:sequenceFlow id="f-2" sourceRef="b-capture" targetRef="b-validate" />
+    <bpmn:sequenceFlow id="f-3" sourceRef="b-validate" targetRef="b-accepted" />
+    <bpmn:sequenceFlow id="f-4" name="No" sourceRef="b-accepted" targetRef="b-review" />
+    <bpmn:sequenceFlow id="f-5" sourceRef="b-review" targetRef="b-hold" />
+    <bpmn:sequenceFlow id="f-6" name="Yes" sourceRef="b-accepted" targetRef="b-create" />
+    <bpmn:sequenceFlow id="f-7" sourceRef="b-create" targetRef="b-release" />
+    <bpmn:sequenceFlow id="f-8" sourceRef="b-release" targetRef="b-ship" />
+    <bpmn:sequenceFlow id="f-9" sourceRef="b-ship" targetRef="b-invoice" />
+    <bpmn:sequenceFlow id="f-10" sourceRef="b-invoice" targetRef="b-advice" />
+    <bpmn:sequenceFlow id="f-11" sourceRef="b-advice" targetRef="b-match" />
+    <bpmn:sequenceFlow id="f-12" sourceRef="b-match" targetRef="b-cleared" />
+    <bpmn:sequenceFlow id="f-13" name="Yes" sourceRef="b-cleared" targetRef="b-cash" />
+    <bpmn:sequenceFlow id="f-14" name="No" sourceRef="b-cleared" targetRef="b-investigate" />
+    <bpmn:sequenceFlow id="f-15" sourceRef="b-investigate" targetRef="b-exception" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_OTC">
+    <bpmndi:BPMNPlane id="Plane_OTC" bpmnElement="Process_OTC">
+      <bpmndi:BPMNShape id="shape-lane-finance" bpmnElement="lane-finance" isHorizontal="true">
+        <dc:Bounds x="55" y="425" width="1835" height="280" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape-lane-warehouse" bpmnElement="lane-warehouse" isHorizontal="true">
+        <dc:Bounds x="55" y="240" width="1835" height="185" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape-lane-sales" bpmnElement="lane-sales" isHorizontal="true">
+        <dc:Bounds x="55" y="30" width="1835" height="210" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape-b-start" bpmnElement="b-start">
+        <dc:Bounds x="100" y="147" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="64" y="187" width="110" height="26" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape-b-capture" bpmnElement="b-capture">
+        <dc:Bounds x="175" y="125" width="115" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape-b-validate" bpmnElement="b-validate">
+        <dc:Bounds x="330" y="125" width="115" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape-b-accepted" bpmnElement="b-accepted" isMarkerVisible="true">
+        <dc:Bounds x="485" y="140" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="465" y="114" width="90" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape-b-review" bpmnElement="b-review">
+        <dc:Bounds x="590" y="52" width="130" height="65" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape-b-hold" bpmnElement="b-hold">
+        <dc:Bounds x="765" y="66" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="729" y="106" width="110" height="26" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape-b-create" bpmnElement="b-create">
+        <dc:Bounds x="590" y="135" width="130" height="65" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape-b-release" bpmnElement="b-release">
+        <dc:Bounds x="770" y="300" width="125" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape-b-ship" bpmnElement="b-ship">
+        <dc:Bounds x="945" y="300" width="130" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape-b-invoice" bpmnElement="b-invoice">
+        <dc:Bounds x="1110" y="465" width="115" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape-b-advice" bpmnElement="b-advice">
+        <dc:Bounds x="1275" y="482" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1239" y="522" width="110" height="26" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape-b-match" bpmnElement="b-match">
+        <dc:Bounds x="1360" y="465" width="130" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape-b-cleared" bpmnElement="b-cleared" isMarkerVisible="true">
+        <dc:Bounds x="1535" y="475" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1515" y="449" width="90" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape-b-cash" bpmnElement="b-cash">
+        <dc:Bounds x="1760" y="482" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1724" y="522" width="110" height="26" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape-b-investigate" bpmnElement="b-investigate">
+        <dc:Bounds x="1615" y="595" width="130" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape-b-exception" bpmnElement="b-exception">
+        <dc:Bounds x="1790" y="612" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1754" y="652" width="110" height="26" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="edge-f-1" bpmnElement="f-1">
+        <di:waypoint x="136" y="165" />
+        <di:waypoint x="175" y="165" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge-f-2" bpmnElement="f-2">
+        <di:waypoint x="290" y="165" />
+        <di:waypoint x="330" y="165" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge-f-3" bpmnElement="f-3">
+        <di:waypoint x="445" y="165" />
+        <di:waypoint x="485" y="165" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge-f-4" bpmnElement="f-4">
+        <di:waypoint x="510" y="140" />
+        <di:waypoint x="510" y="84.5" />
+        <di:waypoint x="590" y="84.5" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="514" y="134" width="25" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge-f-5" bpmnElement="f-5">
+        <di:waypoint x="720" y="84.5" />
+        <di:waypoint x="765" y="84" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge-f-6" bpmnElement="f-6">
+        <di:waypoint x="535" y="165" />
+        <di:waypoint x="590" y="165" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="542" y="143" width="28" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge-f-7" bpmnElement="f-7">
+        <di:waypoint x="720" y="167.5" />
+        <di:waypoint x="745" y="167.5" />
+        <di:waypoint x="745" y="335" />
+        <di:waypoint x="770" y="335" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge-f-8" bpmnElement="f-8">
+        <di:waypoint x="895" y="335" />
+        <di:waypoint x="945" y="335" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge-f-9" bpmnElement="f-9">
+        <di:waypoint x="1075" y="335" />
+        <di:waypoint x="1090" y="335" />
+        <di:waypoint x="1090" y="500" />
+        <di:waypoint x="1110" y="500" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge-f-10" bpmnElement="f-10">
+        <di:waypoint x="1225" y="500" />
+        <di:waypoint x="1275" y="500" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge-f-11" bpmnElement="f-11">
+        <di:waypoint x="1311" y="500" />
+        <di:waypoint x="1360" y="500" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge-f-12" bpmnElement="f-12">
+        <di:waypoint x="1490" y="500" />
+        <di:waypoint x="1535" y="500" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge-f-13" bpmnElement="f-13">
+        <di:waypoint x="1585" y="500" />
+        <di:waypoint x="1760" y="500" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1592" y="478" width="28" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge-f-14" bpmnElement="f-14">
+        <di:waypoint x="1560" y="525" />
+        <di:waypoint x="1560" y="630" />
+        <di:waypoint x="1615" y="630" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1564" y="519" width="25" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="edge-f-15" bpmnElement="f-15">
+        <di:waypoint x="1745" y="630" />
+        <di:waypoint x="1790" y="630" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

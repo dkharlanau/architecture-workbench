@@ -1,0 +1,4 @@
+interface:
+  display_name: "Workbench Compose"
+  short_description: "Build and compare designs from pattern blocks"
+  default_prompt: "Use $workbench-compose to compare the two ways to recover a missing confirmation."

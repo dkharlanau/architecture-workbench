@@ -1,0 +1,989 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://www.opengroup.org/xsd/archimate/3.0/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.opengroup.org/xsd/archimate/3.0/ http://www.opengroup.org/xsd/archimate/3.1/archimate3_Diagram.xsd" identifier="model-otc">
+  <name>Order-to-Cash architecture</name>
+  <documentation>Synthetic B2B distribution example. Logical roles, processes, services and technology. Not a vendor implementation.</documentation>
+  <elements>
+    <element identifier="am-otc" xsi:type="BusinessProcess">
+      <name>Order-to-Cash</name>
+    </element>
+    <element identifier="am-sales" xsi:type="BusinessRole">
+      <name>Sales Operations</name>
+    </element>
+    <element identifier="am-warehouse" xsi:type="BusinessRole">
+      <name>Warehouse Operations</name>
+    </element>
+    <element identifier="am-finance" xsi:type="BusinessRole">
+      <name>Finance Operations</name>
+    </element>
+    <element identifier="am-capture" xsi:type="BusinessProcess">
+      <name>Capture order</name>
+    </element>
+    <element identifier="am-validate" xsi:type="BusinessProcess">
+      <name>Validate order</name>
+    </element>
+    <element identifier="am-review" xsi:type="BusinessProcess">
+      <name>Review held order</name>
+    </element>
+    <element identifier="am-create" xsi:type="BusinessProcess">
+      <name>Create sales order</name>
+    </element>
+    <element identifier="am-release" xsi:type="BusinessProcess">
+      <name>Release fulfilment</name>
+    </element>
+    <element identifier="am-ship" xsi:type="BusinessProcess">
+      <name>Confirm shipment</name>
+    </element>
+    <element identifier="am-invoice" xsi:type="BusinessProcess">
+      <name>Issue invoice</name>
+    </element>
+    <element identifier="am-advice" xsi:type="BusinessProcess">
+      <name>Payment advice received</name>
+    </element>
+    <element identifier="am-match" xsi:type="BusinessProcess">
+      <name>Match and clear payment</name>
+    </element>
+    <element identifier="am-investigate" xsi:type="BusinessProcess">
+      <name>Investigate payment</name>
+    </element>
+    <element identifier="am-portal" xsi:type="ApplicationComponent">
+      <name>Order portal</name>
+    </element>
+    <element identifier="am-erp" xsi:type="ApplicationComponent">
+      <name>ERP</name>
+    </element>
+    <element identifier="am-wms" xsi:type="ApplicationComponent">
+      <name>Warehouse system</name>
+    </element>
+    <element identifier="am-bank" xsi:type="ApplicationComponent">
+      <name>Bank feed</name>
+    </element>
+    <element identifier="am-intake-function" xsi:type="ApplicationFunction">
+      <name>Capture and review intake</name>
+    </element>
+    <element identifier="am-intake-service" xsi:type="ApplicationService">
+      <name>Order intake</name>
+    </element>
+    <element identifier="am-order-function" xsi:type="ApplicationFunction">
+      <name>Order and fulfilment coordination</name>
+    </element>
+    <element identifier="am-order-service" xsi:type="ApplicationService">
+      <name>Order processing</name>
+    </element>
+    <element identifier="am-warehouse-function" xsi:type="ApplicationFunction">
+      <name>Physical execution</name>
+    </element>
+    <element identifier="am-warehouse-service" xsi:type="ApplicationService">
+      <name>Fulfilment execution</name>
+    </element>
+    <element identifier="am-finance-function" xsi:type="ApplicationFunction">
+      <name>Billing and clearing</name>
+    </element>
+    <element identifier="am-finance-service" xsi:type="ApplicationService">
+      <name>Finance processing</name>
+    </element>
+    <element identifier="am-advice-function" xsi:type="ApplicationFunction">
+      <name>Provide payment evidence</name>
+    </element>
+    <element identifier="am-advice-service" xsi:type="ApplicationService">
+      <name>Payment advice</name>
+    </element>
+    <element identifier="am-runtime-node" xsi:type="Node">
+      <name>Portal hosting environment</name>
+    </element>
+    <element identifier="am-runtime-function" xsi:type="TechnologyFunction">
+      <name>Host portal runtime</name>
+    </element>
+    <element identifier="am-runtime-service" xsi:type="TechnologyService">
+      <name>Portal runtime</name>
+    </element>
+  </elements>
+  <relationships>
+    <relationship identifier="rel-1" source="am-portal" target="am-intake-function" xsi:type="Assignment" />
+    <relationship identifier="rel-2" source="am-intake-function" target="am-intake-service" xsi:type="Realization" />
+    <relationship identifier="rel-3" source="am-erp" target="am-order-function" xsi:type="Assignment" />
+    <relationship identifier="rel-4" source="am-order-function" target="am-order-service" xsi:type="Realization" />
+    <relationship identifier="rel-5" source="am-wms" target="am-warehouse-function" xsi:type="Assignment" />
+    <relationship identifier="rel-6" source="am-warehouse-function" target="am-warehouse-service" xsi:type="Realization" />
+    <relationship identifier="rel-7" source="am-erp" target="am-finance-function" xsi:type="Assignment" />
+    <relationship identifier="rel-8" source="am-finance-function" target="am-finance-service" xsi:type="Realization" />
+    <relationship identifier="rel-9" source="am-bank" target="am-advice-function" xsi:type="Assignment" />
+    <relationship identifier="rel-10" source="am-advice-function" target="am-advice-service" xsi:type="Realization" />
+    <relationship identifier="rel-11" source="am-otc" target="am-capture" xsi:type="Composition" />
+    <relationship identifier="rel-12" source="am-sales" target="am-capture" xsi:type="Assignment" />
+    <relationship identifier="rel-13" source="am-intake-service" target="am-capture" xsi:type="Serving" />
+    <relationship identifier="rel-14" source="am-otc" target="am-validate" xsi:type="Composition" />
+    <relationship identifier="rel-15" source="am-sales" target="am-validate" xsi:type="Assignment" />
+    <relationship identifier="rel-16" source="am-order-service" target="am-validate" xsi:type="Serving" />
+    <relationship identifier="rel-17" source="am-otc" target="am-review" xsi:type="Composition" />
+    <relationship identifier="rel-18" source="am-sales" target="am-review" xsi:type="Assignment" />
+    <relationship identifier="rel-19" source="am-intake-service" target="am-review" xsi:type="Serving" />
+    <relationship identifier="rel-20" source="am-otc" target="am-create" xsi:type="Composition" />
+    <relationship identifier="rel-21" source="am-sales" target="am-create" xsi:type="Assignment" />
+    <relationship identifier="rel-22" source="am-order-service" target="am-create" xsi:type="Serving" />
+    <relationship identifier="rel-23" source="am-otc" target="am-release" xsi:type="Composition" />
+    <relationship identifier="rel-24" source="am-warehouse" target="am-release" xsi:type="Assignment" />
+    <relationship identifier="rel-25" source="am-order-service" target="am-release" xsi:type="Serving" />
+    <relationship identifier="rel-26" source="am-otc" target="am-ship" xsi:type="Composition" />
+    <relationship identifier="rel-27" source="am-warehouse" target="am-ship" xsi:type="Assignment" />
+    <relationship identifier="rel-28" source="am-warehouse-service" target="am-ship" xsi:type="Serving" />
+    <relationship identifier="rel-29" source="am-otc" target="am-invoice" xsi:type="Composition" />
+    <relationship identifier="rel-30" source="am-finance" target="am-invoice" xsi:type="Assignment" />
+    <relationship identifier="rel-31" source="am-finance-service" target="am-invoice" xsi:type="Serving" />
+    <relationship identifier="rel-32" source="am-otc" target="am-advice" xsi:type="Composition" />
+    <relationship identifier="rel-33" source="am-finance" target="am-advice" xsi:type="Assignment" />
+    <relationship identifier="rel-34" source="am-advice-service" target="am-advice" xsi:type="Serving" />
+    <relationship identifier="rel-35" source="am-otc" target="am-match" xsi:type="Composition" />
+    <relationship identifier="rel-36" source="am-finance" target="am-match" xsi:type="Assignment" />
+    <relationship identifier="rel-37" source="am-finance-service" target="am-match" xsi:type="Serving" />
+    <relationship identifier="rel-38" source="am-otc" target="am-investigate" xsi:type="Composition" />
+    <relationship identifier="rel-39" source="am-finance" target="am-investigate" xsi:type="Assignment" />
+    <relationship identifier="rel-40" source="am-finance-service" target="am-investigate" xsi:type="Serving" />
+    <relationship identifier="rel-41" source="am-runtime-node" target="am-runtime-function" xsi:type="Assignment" />
+    <relationship identifier="rel-42" source="am-runtime-function" target="am-runtime-service" xsi:type="Realization" />
+    <relationship identifier="rel-43" source="am-runtime-service" target="am-portal" xsi:type="Serving" />
+  </relationships>
+  <views>
+    <diagrams>
+      <view identifier="view-lane-sales" xsi:type="Diagram">
+        <name>Sales Operations support</name>
+        <node identifier="view-lane-sales-am-sales" elementRef="am-sales" xsi:type="Element" x="330" y="25" w="180" h="65">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="view-lane-sales-am-capture" elementRef="am-capture" xsi:type="Element" x="30" y="150" w="175" h="70">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="view-lane-sales-am-validate" elementRef="am-validate" xsi:type="Element" x="240" y="150" w="175" h="70">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="view-lane-sales-am-review" elementRef="am-review" xsi:type="Element" x="450" y="150" w="175" h="70">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="view-lane-sales-am-create" elementRef="am-create" xsi:type="Element" x="660" y="150" w="175" h="70">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="view-lane-sales-am-intake-service" elementRef="am-intake-service" xsi:type="Element" x="122" y="285" w="175" h="70">
+          <style>
+            <fillColor r="181" g="255" b="255" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="view-lane-sales-am-intake-function" elementRef="am-intake-function" xsi:type="Element" x="122" y="405" w="175" h="70">
+          <style>
+            <fillColor r="181" g="255" b="255" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="view-lane-sales-am-order-service" elementRef="am-order-service" xsi:type="Element" x="542" y="285" w="175" h="70">
+          <style>
+            <fillColor r="181" g="255" b="255" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="view-lane-sales-am-order-function" elementRef="am-order-function" xsi:type="Element" x="542" y="405" w="175" h="70">
+          <style>
+            <fillColor r="181" g="255" b="255" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="view-lane-sales-am-portal" elementRef="am-portal" xsi:type="Element" x="122" y="530" w="175" h="70">
+          <style>
+            <fillColor r="181" g="255" b="255" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="view-lane-sales-am-erp" elementRef="am-erp" xsi:type="Element" x="542" y="530" w="175" h="70">
+          <style>
+            <fillColor r="181" g="255" b="255" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <connection identifier="view-lane-sales-rel-12" relationshipRef="rel-12" xsi:type="Relationship" source="view-lane-sales-am-sales" target="view-lane-sales-am-capture">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="view-lane-sales-rel-15" relationshipRef="rel-15" xsi:type="Relationship" source="view-lane-sales-am-sales" target="view-lane-sales-am-validate">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="view-lane-sales-rel-18" relationshipRef="rel-18" xsi:type="Relationship" source="view-lane-sales-am-sales" target="view-lane-sales-am-review">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="view-lane-sales-rel-21" relationshipRef="rel-21" xsi:type="Relationship" source="view-lane-sales-am-sales" target="view-lane-sales-am-create">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="view-lane-sales-rel-13" relationshipRef="rel-13" xsi:type="Relationship" source="view-lane-sales-am-intake-service" target="view-lane-sales-am-capture">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="view-lane-sales-rel-19" relationshipRef="rel-19" xsi:type="Relationship" source="view-lane-sales-am-intake-service" target="view-lane-sales-am-review">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="view-lane-sales-rel-2" relationshipRef="rel-2" xsi:type="Relationship" source="view-lane-sales-am-intake-function" target="view-lane-sales-am-intake-service">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="view-lane-sales-rel-16" relationshipRef="rel-16" xsi:type="Relationship" source="view-lane-sales-am-order-service" target="view-lane-sales-am-validate">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="view-lane-sales-rel-22" relationshipRef="rel-22" xsi:type="Relationship" source="view-lane-sales-am-order-service" target="view-lane-sales-am-create">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="view-lane-sales-rel-4" relationshipRef="rel-4" xsi:type="Relationship" source="view-lane-sales-am-order-function" target="view-lane-sales-am-order-service">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="view-lane-sales-rel-1" relationshipRef="rel-1" xsi:type="Relationship" source="view-lane-sales-am-portal" target="view-lane-sales-am-intake-function">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="view-lane-sales-rel-3" relationshipRef="rel-3" xsi:type="Relationship" source="view-lane-sales-am-erp" target="view-lane-sales-am-order-function">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+      </view>
+      <view identifier="view-lane-warehouse" xsi:type="Diagram">
+        <name>Warehouse Operations support</name>
+        <node identifier="view-lane-warehouse-am-warehouse" elementRef="am-warehouse" xsi:type="Element" x="230" y="25" w="180" h="65">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="view-lane-warehouse-am-release" elementRef="am-release" xsi:type="Element" x="30" y="150" w="175" h="70">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="view-lane-warehouse-am-ship" elementRef="am-ship" xsi:type="Element" x="240" y="150" w="175" h="70">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="view-lane-warehouse-am-order-service" elementRef="am-order-service" xsi:type="Element" x="72" y="285" w="175" h="70">
+          <style>
+            <fillColor r="181" g="255" b="255" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="view-lane-warehouse-am-order-function" elementRef="am-order-function" xsi:type="Element" x="72" y="405" w="175" h="70">
+          <style>
+            <fillColor r="181" g="255" b="255" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="view-lane-warehouse-am-warehouse-service" elementRef="am-warehouse-service" xsi:type="Element" x="392" y="285" w="175" h="70">
+          <style>
+            <fillColor r="181" g="255" b="255" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="view-lane-warehouse-am-warehouse-function" elementRef="am-warehouse-function" xsi:type="Element" x="392" y="405" w="175" h="70">
+          <style>
+            <fillColor r="181" g="255" b="255" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="view-lane-warehouse-am-erp" elementRef="am-erp" xsi:type="Element" x="72" y="530" w="175" h="70">
+          <style>
+            <fillColor r="181" g="255" b="255" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="view-lane-warehouse-am-wms" elementRef="am-wms" xsi:type="Element" x="392" y="530" w="175" h="70">
+          <style>
+            <fillColor r="181" g="255" b="255" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <connection identifier="view-lane-warehouse-rel-24" relationshipRef="rel-24" xsi:type="Relationship" source="view-lane-warehouse-am-warehouse" target="view-lane-warehouse-am-release">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="view-lane-warehouse-rel-27" relationshipRef="rel-27" xsi:type="Relationship" source="view-lane-warehouse-am-warehouse" target="view-lane-warehouse-am-ship">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="view-lane-warehouse-rel-25" relationshipRef="rel-25" xsi:type="Relationship" source="view-lane-warehouse-am-order-service" target="view-lane-warehouse-am-release">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="view-lane-warehouse-rel-4" relationshipRef="rel-4" xsi:type="Relationship" source="view-lane-warehouse-am-order-function" target="view-lane-warehouse-am-order-service">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="view-lane-warehouse-rel-28" relationshipRef="rel-28" xsi:type="Relationship" source="view-lane-warehouse-am-warehouse-service" target="view-lane-warehouse-am-ship">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="view-lane-warehouse-rel-6" relationshipRef="rel-6" xsi:type="Relationship" source="view-lane-warehouse-am-warehouse-function" target="view-lane-warehouse-am-warehouse-service">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="view-lane-warehouse-rel-3" relationshipRef="rel-3" xsi:type="Relationship" source="view-lane-warehouse-am-erp" target="view-lane-warehouse-am-order-function">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="view-lane-warehouse-rel-5" relationshipRef="rel-5" xsi:type="Relationship" source="view-lane-warehouse-am-wms" target="view-lane-warehouse-am-warehouse-function">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+      </view>
+      <view identifier="view-lane-finance" xsi:type="Diagram">
+        <name>Finance Operations support</name>
+        <node identifier="view-lane-finance-am-finance" elementRef="am-finance" xsi:type="Element" x="330" y="25" w="180" h="65">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="view-lane-finance-am-invoice" elementRef="am-invoice" xsi:type="Element" x="30" y="150" w="175" h="70">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="view-lane-finance-am-advice" elementRef="am-advice" xsi:type="Element" x="240" y="150" w="175" h="70">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="view-lane-finance-am-match" elementRef="am-match" xsi:type="Element" x="450" y="150" w="175" h="70">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="view-lane-finance-am-investigate" elementRef="am-investigate" xsi:type="Element" x="660" y="150" w="175" h="70">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="view-lane-finance-am-finance-service" elementRef="am-finance-service" xsi:type="Element" x="122" y="285" w="175" h="70">
+          <style>
+            <fillColor r="181" g="255" b="255" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="view-lane-finance-am-finance-function" elementRef="am-finance-function" xsi:type="Element" x="122" y="405" w="175" h="70">
+          <style>
+            <fillColor r="181" g="255" b="255" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="view-lane-finance-am-advice-service" elementRef="am-advice-service" xsi:type="Element" x="542" y="285" w="175" h="70">
+          <style>
+            <fillColor r="181" g="255" b="255" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="view-lane-finance-am-advice-function" elementRef="am-advice-function" xsi:type="Element" x="542" y="405" w="175" h="70">
+          <style>
+            <fillColor r="181" g="255" b="255" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="view-lane-finance-am-erp" elementRef="am-erp" xsi:type="Element" x="122" y="530" w="175" h="70">
+          <style>
+            <fillColor r="181" g="255" b="255" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="view-lane-finance-am-bank" elementRef="am-bank" xsi:type="Element" x="542" y="530" w="175" h="70">
+          <style>
+            <fillColor r="181" g="255" b="255" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <connection identifier="view-lane-finance-rel-30" relationshipRef="rel-30" xsi:type="Relationship" source="view-lane-finance-am-finance" target="view-lane-finance-am-invoice">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="view-lane-finance-rel-33" relationshipRef="rel-33" xsi:type="Relationship" source="view-lane-finance-am-finance" target="view-lane-finance-am-advice">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="view-lane-finance-rel-36" relationshipRef="rel-36" xsi:type="Relationship" source="view-lane-finance-am-finance" target="view-lane-finance-am-match">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="view-lane-finance-rel-39" relationshipRef="rel-39" xsi:type="Relationship" source="view-lane-finance-am-finance" target="view-lane-finance-am-investigate">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="view-lane-finance-rel-31" relationshipRef="rel-31" xsi:type="Relationship" source="view-lane-finance-am-finance-service" target="view-lane-finance-am-invoice">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="view-lane-finance-rel-37" relationshipRef="rel-37" xsi:type="Relationship" source="view-lane-finance-am-finance-service" target="view-lane-finance-am-match">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="view-lane-finance-rel-40" relationshipRef="rel-40" xsi:type="Relationship" source="view-lane-finance-am-finance-service" target="view-lane-finance-am-investigate">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="view-lane-finance-rel-8" relationshipRef="rel-8" xsi:type="Relationship" source="view-lane-finance-am-finance-function" target="view-lane-finance-am-finance-service">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="view-lane-finance-rel-34" relationshipRef="rel-34" xsi:type="Relationship" source="view-lane-finance-am-advice-service" target="view-lane-finance-am-advice">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="view-lane-finance-rel-10" relationshipRef="rel-10" xsi:type="Relationship" source="view-lane-finance-am-advice-function" target="view-lane-finance-am-advice-service">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="view-lane-finance-rel-7" relationshipRef="rel-7" xsi:type="Relationship" source="view-lane-finance-am-erp" target="view-lane-finance-am-finance-function">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="view-lane-finance-rel-9" relationshipRef="rel-9" xsi:type="Relationship" source="view-lane-finance-am-bank" target="view-lane-finance-am-advice-function">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+      </view>
+      <view identifier="view-tech" xsi:type="Diagram">
+        <name>Portal technology dependency</name>
+        <node identifier="view-tech-am-capture" elementRef="am-capture" xsi:type="Element" x="180" y="35" w="180" h="65">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="view-tech-am-intake-service" elementRef="am-intake-service" xsi:type="Element" x="180" y="140" w="180" h="65">
+          <style>
+            <fillColor r="181" g="255" b="255" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="view-tech-am-intake-function" elementRef="am-intake-function" xsi:type="Element" x="180" y="245" w="180" h="65">
+          <style>
+            <fillColor r="181" g="255" b="255" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="view-tech-am-portal" elementRef="am-portal" xsi:type="Element" x="180" y="350" w="180" h="65">
+          <style>
+            <fillColor r="181" g="255" b="255" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="view-tech-am-runtime-service" elementRef="am-runtime-service" xsi:type="Element" x="180" y="455" w="180" h="65">
+          <style>
+            <fillColor r="201" g="231" b="183" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="view-tech-am-runtime-function" elementRef="am-runtime-function" xsi:type="Element" x="180" y="560" w="180" h="65">
+          <style>
+            <fillColor r="201" g="231" b="183" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="view-tech-am-runtime-node" elementRef="am-runtime-node" xsi:type="Element" x="180" y="665" w="180" h="65">
+          <style>
+            <fillColor r="201" g="231" b="183" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <connection identifier="view-tech-rel-13" relationshipRef="rel-13" xsi:type="Relationship" source="view-tech-am-intake-service" target="view-tech-am-capture">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="view-tech-rel-2" relationshipRef="rel-2" xsi:type="Relationship" source="view-tech-am-intake-function" target="view-tech-am-intake-service">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="view-tech-rel-1" relationshipRef="rel-1" xsi:type="Relationship" source="view-tech-am-portal" target="view-tech-am-intake-function">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="view-tech-rel-43" relationshipRef="rel-43" xsi:type="Relationship" source="view-tech-am-runtime-service" target="view-tech-am-portal">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="view-tech-rel-42" relationshipRef="rel-42" xsi:type="Relationship" source="view-tech-am-runtime-function" target="view-tech-am-runtime-service">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="view-tech-rel-41" relationshipRef="rel-41" xsi:type="Relationship" source="view-tech-am-runtime-node" target="view-tech-am-runtime-function">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+      </view>
+      <view identifier="view-scope" xsi:type="Diagram">
+        <name>Order-to-Cash process decomposition</name>
+        <node identifier="view-scope-am-otc" elementRef="am-otc" xsi:type="Element" x="470" y="30" w="200" h="60">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="view-scope-am-capture" elementRef="am-capture" xsi:type="Element" x="30" y="170" w="185" h="65">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="view-scope-am-validate" elementRef="am-validate" xsi:type="Element" x="250" y="170" w="185" h="65">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="view-scope-am-review" elementRef="am-review" xsi:type="Element" x="470" y="170" w="185" h="65">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="view-scope-am-create" elementRef="am-create" xsi:type="Element" x="690" y="170" w="185" h="65">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="view-scope-am-release" elementRef="am-release" xsi:type="Element" x="910" y="170" w="185" h="65">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="view-scope-am-ship" elementRef="am-ship" xsi:type="Element" x="30" y="290" w="185" h="65">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="view-scope-am-invoice" elementRef="am-invoice" xsi:type="Element" x="250" y="290" w="185" h="65">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="view-scope-am-advice" elementRef="am-advice" xsi:type="Element" x="470" y="290" w="185" h="65">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="view-scope-am-match" elementRef="am-match" xsi:type="Element" x="690" y="290" w="185" h="65">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="view-scope-am-investigate" elementRef="am-investigate" xsi:type="Element" x="910" y="290" w="185" h="65">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <connection identifier="view-scope-rel-11" relationshipRef="rel-11" xsi:type="Relationship" source="view-scope-am-otc" target="view-scope-am-capture">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="view-scope-rel-14" relationshipRef="rel-14" xsi:type="Relationship" source="view-scope-am-otc" target="view-scope-am-validate">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="view-scope-rel-17" relationshipRef="rel-17" xsi:type="Relationship" source="view-scope-am-otc" target="view-scope-am-review">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="view-scope-rel-20" relationshipRef="rel-20" xsi:type="Relationship" source="view-scope-am-otc" target="view-scope-am-create">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="view-scope-rel-23" relationshipRef="rel-23" xsi:type="Relationship" source="view-scope-am-otc" target="view-scope-am-release">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="view-scope-rel-26" relationshipRef="rel-26" xsi:type="Relationship" source="view-scope-am-otc" target="view-scope-am-ship">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="view-scope-rel-29" relationshipRef="rel-29" xsi:type="Relationship" source="view-scope-am-otc" target="view-scope-am-invoice">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="view-scope-rel-32" relationshipRef="rel-32" xsi:type="Relationship" source="view-scope-am-otc" target="view-scope-am-advice">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="view-scope-rel-35" relationshipRef="rel-35" xsi:type="Relationship" source="view-scope-am-otc" target="view-scope-am-match">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+        <connection identifier="view-scope-rel-38" relationshipRef="rel-38" xsi:type="Relationship" source="view-scope-am-otc" target="view-scope-am-investigate">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+      </view>
+    </diagrams>
+  </views>
+</model>

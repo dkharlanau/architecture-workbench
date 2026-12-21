@@ -1,0 +1,70 @@
+{
+  "reading": {
+    "sensor": "sensor-17",
+    "id": "evt-42",
+    "celsius": 21.5
+  },
+  "broker": "rabbitmq",
+  "server": "4.4.1",
+  "client": "pika 1.5.2",
+  "cases": {
+    "unsent": {
+      "received": [
+        "control-43"
+      ],
+      "saved": 0,
+      "values": [],
+      "redelivered": [
+        false
+      ]
+    },
+    "offline": {
+      "received": [
+        "evt-42"
+      ],
+      "saved": 1,
+      "values": [
+        21.5
+      ],
+      "redelivered": [
+        false
+      ]
+    },
+    "lost": {
+      "received": [
+        "evt-42",
+        "evt-42"
+      ],
+      "saved": 1,
+      "values": [
+        21.5
+      ],
+      "redelivered": [
+        false,
+        true
+      ]
+    },
+    "early": {
+      "received": [
+        "evt-42",
+        "control-43"
+      ],
+      "saved": 0,
+      "values": [],
+      "redelivered": [
+        false,
+        false
+      ]
+    },
+    "expiry": {
+      "received": [
+        "control-43"
+      ],
+      "saved": 0,
+      "values": [],
+      "redelivered": [
+        false
+      ]
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "synthetic": true,
+  "currency": "USD",
+  "cards": [
+    {"model": "M1", "version": "v1", "from": "2026-01-01", "until": null, "source": "fictional", "rates": {"input": "2", "cached_input": "0.5", "output": "4"}}
+  ],
+  "observations": [
+    {"source": "sdk", "session": "S1", "operation": "attempt-1", "task": "T1", "model": "M1", "date": "2026-01-31", "input": 1000, "cached": 0, "output": 100},
+    {"source": "gateway", "session": "S1", "operation": "attempt-1", "task": "T1", "model": "M1", "date": "2026-01-31", "input": 1000, "cached": 0, "output": 100},
+    {"source": "gateway", "session": "S1", "operation": "attempt-2", "task": "T1", "model": "M1", "date": "2026-01-31", "input": 1000, "cached": 0, "output": 100},
+    {"source": "sdk", "session": "S1", "operation": "attempt-3", "task": "T1", "model": "M1", "date": "2026-01-31", "input": 1000, "cached": 0, "output": 100},
+    {"source": "gateway", "session": "S1", "operation": "attempt-3", "task": "T1", "model": "M1", "date": "2026-01-31", "input": 1200, "cached": 0, "output": 100},
+    {"source": "gateway", "session": "S1", "operation": null, "task": "T1", "model": "M1", "date": "2026-01-31", "input": 1000, "cached": 0, "output": 100}
+  ]
+}

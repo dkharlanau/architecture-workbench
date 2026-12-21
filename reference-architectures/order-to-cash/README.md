@@ -26,8 +26,9 @@ outside this example.
 The BPMN and ArchiMate files use their respective exchange namespaces and
 include layout information. The C4 workspace declares landscape, context and
 container views. **Both XML files passed XSD validation using upstream schema copies, and the
-local cross-view checks passed. Full Structurizr parsing, external modelling-tool
-import and semantic notation conformance have not been verified.** See the
+local cross-view checks passed.** [WB-106](../../labs/model-import/README.md)
+verified a Structurizr parse and BPMN and ArchiMate imports. Full notation
+conformance remains outside these checks. See the
 [validation record](VALIDATION.md). The small Mermaid diagrams
 below explain the intent, not the official graphical notation.
 
@@ -78,7 +79,7 @@ flowchart TD
     invoice --> advice((Payment advice received))
     advice --> clear[Match and clear payment]
     clear --> paid{Cleared?}
-    paid -->|Yes| end([Cash cleared])
+    paid -->|Yes| cleared([Cash cleared])
     paid -->|No| investigate[Investigate payment] --> exception([Exception handed over])
 ```
 
@@ -128,7 +129,7 @@ does not automatically prove that the ERP must be replaced.
 | Define who handles payment exceptions | BPMN | Decision table for matching rules |
 | Assess application replacement | ArchiMate | C4 and interface contracts for technical redesign |
 | Check whether an order can be lost after commit | BPMN + C4 | Sequence diagram and [failure lab](../../labs/order-confirmation/README.md) |
-| Review operational or security controls | Deployment and trust-boundary model | This pack does not cover them |
+| Review operational or security controls | Deployment and trust-boundary model | [Order access](../../labs/order-access/README.md) checks one proposed release boundary. The rest of the landscape needs its own review. |
 
 ## Traceability is more important than three beautiful diagrams
 

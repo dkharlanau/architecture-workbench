@@ -15,5 +15,11 @@ Observe the business completion rate, not just transport success.
 
 [Retry guidance](https://learn.microsoft.com/azure/architecture/patterns/retry)
 and [circuit breaker guidance](https://learn.microsoft.com/azure/architecture/patterns/circuit-breaker)
-explain resilience techniques and their limitations. The lab tests a repeated
-order ID, not overload or backoff behavior.
+explain resilience techniques and their limitations. Try the [packing
+queue](../labs/retry-policy/README.md) to compare retry schedules under a
+fixed outage. For a write that may have succeeded, use the [lost reply
+case](../labs/order-confirmation/README.md). Neither measures overload.
+
+In [the MCP timeout exercise](../labs/ai-observability/README.md#did-the-timed-out-tool-already-save-the-credit)
+the same client symptom occurs on both sides of the commit. Check which
+credit was on time before deciding what to tell the returns lead.

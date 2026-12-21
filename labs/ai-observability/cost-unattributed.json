@@ -1,0 +1,13 @@
+{
+  "synthetic": true,
+  "pricing": {
+    "version": "fictional-1",
+    "source": "fictional",
+    "currency": "USD",
+    "rates": {"input": "2", "cached_input": "0.5", "output": "4"}
+  },
+  "calls": [
+    {"task": "T1", "session": "S1", "model": "M1", "input": 1000, "cached": 0, "output": 100},
+    {"task": null, "session": "S1", "model": "M1", "input": 1000, "cached": 0, "output": 100}
+  ]
+}

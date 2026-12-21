@@ -1,0 +1,92 @@
+{
+  "reading": {
+    "sensor": "sensor-17",
+    "id": "evt-42",
+    "celsius": 21.5
+  },
+  "broker": "hivemq",
+  "server": "2026.6",
+  "client": "paho-mqtt 2.2.0",
+  "cases": {
+    "unsent": {
+      "received": [
+        "control-43"
+      ],
+      "saved": 0,
+      "values": [],
+      "duplicate_flag": [
+        false
+      ],
+      "session_resumed": [
+        false,
+        true
+      ]
+    },
+    "offline": {
+      "received": [
+        "evt-42"
+      ],
+      "saved": 1,
+      "values": [
+        21.5
+      ],
+      "duplicate_flag": [
+        false
+      ],
+      "session_resumed": [
+        false,
+        true
+      ]
+    },
+    "lost": {
+      "received": [
+        "evt-42",
+        "evt-42"
+      ],
+      "saved": 1,
+      "values": [
+        21.5
+      ],
+      "duplicate_flag": [
+        false,
+        true
+      ],
+      "session_resumed": [
+        false,
+        true,
+        true
+      ]
+    },
+    "early": {
+      "received": [
+        "evt-42",
+        "control-43"
+      ],
+      "saved": 0,
+      "values": [],
+      "duplicate_flag": [
+        false,
+        false
+      ],
+      "session_resumed": [
+        false,
+        true,
+        true
+      ]
+    },
+    "expiry": {
+      "received": [
+        "control-43"
+      ],
+      "saved": 0,
+      "values": [],
+      "duplicate_flag": [
+        false
+      ],
+      "session_resumed": [
+        false,
+        true
+      ]
+    }
+  }
+}

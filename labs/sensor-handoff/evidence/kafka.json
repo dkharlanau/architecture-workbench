@@ -1,0 +1,80 @@
+{
+  "reading": {
+    "sensor": "sensor-17",
+    "id": "evt-42",
+    "celsius": 21.5
+  },
+  "broker": "kafka",
+  "server": "4.1.1",
+  "client": "confluent-kafka 2.16.2",
+  "cases": {
+    "unsent": {
+      "received": [
+        "control-43"
+      ],
+      "saved": 0,
+      "values": [],
+      "topic_settings": {},
+      "offsets_read": [
+        0
+      ]
+    },
+    "offline": {
+      "received": [
+        "evt-42"
+      ],
+      "saved": 1,
+      "values": [
+        21.5
+      ],
+      "topic_settings": {},
+      "offsets_read": [
+        0
+      ]
+    },
+    "lost": {
+      "received": [
+        "evt-42",
+        "evt-42"
+      ],
+      "saved": 1,
+      "values": [
+        21.5
+      ],
+      "topic_settings": {},
+      "offsets_read": [
+        0,
+        0
+      ]
+    },
+    "early": {
+      "received": [
+        "evt-42",
+        "control-43"
+      ],
+      "saved": 0,
+      "values": [],
+      "topic_settings": {},
+      "offsets_read": [
+        0,
+        1
+      ]
+    },
+    "expiry": {
+      "received": [
+        "control-43"
+      ],
+      "saved": 0,
+      "values": [],
+      "topic_settings": {
+        "retention.ms": "2000",
+        "segment.ms": "500",
+        "cleanup.policy": "delete"
+      },
+      "offsets_read": [
+        1
+      ],
+      "earliest_offset": 1
+    }
+  }
+}

@@ -25,3 +25,18 @@ review without evidence.
 - Use synthetic data only. Redact identifiers, customer names and secrets.
 - Run the catalog validator and relevant tests; do not silently alter evidence.
 - Change history belongs in git and CHANGELOG.md.
+
+## Workshop and improvement cycle
+
+- Start with [the manifesto](MANIFESTO.md) and the relevant symptom in the
+  catalog. Use clear B2 English. A worked example should include a prediction,
+  an observed result or a clearly marked assumption, and a limit.
+- The [skill guide](skills/README.md) covers teaching, design, review, demos
+  and one improvement cycle. Keep skill sources under skills/ and use the
+  project links in .agents/skills/ for discovery.
+- For requested development work, follow [the factory](factory/README.md).
+  Respect a named item. For a general growth request, take one feasible item
+  from the ranked backlog. Stop after the accepted change and its evidence.
+- Run targeted tests before `python3 tools/workbench.py cycle`. The latter
+  checks the catalog, models and test suites, then rebuilds .workbench/.
+  Keep generated files, local votes and temporary logs out of the catalog.

@@ -1,0 +1,21 @@
+{
+  "schema": "CREATE TABLE IF NOT EXISTS edits (room TEXT NOT NULL, revision INTEGER NOT NULL, request_id TEXT NOT NULL, plan TEXT NOT NULL, PRIMARY KEY(room, revision), UNIQUE(room, request_id))",
+  "save": "INSERT INTO edits(room,revision,request_id,plan) SELECT ?1, ?2+1, ?3, ?4 WHERE ?2=COALESCE((SELECT MAX(revision) FROM edits WHERE room=?1),0) ON CONFLICT DO NOTHING",
+  "history": "SELECT revision, request_id, plan FROM edits WHERE room=?1 ORDER BY revision",
+  "plans": {
+    "relay": ["PAT-001", "PAT-002"],
+    "compare": ["PAT-002", "PAT-003"]
+  },
+  "before": [
+    {"room":"orders", "base":0, "request":"a1", "plan":"relay"}
+  ],
+  "after": [
+    {"room":"orders"},
+    {"room":"orders", "base":0, "request":"a1", "plan":"relay"},
+    {"room":"orders", "base":0, "request":"b1", "plan":"compare"},
+    {"room":"orders", "base":1, "request":"b2", "plan":"compare"},
+    {"room":"orders", "base":0, "request":"a1", "plan":"relay"},
+    {"room":"orders", "base":0, "request":"a1", "plan":"compare"},
+    {"room":"other"}
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "engine": "miniflare",
+  "sources": {
+    "contract.json": "868ae3c5af56fe8d2ce87c54dd28d93726c8828a7ace6861efec0e1cd5c2577d",
+    "worker.mjs": "981407192cd8e2627d17461b60fc728015f24c6aa262c395cd5c6eb0f61f4e24",
+    "miniflare.cjs": "7fb78b89c95cc4de8aa1c27a1d8955f001acc7c7679e06df2a77871955e98183"
+  },
+  "versions": {
+    "miniflare": "5.20261216.0",
+    "workerd": "1.20261216.1",
+    "node": "v26.13.1"
+  },
+  "rows": [
+    {
+      "result": "saved",
+      "history": [
+        {
+          "revision": 1,
+          "request_id": "a1",
+          "plan": "relay"
+        }
+      ]
+    },
+    {
+      "result": "read",
+      "history": [
+        {
+          "revision": 1,
+          "request_id": "a1",
+          "plan": "relay"
+        }
+      ]
+    },
+    {
+      "result": "repeat",
+      "history": [
+        {
+          "revision": 1,
+          "request_id": "a1",
+          "plan": "relay"
+        }
+      ]
+    },
+    {
+      "result": "stale",
+      "history": [
+        {
+          "revision": 1,
+          "request_id": "a1",
+          "plan": "relay"
+        }
+      ]
+    },
+    {
+      "result": "saved",
+      "history": [
+        {
+          "revision": 1,
+          "request_id": "a1",
+          "plan": "relay"
+        },
+        {
+          "revision": 2,
+          "request_id": "b2",
+          "plan": "compare"
+        }
+      ]
+    },
+    {
+      "result": "repeat",
+      "history": [
+        {
+          "revision": 1,
+          "request_id": "a1",
+          "plan": "relay"
+        },
+        {
+          "revision": 2,
+          "request_id": "b2",
+          "plan": "compare"
+        }
+      ]
+    },
+    {
+      "result": "conflict",
+      "history": [
+        {
+          "revision": 1,
+          "request_id": "a1",
+          "plan": "relay"
+        },
+        {
+          "revision": 2,
+          "request_id": "b2",
+          "plan": "compare"
+        }
+      ]
+    },
+    {
+      "result": "read",
+      "history": []
+    },
+    {
+      "result": "read",
+      "history": []
+    }
+  ]
+}

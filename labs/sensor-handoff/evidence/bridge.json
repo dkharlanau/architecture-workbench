@@ -1,0 +1,80 @@
+{
+  "reading": {
+    "sensor": "sensor-17",
+    "id": "evt-42",
+    "celsius": 21.5
+  },
+  "cases": {
+    "normal": {
+      "mqtt": [
+        "evt-42",
+        "control-43"
+      ],
+      "kafka": [
+        "evt-42",
+        "control-43"
+      ],
+      "offsets": [
+        0,
+        1
+      ],
+      "dup": [
+        false,
+        false
+      ],
+      "rows": [
+        [
+          "evt-42",
+          "sensor-17",
+          21.5
+        ]
+      ]
+    },
+    "early": {
+      "mqtt": [
+        "evt-42",
+        "control-43"
+      ],
+      "kafka": [
+        "control-43"
+      ],
+      "offsets": [
+        0
+      ],
+      "dup": [
+        false,
+        false
+      ],
+      "rows": []
+    },
+    "lost": {
+      "mqtt": [
+        "evt-42",
+        "evt-42",
+        "control-43"
+      ],
+      "kafka": [
+        "evt-42",
+        "evt-42",
+        "control-43"
+      ],
+      "offsets": [
+        0,
+        1,
+        2
+      ],
+      "dup": [
+        false,
+        true,
+        false
+      ],
+      "rows": [
+        [
+          "evt-42",
+          "sensor-17",
+          21.5
+        ]
+      ]
+    }
+  }
+}

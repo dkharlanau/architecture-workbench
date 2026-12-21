@@ -1,0 +1,26 @@
+{
+  "legacy": {
+    "orderId": "O-17",
+    "quantity": 2
+  },
+  "updated": {
+    "orderId": "O-17",
+    "quantity": 2,
+    "channel": "store"
+  },
+  "null": {
+    "orderId": "O-17",
+    "quantity": 2,
+    "channel": null
+  },
+  "unknown": {
+    "orderId": "O-17",
+    "quantity": 2,
+    "channel": "fax"
+  },
+  "zero": {
+    "orderId": "O-17",
+    "quantity": 0,
+    "channel": "web"
+  }
+}

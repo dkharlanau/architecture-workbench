@@ -1,0 +1,9 @@
+{
+  "synthetic": true,
+  "version": "diagnosis-inputs-1",
+  "cases": [
+    {"id": "C1", "message": {"segments": ["HEADER"], "quantity": 4, "route": "up"}},
+    {"id": "C2", "message": {"segments": ["HEADER", "ITEM"], "quantity": 0, "route": "up"}},
+    {"id": "C3", "message": {"segments": ["HEADER", "ITEM"], "quantity": 4, "route": "down"}}
+  ]
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Apache Kafka",
+    "question": "Can a new audit team rebuild yesterday’s decisions?",
+    "route": "Release record → pickup.events → audit and reporting groups",
+    "explain": "Publish PickupReleased with P3 as the key and a stable event ID. Each team keeps its own position, called an offset. A new group can read older events while they remain in the log.",
+    "fault": "The audit worker saves its report and crashes before saving its offset. It can read the event again. Use the event ID to avoid a second report entry. Replaying history must never dispatch another box.",
+    "test": "Start a second group at the earliest available offset. Compare event IDs. Repeat after retention expires and report any missing history.",
+    "source": "https://kafka.apache.org/41/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html"
+  },
+  {
+    "name": "TIBCO EMS",
+    "question": "How can an existing enterprise application receive the task?",
+    "route": "Order application → EMS queue → warehouse application",
+    "explain": "TIBCO Enterprise Message Service supports Java Message Service (JMS). A queue can carry a request to one worker. A topic can inform several subscribers. A durable subscription can keep eligible messages while an existing subscriber is away.",
+    "fault": "A reporting subscriber goes offline. Its durable subscription can help it catch up within storage and expiry limits. A new subscriber has no earlier subscription to recover. Keep the warehouse decision in the register.",
+    "test": "Disconnect a durable subscriber and a regular subscriber. Publish a decision while both are offline. Reconnect with the same identities and compare the messages received.",
+    "source": "https://docs.tibco.com/pub/ems/8.7.0/doc/html/users-guide/durable-subscribers-.htm"
+  },
+  {
+    "name": "RabbitMQ",
+    "question": "Which worker should handle the release request?",
+    "route": "Release request → exchange → pickup.release queue → one worker",
+    "explain": "An exchange routes requests to queues. Workers share the queue. The worker checks the decision and saves the result before acknowledging the delivery. A publisher confirm alone cannot tell us that the worker finished.",
+    "fault": "The worker loses its connection after it saves P3 but before it acknowledges the message. Another worker may receive the request. The unique pickup ID keeps the release count at one.",
+    "test": "Use manual acknowledgements. Close the worker connection after the database commit. Check for redelivery and count the saved releases.",
+    "source": "https://www.rabbitmq.com/docs/confirms"
+  },
+  {
+    "name": "HiveMQ",
+    "question": "What happens when a handheld scanner loses its connection?",
+    "route": "Scanner → MQTT topic warehouse/P3/scans → intake service",
+    "explain": "HiveMQ connects devices using MQTT, a publish and subscribe protocol. The scanner reports nine boxes. The intake service stores the observation. The approved batch still says one.",
+    "fault": "If a reading never leaves the scanner, the broker cannot recover it. Buffer it on the device. A persistent session can help a disconnected subscriber receive eligible messages later. A device acknowledgement cannot approve a release.",
+    "test": "Disconnect the subscriber, publish a reading at QoS 1 and reconnect before session expiry. Repeat after expiry. Compare scan IDs with the device log and check that P3 stays on hold.",
+    "source": "https://www.hivemq.com/blog/mqtt-essentials-part-7-persistent-session-queuing-messages/"
+  }
+]

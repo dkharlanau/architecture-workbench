@@ -51,6 +51,23 @@ class ModelPackTests(unittest.TestCase):
         with self.assertRaisesRegex(ModelError, "Outcome coverage"):
             check_pack(self.pack)
 
+    def test_exception_cannot_count_as_payment(self):
+        def swap(trace):
+            for outcome in trace["outcomes"]:
+                if outcome["bpmn"] == "b-cash":
+                    outcome["classification"] = "exception-handover"
+                elif outcome["bpmn"] == "b-exception":
+                    outcome["classification"] = "cash-cleared"
+        self.mutate_trace(swap)
+        with self.assertRaisesRegex(ModelError, "Only b-cash"):
+            check_pack(self.pack)
+
+    def test_lost_bank_handoff(self):
+        path = self.pack / "workspace.dsl"
+        path.write_text(path.read_text().replace("bank -> erp", "erp -> bank"))
+        with self.assertRaisesRegex(ModelError, "Missing C4 handoff"):
+            check_pack(self.pack)
+
     def test_dangling_sequence_flow(self):
         self.mutate_xml("order-to-cash.bpmn", lambda e: e.find(".//"+B+"sequenceFlow").set("targetRef","missing"))
         with self.assertRaisesRegex(ModelError, "Broken sequence flow"):

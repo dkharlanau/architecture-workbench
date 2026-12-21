@@ -1,0 +1,15 @@
+{
+  "synthetic": true,
+  "currency": "USD",
+  "cards": [
+    {"model": "M1", "version": "v1", "from": "2026-01-01", "until": "2026-02-01", "source": "fictional", "rates": {"input": "2", "cached_input": "0.5", "output": "4"}},
+    {"model": "M1", "version": "v2", "from": "2026-02-01", "until": null, "source": "fictional", "rates": {"input": "3", "cached_input": "0.5", "output": "4"}},
+    {"model": "M2", "version": "v1", "from": "2026-01-01", "until": null, "source": "fictional", "rates": {"input": "4", "cached_input": "1", "output": "4"}}
+  ],
+  "calls": [
+    {"task": "T1", "session": "S1", "model": "M1", "date": "2026-01-31", "input": 1000, "cached": 0, "output": 100},
+    {"task": "T1", "session": "S1", "model": "M1", "date": "2026-02-01", "input": 1000, "cached": 0, "output": 100},
+    {"task": "T2", "session": "S1", "model": "M2", "date": "2026-02-01", "input": 1000, "cached": 0, "output": 100},
+    {"task": null, "session": "S2", "model": "M3", "date": "2026-02-01", "input": 1000, "cached": 0, "output": 100}
+  ]
+}

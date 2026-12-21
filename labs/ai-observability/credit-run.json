@@ -1,0 +1,52 @@
+{
+  "synthetic": true,
+  "transport": "stdio",
+  "client": {
+    "attempts": 4,
+    "retries": 2,
+    "timeouts": 2,
+    "tool_errors": 0
+  },
+  "server": {
+    "requests": 4,
+    "errors": 1
+  },
+  "cases": {
+    "before": [
+      {
+        "attempt": 1,
+        "client": "timeout",
+        "server": "integration",
+        "outcome": "not_saved",
+        "credits": 0,
+        "saved_minute": null
+      },
+      {
+        "attempt": 2,
+        "client": "ok",
+        "server": "ok",
+        "outcome": "saved",
+        "credits": 1,
+        "saved_minute": 6
+      }
+    ],
+    "after": [
+      {
+        "attempt": 1,
+        "client": "timeout",
+        "server": "ok",
+        "outcome": "saved",
+        "credits": 1,
+        "saved_minute": 3
+      },
+      {
+        "attempt": 2,
+        "client": "ok",
+        "server": "ok",
+        "outcome": "repeat",
+        "credits": 1,
+        "saved_minute": 3
+      }
+    ]
+  }
+}

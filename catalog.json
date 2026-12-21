@@ -7,11 +7,12 @@
       "type": "lab",
       "path": "labs/order-confirmation/README.md",
       "maturity": "tested",
-      "business_symptom": "Lost confirmation after order commit",
+      "business_symptom": "Lost confirmation after order commit or a delayed alert after monitor restart",
       "related": [
         "PAT-001",
         "PAT-002",
-        "ARCH-001"
+        "ARCH-001",
+        "SKILL-012"
       ]
     },
     {
@@ -22,19 +23,51 @@
       "business_symptom": "Lost message after business commit",
       "related": [
         "LAB-001",
-        "PAT-002"
-      ]
+        "PAT-002",
+        "LAB-013"
+      ],
+      "block": {
+        "name": "Transactional outbox",
+        "needs": [
+          "stable ID",
+          "atomic write",
+          "relay"
+        ],
+        "gives": [
+          "repeatable delivery"
+        ],
+        "action": "Save the business record and the delivery intent together. A relay sends pending work.",
+        "cost": "The relay can fall behind or send a duplicate.",
+        "check": "Stop after the business record commits. The intent must survive."
+      }
     },
     {
       "id": "PAT-002",
       "type": "pattern",
       "path": "patterns/idempotent-consumer.md",
       "maturity": "demonstrated",
-      "business_symptom": "Repeated delivery or request",
+      "business_symptom": "Repeated delivery or duplicate request",
       "related": [
         "LAB-001",
-        "ANTI-001"
-      ]
+        "ANTI-001",
+        "LAB-002",
+        "LAB-003",
+        "LAB-013"
+      ],
+      "block": {
+        "name": "Idempotent consumer",
+        "needs": [
+          "stable ID",
+          "local effect",
+          "repeatable delivery"
+        ],
+        "gives": [
+          "one local effect"
+        ],
+        "action": "Save each ID once and check the value on a repeat.",
+        "cost": "Keys need storage. A remote action needs its own protection.",
+        "check": "Repeat one ID twice. Expect one record. Change its value and expect a conflict."
+      }
     },
     {
       "id": "ANTI-001",
@@ -43,7 +76,8 @@
       "maturity": "source-informed",
       "business_symptom": "Timeout with unknown outcome",
       "related": [
-        "PAT-002"
+        "PAT-002",
+        "LAB-007"
       ]
     },
     {
@@ -55,7 +89,8 @@
       "related": [
         "CMP-001",
         "PAT-001",
-        "PAT-002"
+        "PAT-002",
+        "LAB-008"
       ]
     },
     {
@@ -65,7 +100,8 @@
       "maturity": "conceptual",
       "business_symptom": "Model independent commits and relay",
       "related": [
-        "LAB-001"
+        "LAB-001",
+        "LAB-009"
       ]
     },
     {
@@ -86,7 +122,8 @@
       "business_symptom": "Review cross-system process failures",
       "related": [
         "DEC-001",
-        "LAB-001"
+        "LAB-001",
+        "LAB-008"
       ]
     },
     {
@@ -94,11 +131,12 @@
       "type": "model",
       "path": "reference-architectures/order-to-cash/README.md",
       "maturity": "locally-checked",
-      "business_symptom": "Conflicting process, application and architecture models",
+      "business_symptom": "Conflicting process, application and architecture models for order and payment flows",
       "related": [
         "CMP-002",
         "SKILL-002",
-        "ARCH-001"
+        "ARCH-001",
+        "LAB-011"
       ]
     },
     {
@@ -123,6 +161,411 @@
         "CMP-002",
         "SKILL-001"
       ]
+    },
+    {
+      "id": "CMP-003",
+      "type": "comparison",
+      "path": "projects/messaging-platforms/README.md",
+      "maturity": "source-informed",
+      "business_symptom": "Select device messaging, event history, enterprise queues and task distribution",
+      "related": [
+        "DEC-001",
+        "PAT-001",
+        "PAT-002"
+      ]
+    },
+    {
+      "id": "LAB-002",
+      "type": "lab",
+      "path": "labs/pickup-recovery/README.md",
+      "maturity": "tested",
+      "business_symptom": "A missing pickup and a disputed release after a batch import",
+      "related": [
+        "PAT-002",
+        "PAT-003",
+        "PAT-004"
+      ]
+    },
+    {
+      "id": "PAT-003",
+      "type": "pattern",
+      "path": "patterns/reconciliation.md",
+      "maturity": "demonstrated",
+      "business_symptom": "Missing records that no retry will find",
+      "related": [
+        "LAB-002",
+        "PAT-002",
+        "PAT-004",
+        "LAB-010",
+        "LAB-013"
+      ],
+      "block": {
+        "name": "Reconciliation",
+        "needs": [
+          "stable ID",
+          "source list",
+          "target list"
+        ],
+        "gives": [
+          "repeatable delivery",
+          "mismatch signal"
+        ],
+        "action": "Compare a complete source list with the target. Resubmit missing IDs and flag conflicts.",
+        "cost": "A late list can create a false alarm. The scan adds delay.",
+        "check": "Skip an ID. Run the comparison twice and verify the missing record returns once."
+      }
+    },
+    {
+      "id": "PAT-004",
+      "type": "pattern",
+      "path": "patterns/exception-register.md",
+      "maturity": "demonstrated",
+      "business_symptom": "Conflicting values with no owner for a decision",
+      "related": [
+        "LAB-002",
+        "PAT-003"
+      ],
+      "block": {
+        "name": "Exception register",
+        "needs": [
+          "mismatch signal",
+          "exception owner"
+        ],
+        "gives": [
+          "visible dispute"
+        ],
+        "action": "Keep both values and give the dispute to a named owner.",
+        "cost": "An open case still needs a decision and a deadline.",
+        "check": "Repeat the mismatch after a restart. Expect one open case with both values."
+      }
+    },
+    {
+      "id": "SKILL-003",
+      "type": "skill",
+      "path": "skills/workbench-guide/SKILL.md",
+      "maturity": "proposed",
+      "business_symptom": "Learn why a business outcome is missing after a failure",
+      "related": [
+        "LAB-001",
+        "LAB-002",
+        "EX-001"
+      ]
+    },
+    {
+      "id": "LAB-013",
+      "type": "lab",
+      "path": "labs/return-deadline/README.md",
+      "maturity": "tested",
+      "business_symptom": "Two returns on one order have missing or late credit records after a restart and a refund deadline",
+      "related": ["PAT-001", "PAT-002", "PAT-003", "SKILL-004", "LAB-008", "LAB-006"]
+    },
+    {
+      "id": "SKILL-004",
+      "type": "skill",
+      "path": "skills/workbench-compose/SKILL.md",
+      "maturity": "proposed",
+      "business_symptom": "Combine recovery blocks and explain a design decision",
+      "related": [
+        "LAB-013",
+        "DEC-001",
+        "PAT-001",
+        "PAT-002",
+        "PAT-003",
+        "PAT-004"
+      ]
+    },
+    {
+      "id": "SKILL-005",
+      "type": "skill",
+      "path": "skills/workbench-demo/SKILL.md",
+      "maturity": "proposed",
+      "business_symptom": "Show a failure and its recovery to an audience",
+      "related": [
+        "LAB-001",
+        "LAB-002"
+      ]
+    },
+    {
+      "id": "SKILL-006",
+      "type": "skill",
+      "path": "skills/workbench-grow/SKILL.md",
+      "maturity": "proposed",
+      "business_symptom": "Turn an open question or a failed demo into a tested improvement",
+      "related": [
+        "SKILL-003",
+        "SKILL-005"
+      ]
+    },
+    {
+      "id": "DEC-002",
+      "type": "decision-guide",
+      "path": "factory/DECISION.md",
+      "maturity": "proposed",
+      "business_symptom": "Decide how to grow a library without losing its evidence",
+      "related": [
+        "SKILL-006",
+        "DEC-001",
+        "LAB-012"
+      ]
+    },
+    {
+      "id": "LAB-003",
+      "type": "lab",
+      "path": "labs/worker-race/README.md",
+      "maturity": "tested",
+      "business_symptom": "Two concurrent workers process a duplicate request or conflicting quantities",
+      "related": [
+        "PAT-002",
+        "ANTI-001",
+        "LAB-002"
+      ]
+    },
+    {
+      "id": "EX-001",
+      "type": "exercise",
+      "path": "exercises/decision-defence/README.md",
+      "maturity": "proposed",
+      "business_symptom": "A learner can name a pattern but cannot defend a decision when requirements change",
+      "related": [
+        "SKILL-003",
+        "SKILL-005",
+        "PAT-002",
+        "ANTI-001"
+      ]
+    },
+    {
+      "id": "LAB-004",
+      "type": "lab",
+      "path": "labs/sensor-handoff/README.md",
+      "maturity": "tested",
+      "business_symptom": "A sensor reading is missing or duplicated after a bridge retry or expiry",
+      "related": [
+        "CMP-003",
+        "PAT-002",
+        "SKILL-005"
+      ]
+    },
+    {
+      "id": "GUIDE-001",
+      "type": "guide",
+      "path": "skills/BYTES.md",
+      "maturity": "proposed",
+      "business_symptom": "Learn how to explain, configure and apply each project skill with a worked example",
+      "related": [
+        "SKILL-001",
+        "SKILL-002",
+        "SKILL-003",
+        "SKILL-004",
+        "SKILL-005",
+        "SKILL-006",
+        "SKILL-007",
+        "SKILL-008",
+        "SKILL-009",
+        "SKILL-010",
+        "SKILL-011",
+        "SKILL-012",
+        "SKILL-013",
+        "SKILL-014"
+      ]
+    },
+    {
+      "id": "SKILL-007",
+      "type": "skill",
+      "path": "skills/sensor-lab/SKILL.md",
+      "maturity": "proposed",
+      "business_symptom": "Investigate a missing sensor reading in a fresh local broker experiment",
+      "related": [
+        "LAB-004",
+        "SKILL-005"
+      ]
+    },
+    {
+      "id": "LAB-005",
+      "type": "lab",
+      "path": "labs/model-import/README.md",
+      "maturity": "tested",
+      "business_symptom": "An imported model opens but a payment decision, owner or relationship may be missing",
+      "related": [
+        "ARCH-002",
+        "SKILL-005"
+      ]
+    },
+    {
+      "id": "LAB-006",
+      "type": "lab",
+      "path": "labs/ai-observability/README.md",
+      "maturity": "tested",
+      "business_symptom": "Agent tool calls have missing results or repeated IDs across sessions. An MCP timeout leaves a credit uncertain after retry.",
+      "related": [
+        "LAB-003",
+        "LAB-013",
+        "ANTI-001",
+        "SKILL-008",
+        "SKILL-003",
+        "SKILL-005",
+        "SKILL-014"
+      ]
+    },
+    {
+      "id": "LAB-007",
+      "type": "lab",
+      "path": "labs/retry-policy/README.md",
+      "maturity": "tested",
+      "business_symptom": "Retry traffic grows during an outage and packing orders miss their deadline",
+      "related": [
+        "ANTI-001",
+        "PAT-002",
+        "LAB-001",
+        "SKILL-008"
+      ]
+    },
+    {
+      "id": "SKILL-008",
+      "type": "skill",
+      "path": "skills/retry-review/SKILL.md",
+      "maturity": "proposed",
+      "business_symptom": "Decide when to stop a retry after a rejection or lost reply",
+      "related": [
+        "LAB-006",
+        "LAB-007",
+        "ANTI-001",
+        "PAT-002"
+      ]
+    },
+    {
+      "id": "LAB-008",
+      "type": "lab",
+      "path": "labs/reservation-recovery/README.md",
+      "maturity": "tested",
+      "business_symptom": "A cancelled order still holds stock and the refund is uncertain after a failed reservation",
+      "related": [
+        "DEC-001",
+        "PAT-002",
+        "PAT-004",
+        "SKILL-001",
+        "LAB-007"
+      ]
+    },
+    {
+      "id": "LAB-009",
+      "type": "lab",
+      "path": "labs/order-contracts/README.md",
+      "maturity": "tested",
+      "business_symptom": "An old client cannot submit an order after an API contract adds a required field",
+      "related": [
+        "ARCH-001",
+        "LAB-001",
+        "PAT-002",
+        "SKILL-009"
+      ]
+    },
+    {
+      "id": "SKILL-009",
+      "type": "skill",
+      "path": "skills/api-contract-review/SKILL.md",
+      "maturity": "proposed",
+      "business_symptom": "Review API compatibility during a mixed client and server rollout",
+      "related": [
+        "LAB-009",
+        "SKILL-001",
+        "GUIDE-001"
+      ]
+    },
+    {
+      "id": "LAB-010",
+      "type": "lab",
+      "path": "labs/event-replay/README.md",
+      "maturity": "tested",
+      "business_symptom": "A missing pickup or changed event version leaves gaps during replay of a CDC feed",
+      "related": [
+        "LAB-002",
+        "PAT-003",
+        "PAT-002",
+        "PAT-004",
+        "SKILL-010"
+      ]
+    },
+    {
+      "id": "SKILL-010",
+      "type": "skill",
+      "path": "skills/event-replay-review/SKILL.md",
+      "maturity": "proposed",
+      "business_symptom": "Review a backfill when an event schema changes and older records cannot be decoded",
+      "related": [
+        "LAB-010",
+        "PAT-003",
+        "GUIDE-001"
+      ]
+    },
+    {
+      "id": "LAB-011",
+      "type": "lab",
+      "path": "labs/order-access/README.md",
+      "maturity": "tested",
+      "business_symptom": "A trusted caller may read an order but cannot release it despite a valid access token",
+      "related": [
+        "ARCH-002",
+        "LAB-009",
+        "SKILL-011"
+      ]
+    },
+    {
+      "id": "SKILL-011",
+      "type": "skill",
+      "path": "skills/access-policy-review/SKILL.md",
+      "maturity": "proposed",
+      "business_symptom": "Review service permissions when the authenticated caller and the business action cross a trust boundary",
+      "related": [
+        "LAB-011",
+        "ARCH-002",
+        "GUIDE-001"
+      ]
+    },
+    {
+      "id": "SKILL-012",
+      "type": "skill",
+      "path": "skills/alert-review/SKILL.md",
+      "maturity": "proposed",
+      "business_symptom": "Review overdue work when late scans or missing replies hide the actual deadline",
+      "related": [
+        "LAB-001",
+        "LAB-006",
+        "PAT-001",
+        "GUIDE-001"
+      ]
+    },
+    {
+      "id": "LAB-012",
+      "type": "lab",
+      "path": "labs/shared-sessions/README.md",
+      "maturity": "tested",
+      "business_symptom": "Two facilitators edit stale drafts and need shared sessions that survive a restart",
+      "related": [
+        "DEC-002",
+        "LAB-003",
+        "PAT-002",
+        "SKILL-013"
+      ]
+    },
+    {
+      "id": "SKILL-013",
+      "type": "skill",
+      "path": "skills/hosting-review/SKILL.md",
+      "maturity": "proposed",
+      "business_symptom": "Compare deployment cost and recovery ownership before moving a local workshop to shared hosting",
+      "related": [
+        "LAB-012",
+        "DEC-002",
+        "GUIDE-001"
+      ]
+    },
+    {
+      "id": "SKILL-014",
+      "type": "skill",
+      "path": "skills/observability-review/SKILL.md",
+      "maturity": "proposed",
+      "business_symptom": "Agent telemetry is missing or conflicting and an operator needs a safe next check before retrying",
+      "related": ["LAB-006", "SKILL-008", "GUIDE-001"]
     }
   ]
 }

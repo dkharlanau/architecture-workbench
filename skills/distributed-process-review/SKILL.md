@@ -22,6 +22,20 @@ assumptions and ask focused questions.
    product features. Do not assume atomic cross-system transactions.
 6. Produce a concise ADR, acceptance tests, monitoring and unresolved decisions.
 
+## When a completed step needs compensation
+
+For a worked example use [Reservations](../../labs/reservation-recovery/README.md)
+and run `python3 tools/workbench.py demo reservations --json` at the root.
+Compare `before_intervention` with the last row of each run. Separate the
+caller's last reply from the participant's ledger. During a lesson pause
+at the lost reply before revealing the saved amount.
+
+For each real step, name the original effect, the action that offsets it,
+the key that makes a repeat safe, proof of completion and the owner while
+the outcome is unknown. Check whether another order changed the balance.
+A unique order ID only suffices here because the example permits one full
+reversal per ledger. Challenge the design with two partial refunds.
+
 ## Output
 - Business invariant and assumptions.
 - Failure matrix: trigger, visible symptom, business impact, recovery, owner.

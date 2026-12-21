@@ -1,0 +1,4 @@
+interface:
+  display_name: "Workbench Guide"
+  short_description: "Learn architecture from one business failure"
+  default_prompt: "Use $workbench-guide to teach me why a missing pickup needs a separate check."

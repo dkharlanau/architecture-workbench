@@ -1,0 +1,10 @@
+{
+  "synthetic": true,
+  "schema_version": 1,
+  "responses": {
+    "opt_in": "met",
+    "privacy": "met",
+    "correlation": "gap",
+    "backend_query": "gap"
+  }
+}

@@ -1,21 +1,41 @@
 # Roadmap
 
-Prioritize the ability to use an idea, not the number of documents.
-Each issue is complete only when the learner can explain the trade-off and
-produce a concrete artifact. These are proposed, not completed items.
+The [backlog](BACKLOG.md) holds the open work. This page explains the order
+and the evidence that would justify moving forward.
 
-| Priority | Investigation | Deliverable and acceptance evidence |
-|---|---|---|
-| P0 | Architecture Modeling — model pack delivered | [Order-to-Cash model pack](reference-architectures/order-to-cash/README.md); next verify import/rendering in modelling tools and try the learner exercise |
-| P0 | Kafka vs RabbitMQ | Compare delivery, retention, routing, replay and operational ownership; demonstrate a use case in each |
-| P0 | Saga | Simulate failure after payment and stock reservation; show compensation and reconciliation |
-| P0 | Retry and circuit breaker | Measure requests and recovery under a fault; compare bounded retries with immediate retry |
-| P1 | API contracts | OpenAPI example and compatibility tests |
-| P1 | Data contracts and CDC | Demonstrate an event schema change and reconciliation |
-| P1 | Observability | Define business completion SLI, SLO, correlation and alert |
-| P1 | OAuth, JWT and mTLS | Diagram trust boundaries and compare identity and transport authentication |
-| P1 | AI architecture review | Evaluate review skill against synthetic cases with explicit rubrics |
-| P2 | Deployment and operations | Compare one-process, container and managed deployment approaches |
+## Ready to teach · Recovery and decision defence
 
-For each investigation deliver a one-page explanation, a model or reproducible
-tool, decision criteria, evidence and a short learner exercise.
+The labs cover lost confirmations, disputed pickups, concurrent requests,
+[retry limits during an outage](labs/retry-policy/README.md),
+[compensation after a cancellation](labs/reservation-recovery/README.md),
+[an API upgrade with old clients](labs/order-contracts/README.md)
+and [mixed event versions during replay](labs/event-replay/README.md).
+[WB-104](exercises/decision-defence/README.md) adds an independent attempt
+and a guided revision. The scoring criteria still need learner trials.
+
+## Now · Check the boundaries
+
+The [Order-to-Cash model pack](reference-architectures/order-to-cash/README.md)
+has [versioned import evidence](labs/model-import/README.md). The [messaging comparison](projects/messaging-platforms/README.md)
+now has [three broker runs and a bridge test](labs/sensor-handoff/README.md). A licensed EMS run remains open.
+The [order access lab](labs/order-access/README.md) checks who may
+release an order. The [alert exercise](labs/order-confirmation/ALERTS.md)
+shows how a restart changes the opening time and why a late first scan
+can hide part of a delay.
+
+**Ready to expand when** each completed example has a reproducible check,
+a short explanation, an evidence limit and a reason to reconsider. See
+WB-115 for the evidence required from EMS.
+
+## Transfer the design to a new problem
+
+The [shared session comparison](labs/shared-sessions/README.md) explores
+how two facilitators can keep one current draft across a restart.
+The [returns exercise](labs/return-deadline/README.md) tests when the
+same recovery blocks can meet a shorter deadline. The
+[MCP timeout exercise](labs/ai-observability/README.md#did-the-timed-out-tool-already-save-the-credit)
+traces a lost reply and checks the original credit time. The local trace
+viewer labels missing and ambiguous links in a partial recording.
+
+Use the [factory guide](factory/README.md) to take one item through a full
+cycle. The [change log](CHANGELOG.md) keeps completed work separate.

@@ -1,0 +1,21 @@
+{
+  "synthetic": true,
+  "version": "idoc-fixture-1",
+  "cases": [
+    {"id": "C1", "expected": {"cause": "missing_segment", "severity": "high", "action": "request_correction"}},
+    {"id": "C2", "expected": {"cause": "invalid_quantity", "severity": "high", "action": "request_correction"}},
+    {"id": "C3", "expected": {"cause": "route_unavailable", "severity": "medium", "action": "retry_later"}}
+  ],
+  "workflows": {
+    "A": [
+      {"case": "C1", "execution": "completed", "diagnosis": {"cause": "missing_segment", "severity": "high", "action": "request_correction"}},
+      {"case": "C2", "execution": "completed", "diagnosis": {"cause": "invalid_quantity", "severity": "low", "action": "retry_later"}},
+      {"case": "C3", "execution": "error", "diagnosis": null}
+    ],
+    "B": [
+      {"case": "C1", "execution": "completed", "diagnosis": {"cause": "missing_segment", "severity": "high", "action": "request_correction"}},
+      {"case": "C2", "execution": "completed", "diagnosis": {"cause": "invalid_quantity", "severity": "high", "action": "request_correction"}},
+      {"case": "C3", "execution": "completed", "diagnosis": {"cause": "route_unavailable", "severity": "medium", "action": "retry_later"}}
+    ]
+  }
+}

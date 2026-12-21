@@ -166,8 +166,12 @@ def check_c4(path):
     decls = re.findall(r'^\s*(\w+)\s*=\s*(person|softwareSystem|container)\s+"([^"]+)"', dsl, re.M)
     names = {key: (kind, name) for key,kind,name in decls}
     demand(len(names) == len(decls) and names, "Duplicate or missing C4 declarations")
-    for src,tgt in re.findall(r'^\s*(\w+)\s*->\s*(\w+)\s+"', dsl, re.M):
+    links = set(re.findall(r'^\s*(\w+)\s*->\s*(\w+)\s+"', dsl, re.M))
+    for src,tgt in links:
         demand(src in names and tgt in names, f"Broken C4 relationship {src} -> {tgt}")
+    # The pack depends on these handoffs even if all four systems still exist.
+    for src, tgt in (("relay", "erp"), ("erp", "wms"), ("wms", "erp"), ("bank", "erp")):
+        demand((src, tgt) in links, f"Missing C4 handoff: {src} -> {tgt}")
     for view in ("systemLandscape", "systemContext", "container portal"):
         demand(re.search(r'^\s*'+view+r'\s+', dsl, re.M), f"Missing C4 view: {view}")
     return names
@@ -213,8 +217,8 @@ def check_pack(pack=PACK):
            "Business activity traceability coverage mismatch")
     outcomes = trace["outcomes"]
     demand({o["bpmn"] for o in outcomes} == ends and len(outcomes) == len(ends), "Outcome coverage mismatch")
-    demand(sum(o["classification"] == "cash-cleared" for o in outcomes) == 1,
-           "Exactly one successful cash-cleared outcome required")
+    demand([o["bpmn"] for o in outcomes if o["classification"] == "cash-cleared"] == ["b-cash"],
+           "Only b-cash represents cash clearance")
     for o in outcomes:
         demand(o["classification"] in {"cash-cleared","exception-handover"}, "Unknown outcome class")
         demand(membership[o["bpmn"]] == o["owner"], f"Outcome owner mismatch: {o['bpmn']}")

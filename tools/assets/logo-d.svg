@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">Evidence and decision mark</title>
+  <desc id="desc">An abstract cobalt disc crossed by evidence paths and a red decision point.</desc>
+  <circle cx="64" cy="64" r="58" fill="#1254f5"/>
+  <path d="M26 39h43c15 0 27 12 27 27s-12 27-27 27H42" fill="none" stroke="#fbf9f3" stroke-width="7" stroke-linecap="round"/>
+  <path d="M35 22v84M22 64h84" fill="none" stroke="#fbf9f3" stroke-width="2" stroke-opacity=".55"/>
+  <circle cx="69" cy="66" r="10" fill="#d9343b" stroke="#fbf9f3" stroke-width="4"/>
+</svg>

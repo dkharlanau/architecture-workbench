@@ -23,5 +23,9 @@ Before choosing a broker, API or middleware, ask:
 Acceptance examples: duplicate delivery yields one local effect; lost
 response is recoverable; aged exceptions are visible; conflicts are rejected.
 
+Try [a cancelled reservation](../labs/reservation-recovery/README.md).
+Compare what a person sees after a lost reply with what each system saved.
+Check how another order changes the stock balance before choosing an undo step.
+
 Write a [decision record](../templates/adr.md), with actual product capabilities
 verified against release-specific sources.

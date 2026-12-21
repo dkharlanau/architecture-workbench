@@ -24,6 +24,9 @@ class OrderStore:
             CREATE TABLE IF NOT EXISTS orders (
                 id TEXT PRIMARY KEY, quantity INTEGER NOT NULL CHECK(quantity > 0)
             );
+            CREATE TABLE IF NOT EXISTS order_times (
+                id TEXT PRIMARY KEY, committed_minute INTEGER NOT NULL CHECK(committed_minute >= 0)
+            );
             CREATE TABLE IF NOT EXISTS outbox (
                 id TEXT PRIMARY KEY, quantity INTEGER NOT NULL,
                 sent INTEGER NOT NULL DEFAULT 0
@@ -34,9 +37,11 @@ class OrderStore:
         self.db.close()
 
     def create(self, order_id: str, quantity: int, *, reliable: bool = True,
-               fail_before_commit: bool = False) -> bool:
+               fail_before_commit: bool = False, committed_minute: int | None = None) -> bool:
         if not order_id or type(quantity) is not int or quantity <= 0:
             raise ValueError("Order ID and positive integer quantity required")
+        if committed_minute is not None and (type(committed_minute) is not int or committed_minute < 0):
+            raise ValueError("Use a nonnegative simulated commit minute")
         with self.db:
             existing = self.db.execute(
                 "SELECT quantity FROM orders WHERE id=?", (order_id,)
@@ -46,6 +51,8 @@ class OrderStore:
                     raise Conflict("Order ID reused with different quantity")
                 return False
             self.db.execute("INSERT INTO orders VALUES (?, ?)", (order_id, quantity))
+            if committed_minute is not None:
+                self.db.execute("INSERT INTO order_times VALUES (?, ?)", (order_id, committed_minute))
             if reliable:
                 self.db.execute(
                     "INSERT INTO outbox(id, quantity) VALUES (?, ?)", (order_id, quantity)

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Workbench Grow"
+  short_description: "Test and deliver one Workbench improvement"
+  default_prompt: "Use $workbench-grow to complete one local backlog item and show the checks."

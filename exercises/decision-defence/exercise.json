@@ -1,0 +1,74 @@
+{
+  "case": {
+    "title": "Did the customer receive two credits?",
+    "brief": "A returns desk accepts a jacket and saves return R-41. A separate service issues 40 credits. Its reply is lost. The clerk presses Submit again. Customers can return other items from the same order.",
+    "challenge": "The credit service cannot recognise repeated requests. It sends a complete report with return IDs the next morning. The business can wait one day. What changes in your design and why?"
+  },
+  "demo": {
+    "title": "Should the warehouse add the item again?",
+    "brief": "A shop accepts a returned lamp. The returns desk saves R-12. A separate warehouse service adds one lamp to stock. Its reply is lost and the clerk tries again.",
+    "challenge": "The warehouse cannot check for duplicate requests. A complete stock report with return IDs arrives every hour. Operations can wait an hour. Defend or change your choice."
+  },
+  "prompts": [
+    "What do you predict after the retry?",
+    "Which design would you choose? Who handles a failure?",
+    "How would you test the most dangerous failure? What would you measure?",
+    "Which alternative did you reject? What would change your choice?"
+  ],
+  "criteria": [
+    {
+      "name": "Owner",
+      "levels": ["No one owns the exception.", "Names a responsible role.", "Names the role, the action and when to act."],
+      "hint": "If the outcome stays unknown, who checks it and when?"
+    },
+    {
+      "name": "Boundary",
+      "levels": ["Treats local success as proof of the remote effect.", "Separates the two writes but leaves a repeat or an unknown outcome unsafe.", "Tracks the operation across both writes and handles an unknown result safely under the new constraint."],
+      "hint": "Draw both systems. Mark the last fact each system can prove. What identifies one return?"
+    },
+    {
+      "name": "Evidence",
+      "levels": ["No test of the failure.", "Names a failure test without a measurable remote outcome.", "Forces a failure after the remote write and checks the exact effect after a retry."],
+      "hint": "Drop the reply at a precise moment. Which record would you count after retrying?"
+    },
+    {
+      "name": "Trade-off",
+      "levels": ["Gives no alternative or ignores the challenge.", "Names an alternative or cost without defending the change.", "Compares the cost of two options and adapts or defends the decision under the new constraint."],
+      "hint": "Which requirement makes the alternative worth its cost? Revisit the new constraint."
+    }
+  ],
+  "examples": [
+    {
+      "answers": [
+        "The lamp could be added twice.",
+        "The returns team owns failures. I would save R-12 once at the desk and retry the warehouse call.",
+        "I would drop the reply and check that the desk still has one record.",
+        "A manual count is slower. I prefer an automatic retry.",
+        "I would retry because the desk still has only one R-12."
+      ],
+      "scores": [1, 0, 1, 1],
+      "notes": [
+        "The returns team is named. Its next action and deadline are missing.",
+        "One desk record cannot stop two warehouse updates. The retry remains unsafe.",
+        "The reply is dropped, but only the local record is checked.",
+        "The answer recognises delay but ignores the lack of duplicate protection."
+      ]
+    },
+    {
+      "answers": [
+        "Two warehouse updates are possible even with one desk record.",
+        "Save R-12 and a pending action together. Send R-12 once. Retry automatically only if the warehouse guarantees one change per ID. Otherwise keep the result pending. The stock lead checks unresolved items at the next report.",
+        "Start with ten lamps. Save the eleventh in the warehouse, lose the reply and press Submit twice. Check for exactly one R-12 stock entry and eleven lamps after the report.",
+        "Immediate retry is faster if the warehouse protects the ID. Without that guarantee I prefer an hour of delay to a second stock increase.",
+        "Hold R-12. The stock lead matches it against the complete hourly report. Close a match. Investigate missing entries and check for late work before resending. The one-hour wait fits the new limit."
+      ],
+      "scores": [2, 2, 2, 2],
+      "notes": [
+        "The stock lead checks unresolved work at the next hourly report.",
+        "The answer separates the desk and warehouse writes and holds an uncertain result.",
+        "It loses the reply after the write and checks one stock entry and eleven lamps.",
+        "It trades speed for a safe check and explains why the hour is acceptable."
+      ]
+    }
+  ]
+}

@@ -17,6 +17,15 @@ flowchart LR
     Relay -->|Mark sent| Store
 ```
 
+The [order contract exercise](../labs/order-contracts/README.md) tests the
+first arrow. A rejected request creates no new intent. A previous attempt
+with the same ID may already have committed an order and an intent.
+
+The [alert exercise](../labs/order-confirmation/ALERTS.md) watches the
+pending intent at the order service. The receiver can already have the
+confirmation while that intent still appears overdue. Operations needs
+a way to check the receiver by ID.
+
 ### Fault sequence
 
 ```mermaid

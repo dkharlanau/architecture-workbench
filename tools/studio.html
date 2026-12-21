@@ -1,0 +1,1175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture Workbench</title>
+<style>
+/* Match dkharlanau.github.io/assets/css/tokens.css. Embedded fonts keep the offline file portable. */
+@font-face{font-family:Inter;src:url(data:font/woff2;base64,INTER_FONT);font-weight:100 900;font-display:swap}
+@font-face{font-family:"Source Serif 4";src:url(data:font/woff2;base64,SERIF_FONT);font-weight:200 900;font-display:swap}
+:root{--ink:#1f242c;--muted:#57606e;--paper:#fff;--line:#e3e6ea;--accent:#1254f5;--soft:#eef3fe;--rust:#b3261e;--serif:"Source Serif 4",Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+main,header{width:min(1200px,92vw);margin:auto}
+header,.row,nav,.actions,.brand,.modes,.switches{display:flex;align-items:center}
+header,.row,nav,.actions{justify-content:space-between;gap:18px}
+header{height:64px;gap:26px;font-size:17px;font-weight:500}
+header a{color:inherit;text-decoration:none}
+header a:hover,header a:first-child+ a{color:var(--accent)}
+.brand{margin-right:auto}
+.site{border-bottom:1px solid var(--line)}
+.crumbs{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0;color:var(--muted);font-size:15px}
+.crumbs a{color:inherit;text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+.crumbs span{color:var(--ink)}
+button{font:inherit;font-size:15px;color:inherit;background:transparent;border:0;padding:10px 16px;cursor:pointer;border-radius:7px;font-weight:600}
+button:hover{background:var(--soft)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+button:disabled{opacity:.5;cursor:default}
+.modes{gap:4px;flex-wrap:wrap}
+.modes button{color:var(--muted);border-radius:0;border-bottom:2px solid transparent;padding:10px 7px}
+.modes [aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+.primary{background:var(--accent);color:white}
+.primary:hover{background:#0d3fd0}
+nav{border-bottom:1px solid var(--line);margin:20px 0 28px}
+.switches{gap:4px;flex-wrap:wrap}
+.switches button{font-weight:500;color:var(--ink);padding:8px 13px;border-radius:4px}
+.switches [aria-pressed=true]{background:var(--soft);color:var(--accent);font-weight:600}
+.kicker{font-size:15px;font-weight:600;color:var(--accent)}
+.muted,footer{color:var(--muted);font-size:14px}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:var(--serif);font-weight:550;line-height:1.22;letter-spacing:-.025em}
+h1{font-size:clamp(33px,4vw,48px);margin:8px 0 12px}
+h2{font-size:clamp(26px,3vw,34px);margin:8px 0 12px}
+.hero p,#rule{font:400 clamp(20px,2vw,24px)/1.45 var(--serif);max-width:740px}
+#returnCase,summary{color:var(--accent)}
+.track{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;position:relative;margin-top:34px}
+.track:before{content:"";position:absolute;top:19px;left:19px;right:calc(25% - 29px);border-top:1px dashed var(--line)}
+.track button{text-align:left;position:relative;color:var(--muted);padding:0;font-size:15px;font-weight:500;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.track button:hover{background:none;color:var(--accent)}
+.node{background:white;border:1px solid var(--line);border-radius:50%;width:39px;height:39px;display:grid;place-items:center;font:15px ui-monospace,monospace}
+.track button.active{color:var(--accent)}
+.active .node{background:var(--accent);border-color:var(--accent);color:white}
+.past .node{background:var(--accent);color:#fff}
+.detail{display:grid;grid-template-columns:1.1fr 1fr;gap:5%;margin:32px 0;align-items:start}
+.explain{font-size:18px;line-height:1.55}
+.explain .kicker,.panel .kicker{color:var(--accent)}
+.panel{background:white;border:1px solid var(--line);border-radius:8px;padding:24px}
+.prompt{font-size:19px;margin-top:9px}
+.actions{margin:22px 0;justify-content:flex-start;flex-wrap:wrap;gap:8px}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 6px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{font-size:13px;color:var(--muted);font-weight:500}
+tr:last-child td{border:0;color:var(--accent);font-weight:bold}
+details{margin-top:12px;font-size:14px;color:var(--muted)}
+summary{cursor:pointer}
+pre{max-height:250px;overflow:auto;font-size:12px}
+.builder{display:grid;grid-template-columns:1.05fr 1fr;gap:26px;margin-top:18px;align-items:start}
+.picker{display:grid;gap:10px;margin-top:14px}
+label{display:flex;gap:12px;align-items:start;cursor:pointer;padding:16px;border-radius:9px;border:1px solid var(--line);background:#fff}
+label:has(:checked){border-color:var(--accent);background:var(--soft)}
+input{accent-color:var(--accent);width:20px;height:20px;flex:none;margin:3px 0 0}
+label small{display:block;color:var(--muted);font-size:14px;margin-top:3px}
+.status{color:var(--accent);font-weight:650;margin-bottom:12px}
+.warn{color:var(--rust)}
+ol,ul{padding-left:20px;margin:12px 0}
+li{padding:2px}
+footer{border-top:1px solid var(--line);margin:28px 0;padding-top:16px}
+[hidden]{display:none!important}
+@media(max-width:760px){
+header{font-size:15px;gap:14px}
+nav{align-items:flex-start;flex-direction:column;gap:12px;padding:0 0 12px}
+.modes{gap:0}
+.modes button{font-size:14px;padding:9px 6px}
+nav{gap:6px}
+
+.switches{gap:2px;width:100%;justify-content:space-between}
+.switches button{padding:7px;font-size:14px}
+
+.track{gap:8px;margin-top:24px}
+.track button{font-size:13px;line-height:1.35;overflow-wrap:anywhere}
+.detail,.builder{grid-template-columns:1fr;gap:16px;margin-top:22px}
+.panel{padding:17px}
+table{font-size:14px}
+.actions{margin-bottom:8px}
+}
+@media print{button,header,nav,.track{display:none}.hero{background:white;color:var(--ink);padding:0}.hero p,.hero .kicker{color:var(--ink)}}
+.releaseGrid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:28px 0}
+
+
+#release h2{font-size:28px}
+#release .panel p{margin:10px 0}
+#release .actions{margin:12px 0 0}
+#release .switches{margin:10px 0}
+#release a{color:var(--accent)}
+#route{font:600 14px/1.5 ui-monospace,monospace;color:var(--accent)}
+#release .panel{min-width:0;overflow-wrap:anywhere}
+#release .switches button{font-size:14px;padding:8px 10px}
+@media(max-width:820px){.releaseGrid{grid-template-columns:1fr}}
+#race .switches{margin:20px 0;justify-content:flex-start}
+#race .panel{min-width:0}
+#race .panel h2{font-size:26px}
+#race .panel p{margin:10px 0}
+#race .actions{margin:14px 0 0}
+#race table{font-size:15px}
+#race td,#race th{text-align:left;overflow-wrap:anywhere}
+#race tr.highlight{background:var(--soft)}
+#race tr:last-child td{color:inherit;font-weight:500}
+#race .releaseGrid{align-items:start;margin:16px 0}
+#race .kicker{font-size:14px}
+#race .switches button{padding:8px 10px}
+#race .muted{margin-top:12px}
+@media(max-width:520px){#race table{font-size:13px}#race td,#race th{padding:8px 3px}.modes{flex-wrap:wrap}}
+#defence h1:focus{outline:none}
+#defence .hero p{max-width:870px}
+.defenceGrid{display:grid;grid-template-columns:1fr 1.12fr;align-items:start;gap:24px;margin:26px 0}
+.defenceGrid .panel{min-width:0;overflow-wrap:anywhere}
+.defenceGrid h2{font-size:28px}
+.defenceGrid p{margin:8px 0 16px;white-space:pre-line}
+.defenceGrid .anchor{font-size:15px;margin:4px 0;color:var(--muted)}
+.defenceGrid label{display:block;padding:0;border:none;font-weight:600;margin:18px 0 10px;cursor:default}
+.defenceGrid textarea,.defenceGrid select{font:400 16px/1.5 Inter,sans-serif;display:block;width:100%;margin-top:6px;padding:9px;border:1px solid #9ca5b3;color:inherit;background:white;border-radius:5px;resize:vertical}
+.defenceGrid .switches{margin-bottom:18px;justify-content:flex-start}
+.defenceGrid .switches button{padding:7px 9px}
+.defenceGrid table{margin:18px 0}
+.defenceGrid .actions{margin-bottom:0}
+@media(max-width:880px){.defenceGrid{grid-template-columns:1fr;gap:16px}.defenceGrid .panel{padding:16px}}
+nav{flex-wrap:wrap;row-gap:4px}
+.labLinks{width:100%;border-top:1px solid var(--line)}
+@media(max-width:760px){nav #cases{justify-content:flex-start}.labLinks{padding-top:4px}}
+#skills,#sensors{padding:8px 0 28px}
+#skills h1,#sensors h1{margin:8px 0}
+#scenarioList,#lessonList,#platform{margin:14px 0}
+#platform,#lessonList{border-bottom:1px solid var(--line);padding-bottom:12px}
+.route{display:flex;align-items:stretch;gap:26px;margin:20px 0}
+.route>div{flex:1;position:relative;background:var(--soft);padding:16px;border-radius:7px;font-weight:600}
+.route>div+div:before{content:"→";position:absolute;left:-21px;color:var(--muted)}
+.route small{display:block;font-weight:500;margin-top:6px}
+.route .missing{background:#fff1ee;color:#94271c}
+#lesson p,#trace p,#sectionMap p{max-width:76ch}
+#sectionMap summary{color:var(--accent);font-weight:600}
+#sectionMap p{margin:12px 0;overflow-wrap:anywhere}
+#skills,#sensors{overflow-wrap:anywhere}
+#lesson h3,#trace h3{margin:22px 0 6px}
+#lesson p,#trace p{margin:6px 0 14px}
+#trace pre,#lesson pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f7f9;padding:15px;font-size:15px}
+#trace summary{cursor:pointer;color:var(--accent);padding:12px 0}
+#lesson button,#trace button{margin-top:8px;color:var(--accent);border:1px solid var(--line)}
+@media(max-width:700px){.route{flex-direction:column;gap:20px}.route>div{padding:10px}.route>div+div:before{content:"↓";left:18px;top:-22px}.route small{display:inline;margin-left:8px}}
+#challenge button{border:1px solid var(--line);color:var(--accent);margin:10px 8px 0 0}
+#challenge p{max-width:72ch;margin-top:14px}
+#labStart p{max-width:72ch;margin:10px 0}
+#labStart pre{font-size:14px}
+#models{padding:6px 0 20px;overflow-wrap:anywhere}
+#models p{max-width:78ch;margin:10px 0 16px}
+#modelTools{border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:20px}
+#models button:not(.switches button),#models a{border:1px solid var(--line);color:var(--accent);display:inline-block;padding:9px 12px;margin:5px 8px 6px 0;border-radius:7px;text-decoration:none;font-size:15px}
+#models summary{color:var(--accent);padding:8px 0}
+#models figure{margin:16px 0;overflow:auto;border:1px solid var(--line)}
+#models img{display:block;max-width:100%;margin:auto;cursor:zoom-in}
+#models img.zoom{max-width:none;cursor:zoom-out}
+#models select{font:inherit;max-width:100%;padding:8px}
+#models h3{margin-top:18px}
+#modelResult{padding:12px 16px;background:var(--soft);border-left:3px solid var(--accent);margin:12px 0}
+#modelResult.warn{background:#fff1ee;border-color:var(--rust)}
+#models td,#models th{padding:8px;font-size:14px}
+@media(max-width:560px){#models td,#models th{padding:6px 2px;font-size:12px}}
+#retries{max-width:1040px;margin:auto}
+#retries .switches{margin:20px 0;justify-content:flex-start}
+#retryChoices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin:16px 0 24px}
+#retryChoices button{text-align:left;border:1px solid var(--line);display:flex;flex-direction:column;gap:6px;padding:15px}
+#retryChoices small{font-size:14px;font-weight:400;color:var(--muted)}
+#retryChoices [aria-pressed=true]{background:var(--soft);border-color:var(--accent);color:var(--accent)}
+#retryResult p{max-width:76ch;margin:10px 0}
+#retryResult tr:last-child td{font-weight:400;color:inherit}
+#retryTable{margin:14px 0}
+#retryTable td,#retryTable th{padding:10px 4px}
+#retryTable tr.selected{background:var(--soft)}
+#retryTable button{padding:3px;text-align:left;text-decoration:underline;text-underline-offset:3px}
+#retryClock{display:grid;gap:4px;margin:14px 0}
+#retryClock div{text-align:center;font-size:13px;color:var(--muted)}
+#retryClock b{display:block;background:#f2f4f7;border-radius:5px;padding:10px 0;margin-bottom:6px;font-size:17px}
+#retryClock .down{background:#fce9dd;color:#833812}
+#retryClock .up{background:#def4ea;color:#116246}
+#retryResult details{font-size:16px}
+@media(max-width:540px){
+#retryTable,#retryTable button,#retryTable th{font-size:13px}
+#retryTable th:first-child{width:24%}
+#retryChoices{grid-template-columns:1fr 1fr}
+#retryChoices button{padding:10px}
+#retryResult .panel{padding:12px}
+}
+#reservations{max-width:1040px;margin:auto}
+#reservations .switches{margin:20px 0 8px;justify-content:flex-start}
+#reservations .detail{margin:22px 0;gap:24px}
+#reservations .detail>*{min-width:0}
+#reservations .panel{background:#f9fafc}
+#reservations h3{margin:10px 0}
+#reservations .actions{margin:14px 0}
+#reserveOptions button{border:1px solid var(--line);background:white;text-align:left}
+#reserveOptions button:hover{background:var(--soft)}
+#reserveOptions button[aria-pressed=true]{border-color:var(--accent);background:var(--soft)}
+#stockStrip{display:flex;gap:4px;margin:12px 0}
+#stockStrip span{flex:1;text-align:center;font:600 13px/34px Inter;border-radius:4px;background:#d9efe5;color:#115444}
+#stockStrip .firstHold{background:#fce5cf;color:#783602}
+#stockStrip .otherHold{background:#dfe6fe;color:#163eaa}
+#reserveBalances{display:grid;grid-template-columns:1fr 1fr;gap:15px 8px;margin:20px 0 0}
+#reserveBalances dt{color:var(--muted);font-size:14px}
+#reserveBalances dd{margin:2px 0;font-size:18px;font-weight:600;overflow-wrap:anywhere}
+#reserveLog td,#reserveLog th{text-align:left;overflow-wrap:anywhere}
+#reserveLog{table-layout:fixed}
+#reserveLog td:nth-child(2),#reserveLog th:nth-child(2){width:22%}
+#reserveLog tr:last-child td{font-weight:600}
+#reserveFeedback{margin-bottom:12px}
+@media(max-width:520px){#reserveLog td,#reserveLog th{padding:8px 3px;font-size:13px}#reserveBalances dd{font-size:16px}}
+#contracts{max-width:1080px;margin:auto;overflow-wrap:anywhere}
+#contracts .detail{grid-template-columns:1fr 1fr;gap:16px;margin:24px 0;align-items:stretch}
+#contracts .panel{padding:18px;min-width:0}
+#contracts .switches{justify-content:flex-start;margin:10px 0}
+#contracts .switches button{padding:7px 9px;font-size:14px}
+#contracts pre{font-size:15px;background:#f6f7f9;white-space:pre-wrap;padding:14px;margin:12px 0 0;line-height:1.55}
+#contracts h3{margin:18px 0 8px}
+#contracts p:not(.hero p){max-width:76ch}
+#contracts .actions{margin:14px 0}
+#contracts .actions button{border:1px solid var(--line)}
+#contracts .actions [aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:var(--soft)}
+#contractVerdict{border-left:3px solid var(--accent);background:var(--soft);padding:15px 18px}
+#contractVerdict h3{margin:0 0 5px}
+#contracts details{font-size:16px}
+#contracts tr:last-child td:first-child,#contractReplay tr:last-child td{font-weight:400;color:inherit}
+#contracts td,#contracts th{padding:9px 5px;text-align:left}
+#contractMatrix td:not(:first-child){font-weight:600}
+#contractMatrix td.accept{color:#116246}
+#contractMatrix td.reject{color:var(--rust)}
+#contractMatrix td.activeCell{outline:2px solid var(--accent);outline-offset:-2px;background:var(--soft)}
+#contractReplay{table-layout:fixed}
+@media(max-width:760px){#contracts .detail{grid-template-columns:1fr}#contracts .panel{padding:12px}#contracts table{font-size:13px}#contracts th{font-size:12px}}
+#eventReplay{max-width:1060px;margin:auto;overflow-wrap:anywhere}
+#eventReplay .detail{gap:24px;margin:22px 0;align-items:start}
+#eventReplay .detail>*{min-width:0}
+#eventReplay .switches{margin:16px 0;justify-content:flex-start}
+#eventReplay .switches button{font-size:14px;padding:7px 10px}
+#eventReplay p{max-width:76ch}
+#eventReplay h3{margin:14px 0 6px}
+#eventReplay th,#eventReplay td{text-align:left;padding:8px 4px}
+#eventReplay tr:last-child td{font-weight:400;color:inherit}
+#eventReplay details{font-size:15px}
+#eventReplay pre{font-size:14px;white-space:pre-wrap;background:#f6f7f9;padding:12px}
+#eventReplay label{display:grid;grid-template-columns:36px 1fr;margin:9px 0;padding:10px;align-items:center;gap:8px}
+#eventReplay select{width:100%;font:inherit;color:var(--ink);background:var(--paper);padding:7px;border:1px solid #aab4c1;border-radius:5px}
+#eventReplay label small{grid-column:1/-1;margin:0}
+#eventReplay .panel h2{font-size:26px}
+#eventReplay .actions{margin:12px 0}
+#replayFeedback{font-weight:600;color:var(--accent)}
+#replayOutcomes{border-top:1px solid var(--line);padding-top:12px}
+@media(max-width:440px){#eventReplay th,#eventReplay td{font-size:13px}#eventReplay .panel{padding:12px}}
+#access .detail{gap:26px;margin:22px 0}
+#access .detail>*{min-width:0}
+#access .panel h2{font-size:26px}
+#access label{display:block;font-size:14px;color:var(--muted);padding:0;border:none;background:none}
+#access select{display:block;width:100%;min-width:0;border:1px solid #aab4c1;border-radius:6px;background:white;color:var(--ink);padding:9px;font:16px Inter,system-ui,sans-serif;margin-top:4px}
+#access .controls{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,.75fr) minmax(0,1fr);gap:12px;margin:22px 0 16px}
+#access th,#access td{text-align:left;font-size:15px;padding:9px 3px}
+#access th{width:36%;vertical-align:top;color:var(--muted)}
+#access tr:last-child td{font-weight:400;color:inherit}
+#access p:not(.hero p){margin:10px 0;max-width:76ch}
+#access .actions{margin:14px 0 0}
+#accessResult{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
+#accessFeedback{font-weight:650;color:var(--accent)}
+#access .path{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:14px 0}
+#access .path span{border-top:3px solid var(--line);padding:6px 0;font-size:13px;color:var(--muted)}
+#access .path .passed{border-color:var(--accent);color:var(--accent)}
+#access .path .stopped{border-color:var(--rust);color:var(--rust);font-weight:650}
+@media(max-width:760px){#access .controls{grid-template-columns:1fr 1.4fr}#access .controls label:first-child{grid-column:1/-1}#access .detail{gap:16px}#access .panel{padding:13px}#access select{font-size:14px}}
+#alerts .hero p{max-width:800px}
+#alertCases{margin:20px 0 10px;justify-content:flex-start}
+#alertSchedule{max-width:80ch}
+#alerts .detail{margin:22px 0;gap:24px;grid-template-columns:1fr 1.15fr}
+#alerts .detail>*{min-width:0}
+#alerts h2{font-size:26px;margin-bottom:10px}
+#alerts p:not(.hero p){margin:10px 0}
+#alerts #alertPredictions label{background:transparent;display:grid;grid-template-columns:1fr 125px;align-items:center;padding:10px 0;gap:10px;border:none;border-radius:0;border-bottom:1px solid var(--line)}
+#alerts select{font:inherit;font-size:15px;color:inherit;background:white;padding:8px;border-radius:5px;border:1px solid #939fae;width:100%}
+#alerts .actions{margin:14px 0 4px}
+#alerts input[type=range]{width:100%;margin:8px 0;cursor:pointer}
+#alertStrip{font-variant-numeric:tabular-nums;display:grid;gap:6px;margin:18px 0}
+#alertStrip>div{display:grid;align-items:center;gap:2px;grid-template-columns:94px repeat(var(--minutes),1fr)}
+#alertStrip span{font-size:13px;color:var(--muted);text-align:center}
+#alertStrip span:first-child{text-align:left}
+#alertStrip .tick{height:24px;border-radius:3px;background:#edf0f5;color:#505e6c;line-height:24px}
+#alertStrip .firing{background:#b93825;color:#fff}
+#alertStrip .waiting{background:#dce6ff;color:#1246b8}
+#alertStrip .selected{outline:2px solid var(--ink);outline-offset:0}
+#alertLesson{color:var(--accent);font-weight:600}
+#alertLegend{color:var(--muted);font-size:14px}
+#alerts th,#alerts td{padding:7px 3px;font-size:14px}
+#alerts tr:last-child td{color:inherit;font-weight:400}
+#alertPlayback{border-top:1px solid var(--line);padding-top:12px}
+@media(max-width:870px){#alerts .detail{grid-template-columns:1fr;gap:18px}}
+@media(max-width:450px){#alerts .panel{padding:12px}#alerts #alertPredictions label{grid-template-columns:minmax(0,1fr) 104px}#alerts select{font-size:13px;padding:7px 2px}#alertStrip>div{grid-template-columns:66px repeat(var(--minutes),1fr)}#alertStrip span{font-size:11px}#alerts th,#alerts td{font-size:12px}}
+#hosting .detail{grid-template-columns:1fr 1.2fr;gap:24px;margin:22px 0}
+#hosting .detail>*{min-width:0}
+#hosting h2{font-size:27px;margin:6px 0 12px}
+#hosting h3{font-size:16px;margin:14px 0 4px}
+#hosting p:not(.hero p){margin:9px 0;max-width:80ch}
+#hosting .actions{margin:14px 0 6px}
+#hosting .switches{justify-content:flex-start;margin:12px 0}
+#hosting .detail label{margin:6px 0;font-size:15px;padding:10px}
+#hosting .numbers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#hosting .numbers label{display:block;border:none;background:none;padding:0;font-size:14px;color:var(--muted)}
+#hosting input[type=number]{width:100%;height:auto;padding:7px 9px;font:16px Inter,system-ui,sans-serif;color:var(--ink);border:1px solid #9ca5b3;border-radius:5px}
+#hosting .estimate{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;margin:15px 0;font-variant-numeric:tabular-nums}
+#hosting .estimate span{grid-column:1/-1;font-size:14px;color:var(--muted)}
+#hosting .estimate i{display:block;height:7px;background:var(--accent);border-radius:3px;grid-column:1/-1}
+#hosting .estimate.excluded i{background:#9da7b7}
+#hostingBest,#hostingAnswer{font-weight:600;color:var(--accent)}
+#hostingProof{border-top:1px solid var(--line);margin-top:22px;padding-top:20px}
+#hosting th,#hosting td{text-align:left;font-size:14px;padding:8px 4px}
+#hosting tr:last-child td{color:inherit;font-weight:400}
+#hostingQuiz button{border:1px solid var(--line)}
+#hostingQuiz button[aria-pressed=true]{background:var(--soft);color:var(--accent)}
+@media(max-width:850px){#hosting .detail{grid-template-columns:1fr;gap:16px}#hosting .panel{padding:14px}}
+@media(max-width:450px){#hosting th,#hosting td{font-size:13px}#hosting .numbers{gap:6px}#hosting .estimate{font-size:14px}}
+#creditClock{margin:14px 0 20px;font-variant-numeric:tabular-nums}
+#creditClock .switches{justify-content:flex-start;gap:6px;margin:9px 0 16px}
+#creditClock button{border:1px solid var(--line);padding:6px 10px}
+#creditClock button[aria-pressed=true]{border-color:var(--accent)}
+#creditClock .bar{height:9px;border-radius:2px;background:#e6eaf1;position:relative;margin:6px 0 14px}
+#creditClock .bar i{display:block;height:100%;border-radius:2px;background:var(--accent)}
+#creditClock .bar.late i{background:var(--rust)}
+#creditClock .bar:after{content:"";position:absolute;top:-4px;bottom:-4px;left:var(--cutoff);border-left:2px solid var(--ink)}
+#timing{margin:12px 0}
+#credits .detail{grid-template-columns:1fr 1fr;gap:20px;margin:22px 0}
+#credits h2{font-size:26px}
+#credits .panel{min-width:0}
+#credits .switches{margin:14px 0;justify-content:flex-start}
+#credits .switches button{border:1px solid var(--line)}
+#credits .actions{margin:12px 0}
+#credits .observation{padding:10px 0;border-bottom:1px solid var(--line)}
+#credits .observation:last-child{border-bottom:none}
+#credits .observation strong{display:block;margin-bottom:4px}
+#credits .kicker{margin-bottom:8px}
+#creditFeedback{color:var(--accent);font-weight:600}
+#creditEvidence{max-width:78ch}
+#creditEvidence p{margin:10px 0}
+@media(max-width:760px){#credits .detail{grid-template-columns:1fr;gap:12px}}
+#usage .detail{grid-template-columns:1fr 1fr;gap:20px;margin:22px 0}
+#usage h2{font-size:26px}
+#usage .panel{min-width:0}
+#usage p{margin:10px 0}
+#usage .switches{justify-content:flex-start;margin:12px 0}
+#usage .switches button{border:1px solid var(--line)}
+#usage th,#usage td{font-size:14px;text-align:left;padding:8px 4px}
+#usage tr:last-child td{color:inherit;font-weight:400}
+#usageRatesWrap{overflow-x:auto}
+#usageRates{min-width:480px}
+#usageScrollHint{display:none;color:var(--muted);font-size:13px}
+#usageRatesWrap:focus-visible{outline:3px solid var(--accent)}
+#usageFeedback{font-weight:600;color:var(--accent)}
+@media(min-width:761px){.labLinks button{padding:10px 4px;font-size:13px}}
+@media(max-width:760px){#usage .detail{grid-template-columns:1fr;gap:12px}}
+@media(max-width:480px){
+#usageScrollHint{display:block}
+nav #cases{justify-content:space-between}
+nav #cases button{padding:7px 4px;font-size:13px}
+.labLinks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.labLinks button{padding:9px 1px;font-size:13px}
+.labLinks button:last-child{grid-column:2}
+}
+</style>
+</head>
+<body>
+<div class="site"><header>
+<a class="brand" href="https://dkharlanau.github.io/" aria-label="Dzmitryi Kharlanau"><img src="data:image/svg+xml;base64,SITE_LOGO" alt="" width="32" height="32"></a>
+<a href="https://dkharlanau.github.io/learn/">Learn</a>
+<a href="https://dkharlanau.github.io/knowledge/">Library</a>
+<a href="https://dkharlanau.github.io/cv/">CV</a>
+<a href="https://dkharlanau.github.io/search/">Search</a>
+</header></div>
+<main>
+<div class="crumbs"><a href="https://dkharlanau.github.io/">Home</a> / <a href="https://dkharlanau.github.io/labs/solution-architecture-bytes/">Solution Architecture Bytes</a> / <span>Architecture Workbench</span></div>
+<nav aria-label="Workshop">
+<div class="modes" role="group" aria-label="Workshop activities">
+<button id="present">Show demo</button><button id="build">Build a solution</button>
+<button id="defenceTab">Defend a decision</button><button id="skillsTab">Skill Bytes</button>
+</div>
+<div id="cases" class="switches" role="group" aria-label="Demo and builder cases"></div>
+<div class="modes labLinks" role="group" aria-label="Experiments">
+<button id="alertsTab">Alerts</button><button id="releaseTab">Release P3</button><button id="raceTab">Two workers</button>
+<button id="creditsTab">MCP timeout</button>
+<button id="usageTab">Model costs</button>
+<button id="observabilityTab">AI observability</button>
+<button id="retriesTab">Retry lab</button><button id="reservationsTab">Reservations</button>
+<button id="contractsTab">API contracts</button><button id="eventReplayTab">Replay</button>
+<button id="accessTab">Order access</button><button id="sensorsTab">Sensor lab</button><button id="modelsTab">Model lab</button><button id="hostingTab">Hosting</button>
+</div></nav>
+<section id="observability" hidden>
+<div class="hero"><div class="kicker" id="obsOrigin">LAB-006 · Synthetic evidence · Offline overview</div>
+<h1>What can the evidence show?</h1>
+<p>Explore three separate examples. They are not measurements of the same task or of a production system.</p></div>
+<section id="obsLocal" class="panel" hidden aria-label="Local event snapshot">
+<h2>Local snapshot</h2><p id="obsLocalMeta"></p><p id="obsLocalSources"></p>
+<p id="obsLocalHooks"></p>
+<p>Session keys count only identifiers that were observed. Missing hook events and missing IDs are not proof of no activity.</p>
+<h3>Correlation coverage</h3><p id="obsLocalCoverage"></p><p id="obsLocalParents"></p>
+<p>These ratios use only observed events. The total number of operations and complete trace coverage are unknown.</p>
+<div class="detail"><section><h3>Synthetic MCP server observations</h3><p id="obsLocalServerEmpty"></p>
+<table id="obsLocalServer" aria-label="Synthetic MCP server observations"></table></section>
+<section><h3>Synthetic MCP client observations</h3><p id="obsLocalClientEmpty"></p>
+<table id="obsLocalClients" aria-label="Synthetic MCP client observations"></table></section></div>
+<p>Client attempts and server requests may describe the same calls. Do not add them.</p>
+<h3>Directly instrumented synthetic skills</h3><p id="obsLocalSkillsEmpty"></p>
+<table id="obsLocalSkills" aria-label="Synthetic skill lifecycle"></table>
+<p>These are local metadata counts, not verified business outcomes. This file is a snapshot and does not update itself.</p>
+</section>
+<div class="detail">
+<section class="panel"><h2>MCP timeout</h2><p id="obsMcpSummary"></p>
+<p>Client and server records describe the same requests. Their counts must not be added.</p>
+<button id="obsOpenCredits">Investigate the timeout</button></section>
+<section class="panel"><h2>Model costs</h2><p id="obsCostSummary"></p>
+<p>Fictional prices and fixture token counts are estimates, not a provider bill.</p>
+<button id="obsOpenCosts">Review the price cards</button></section>
+</div>
+<div class="detail"><section class="panel"><h2>Diagnosis checks</h2>
+<p>Choose a fictional workflow. Execution and answer checks are separate.</p>
+<div id="obsWorkflows" class="switches" role="group" aria-label="Synthetic workflows"></div>
+<p id="obsQualitySummary" role="status"></p><table id="obsQualityCases" aria-label="Synthetic diagnosis checks"></table>
+<p>Run <code>python3 tools/workbench.py obs evaluate labs/ai-observability/evaluation-fixture.json</code> for the full report.</p>
+</section><section class="panel"><h2>Production coverage</h2>
+<p id="obsProductionNotice">Unknown. This page does not read the local event store or query a backend.</p>
+<p>Real sessions, tasks, success, costs and backend ingestion need separate evidence. A synthetic check does not establish a production result.</p>
+<button id="obsOpenSkill">Review the evidence</button></section></div>
+</section>
+<section id="usage" hidden>
+<div class="hero"><div class="kicker">LAB-006 · Synthetic usage · Fictional USD rates</div>
+<h1>Which price applies?</h1><p>Four calls use three model labels. A price changes on February 1. One model has no price card.</p></div>
+<div class="detail"><section class="panel">
+<h2>Choose a call</h2><div id="usageCalls" class="switches" role="group" aria-label="Synthetic calls"></div>
+<p id="usageQuestion"></p><h2>Predict the price card</h2>
+<div id="usageQuiz" class="switches" role="group" aria-label="Predict the price card"></div>
+<p id="usageFeedback" role="status"></p><div id="usageResult" hidden></div>
+</section><section class="panel"><h2>Fictional price cards</h2>
+<p>USD per million tokens. The end date is exclusive.</p><p id="usageScrollHint">Scroll the table sideways to see all rates.</p>
+<div id="usageRatesWrap" tabindex="0" role="region" aria-label="Fictional price cards, scroll sideways"><table id="usageRates"></table></div>
+<h2>What can we total?</h2><p id="usageTotal"></p>
+<p>Missing prices or usage leave a call and its total unknown. The known subtotal covers only priced calls.</p>
+</section></div>
+<div class="actions"><button id="usageReset">Start again</button><button id="usageCredits">Investigate a timeout</button></div>
+</section>
+<section id="credits" hidden>
+<div class="hero"><div class="kicker">LAB-006 · Recorded local MCP calls · Synthetic returns</div>
+<h1>Did the credit go through?</h1>
+<p>In two runs, the caller waited one second for a reply. Both calls timed out. Each return needs one local credit by minute five.</p></div>
+<div class="detail" id="creditTraces" aria-live="polite"></div>
+<div id="creditQuiz">
+<h2>What can the caller prove about the first write?</h2>
+<div class="switches" role="group" aria-label="Predict the saved credits">
+<button value="neither">Neither saved</button><button value="both">Both saved</button><button value="unknown">Still unknown</button>
+</div></div>
+<p id="creditFeedback" role="status"></p>
+<div id="creditEvidence" aria-live="polite"></div>
+<div class="actions">
+<button class="primary" id="creditStep" hidden></button><button id="creditReset">Start again</button>
+<button id="creditSkill" hidden>Review a retry</button><button id="creditReturns" hidden>Try the returns builder</button>
+</div>
+</section>
+<section id="models" hidden>
+<div class="kicker" id="modelOrigin"></div>
+<h1>Did we just clear an unpaid invoice?</h1>
+<p>The bank sent payment advice. Finance could not match it to the invoice. The new diagram still has 15 arrows. Follow the <strong>No</strong> branch at <strong>Cleared?</strong> before you trust it.</p>
+<div id="modelTools" class="switches"></div>
+<div id="modelBody"></div>
+<details><summary>Repeat the import on this Mac</summary>
+<p>Double-click <strong>Run Model Import.command</strong> in the project folder. Use Apple silicon, Python 3.10+, Node.js, npm and Chrome. The launcher prepares Java, Structurizr, bpmn-js and Archi in .workbench/model-kit. It runs the checks and opens a new dated page.</p>
+<p>For a guided review ask Codex to use <strong>$architecture-model-review</strong>. Compare the saved files in labs/model-import/evidence with the fresh exports. The pack is synthetic and the BPMN process is non-executable.</p></details>
+</section>
+<section id="sensors" hidden>
+<div class="kicker" id="runSource"></div><h1>The missing minute</h1>
+<p style="max-width:74ch">At 09:42 the greenhouse sensor sent <strong>21.5 °C</strong>. The dashboard shows a gap. The device team has a receipt. The database team has no row. Follow <strong>evt-42</strong> and find out how both teams can be right.</p>
+<details id="labStart"><summary>Run the experiment on your Mac</summary>
+<p>Open <strong>Run Sensor Lab.command</strong> in the project folder. You need an Apple silicon Mac with Homebrew, OpenSSL 4, uv and Python 3.10 or later. The first run downloads the runtimes. The brokers stop after the tests.</p>
+<pre>./Run\ Sensor\ Lab.command</pre>
+<p>Look for a dated report. The reference page stays unchanged. Ask Codex to use <strong>$sensor-lab</strong> to walk through the evidence with you.</p></details>
+<div id="challenge"></div>
+<div class="switches" id="platform"></div><div class="switches" id="scenarioList"></div>
+<div id="trace" aria-live="polite"></div>
+</section>
+<section id="hosting" hidden>
+<div class="hero"><div class="kicker">LAB-012 · Workshop planning · Synthetic decisions</div>
+<h1>Where should a shared session live?</h1>
+<p>Two facilitators edit the same order design. A saves first, but the reply gets lost. The service restarts. Can B safely save an older draft?</p></div>
+<div class="detail">
+<div><h2>Set the team’s constraints</h2>
+<form id="hostingForm">
+<label><input type="checkbox" id="hostingShared" checked>Both facilitators need one current revision.</label>
+<label><input type="checkbox" id="hostingExternal" checked>External hosting is permitted.</label>
+<div class="numbers">
+<label>Sessions per month<input type="number" id="hostingCount" min="0" max="500" required></label>
+<label>Labour, € per hour<input type="number" id="hostingRate" min="0" max="300" required></label>
+</div>
+<details id="hostingAssume"><summary>Change the effort and fee estimates</summary>
+<div id="hostingInputs"></div>
+<p>Year one includes setup, twelve months of operations, time per session and twelve monthly fees. Totals round to the nearest euro.</p>
+</details>
+<div class="actions"><button type="button" id="hostingSave" class="primary">Save comparison</button><button type="button" id="hostingReset">Restore assumptions</button></div>
+</form></div>
+<div class="panel"><div class="kicker">Illustrative estimates · No supplier quotes</div>
+<h2>First year of operation</h2>
+<div id="hostingBars"></div>
+<p role="status" id="hostingBest"></p>
+<p id="hostingCaveat">A low estimate still needs a recovery test. The shared designs assume the team adds access controls and a facilitator interface.</p>
+</div>
+</div>
+<div id="hostingProof">
+<div class="kicker">Recovery exercise</div>
+<h2>What survives the restart?</h2>
+<p>A chose an outbox. B chose reconciliation. Both started from revision zero. A repeats the same save after the restart, then B submits the older draft. Predict what happens to B’s first attempt.</p>
+<div class="switches" id="hostingOptions" role="group" aria-label="Operating model"></div>
+<div class="detail">
+<div id="hostingNotes"></div>
+<div class="panel"><h2>What happens to B’s draft?</h2>
+<div class="actions" id="hostingQuiz" role="group" aria-label="Predict the result">
+<button data-choice="copies">Two separate copies</button><button data-choice="stale">Stale edit refused</button><button data-choice="replace">Replaces A’s edit</button>
+</div>
+<p id="hostingAnswer" role="status"></p>
+<div id="hostingEvidence" hidden>
+<table id="hostingTrace" aria-label="Recorded outcomes"></table>
+<p id="hostingLimit"></p>
+</div>
+</div>
+</div>
+<div class="actions"><button id="hostingSkill" class="primary">Review another deployment</button><button id="hostingBuilder">Try both order designs</button></div>
+</div>
+</section>
+<section id="alerts" hidden>
+<div class="hero"><div class="kicker">LAB-001 · Order operations · Simulated minutes</div>
+<h1>Does the alert survive a restart?</h1>
+<p>The order commits at minute zero. The monitor restarts at minute four. Order operations wants an alert after five minutes without a reply. When does the clock start?</p></div>
+<div class="switches" id="alertCases" role="group" aria-label="Scan and recovery schedule"></div>
+<p id="alertSchedule"></p>
+<div class="detail">
+<form id="alertForm">
+<h2>Predict the opening minute</h2>
+<div id="alertPredictions"></div>
+<div class="actions"><button type="submit" class="primary">Check my prediction</button><button type="button" id="alertReset">Try again</button></div>
+<p role="status" id="alertLesson"></p>
+</form>
+<div class="panel">
+<div class="kicker">Three independent runs</div>
+<h2 id="alertTitle">What did the operator know?</h2>
+<div id="alertIntro">
+<p>One order finishes quickly. A second waits. At minute six the receiver saves its confirmation, but the relay loses the reply.</p>
+<p>Each watch checks once per minute from its first scan. Every check runs twice. A recorded reply clears an open alert on the next check.</p>
+<p><strong>Try a prediction.</strong> If the reply arrives before a clock reaches five minutes, choose No alert.</p>
+</div>
+<div id="alertResults" hidden>
+<table id="alertSummary" aria-label="Observed minutes by clock"></table>
+<p id="alertReason"></p>
+<div id="alertPlayback">
+<div class="kicker" id="alertMinute"></div>
+<div id="alertStrip" role="img"></div>
+<p id="alertLegend">– No scan or recovered &nbsp; • Waiting &nbsp; ! Alert open</p>
+<input id="alertRange" type="range" min="0" step="1" aria-label="Inspect simulated minute">
+<p id="alertFacts" aria-live="polite"></p>
+</div>
+<details><summary>Check for duplicate alerts</summary><p id="alertRepeat"></p></details>
+<div class="actions"><button type="button" id="alertNext" class="primary">Next schedule</button><button type="button" id="alertSkill">Review another alert</button></div>
+</div>
+</div>
+</div>
+</section>
+<section id="access" hidden>
+<div class="hero"><div class="kicker">LAB-011 · Order service · Synthetic requests</div>
+<h1>Who may release this order?</h1>
+<p>Sales can see the order. Its token even includes permission to release it. Should the warehouse act? Predict the first check that stops the request, then change one detail.</p></div>
+<div class="controls">
+<label>Request scenario<select id="accessCase"></select></label>
+<label>Action<select id="accessAction"><option value="release">Release</option><option value="read">Read</option></select></label>
+<label>Order<select id="accessOrder"></select></label>
+</div>
+<div class="detail">
+<div><div class="kicker">Request evidence</div>
+<h2 id="accessHeading"></h2>
+<table id="accessFacts" aria-label="Evidence for this request"></table>
+<details><summary>How do these checks fit together?</summary>
+<p>Mutual TLS checks the client and the server on this connection. The order service checks a signed JWT access token for the right issuer, API and time window. It compares the token’s certificate binding with the actual peer certificate.</p>
+<p>OAuth scopes limit what the client can request. The service also checks the role, site and saved state. Each trial starts with a fresh order.</p></details>
+</div>
+<form id="accessForm" class="panel">
+<div class="kicker">Policy at the order service</div>
+<h2>Would you allow it?</h2>
+<p>Readers may read. Releasers may release. Both roles work only at their assigned site and need the matching scope. Only a ready order can be released.</p>
+<label>Predict the first failed check or allow the request<select required id="accessGuess"></select></label>
+<div class="actions"><button class="primary" type="submit">Check my decision</button><button type="button" id="accessReset">Start over</button></div>
+<div id="accessResult" hidden role="status">
+<div id="accessFeedback"></div>
+<div class="path" id="accessPath"></div>
+<p id="accessWhy"></p><p id="accessEffect"></p>
+<div class="actions"><button type="button" id="accessNext" class="primary">Next challenge</button><button id="accessSkill" type="button">Review another policy</button></div>
+</div>
+</form>
+</div>
+</section>
+<section id="eventReplay" hidden>
+<div class="hero"><div class="kicker">LAB-010 · Synthetic warehouse · Closed batch</div>
+<h1>Which pickup needs a backfill?</h1>
+<p>The warehouse approved three pickups. The old reader saved only P1. Decide which task to restore from the approved list, which record needs a new reader and which belongs to tomorrow.</p></div>
+<div class="switches" aria-label="Replay source"><button id="replayEvents">Business events</button><button id="replayCdc">Row changes (CDC)</button></div>
+<p id="replaySource"></p>
+<div class="detail">
+<div>
+<div class="kicker" id="replayCut"></div><h2>What arrived?</h2>
+<table id="replayTrace" aria-label="Delivered records in order"></table>
+<details><summary>Inspect the source records and delivery positions</summary><pre id="replayRaw"></pre></details>
+</div>
+<div class="panel">
+<div class="kicker">Data owner · Recovery decision</div><h2>Plan the repair</h2>
+<p id="replayManifest"></p>
+<form id="replayChoices">
+<div id="replayPrompts"></div>
+<div class="actions"><button class="primary" type="submit">Check my plan</button><button type="button" id="replayReset">Try again</button></div>
+</form>
+<p role="status" id="replayFeedback"></p>
+</div>
+</div>
+<div id="replayOutcomes" hidden>
+<h2>Compare the three runs</h2>
+<table id="replayRuns" aria-label="Local pickup register after each run"></table>
+<h3>Where did the four boxes come from?</h3>
+<p id="replayReason"></p>
+<details><summary>What changes if an approval can be revised?</summary>
+<p>A pickup ID alone can hide a later correction. Agree on the revision order and cancellation rules with the data owner. Keep disputed values on hold until the warehouse lead checks the current approval.</p></details>
+<div class="actions"><button id="replaySwitch" class="primary"></button><button id="replaySkill">Review another replay</button></div>
+</div>
+</section>
+<section id="contracts" hidden>
+<div class="hero"><div class="kicker">LAB-009 · Order API · OpenAPI 3.1.0</div>
+<h1>Can an old till still place an order?</h1>
+<p>A retailer wants each order to say whether it came from a store or the web. Some tills will keep sending the old request for another month.</p></div>
+<div class="detail">
+<div class="panel"><div class="kicker">1 · Choose a request</div>
+<div class="switches" id="contractClient" aria-label="Client request"></div>
+<div class="muted">POST /orders · application/json</div>
+<pre id="contractPayload"></pre></div>
+<div class="panel"><div class="kicker">2 · Choose a server</div>
+<div class="switches" id="contractServer" aria-label="Order schema"></div>
+<div class="muted" id="contractVersion"></div>
+<pre id="contractFields"></pre>
+<details><summary>Inspect the request schema</summary><pre id="contractSchema"></pre></details>
+</div></div>
+<h2>Will the server save this order?</h2>
+<p class="muted">Each pairing starts with an empty order store. Predict the result before opening the comparison.</p>
+<div class="actions"><button id="contractAccept">Save one order</button><button id="contractReject">Reject the request</button></div>
+<div id="contractVerdict" role="status" hidden><h3 id="contractResult"></h3><p id="contractEvidence"></p></div>
+<div id="contractReview" hidden>
+<h3>Which version can serve both clients?</h3>
+<table id="contractMatrix" aria-label="Results for requests and server versions"></table>
+<p class="muted">201 means created. 422 means the request failed validation. The outline marks your pairing.</p>
+<h3>Choose the first deployment</h3>
+<p>Old tills must keep working. Updated tills may reach any server as soon as they start sending the new field.</p>
+<div class="actions" id="contractPlan"><button>Update tills first</button><button>Accept both formats first</button><button>Require channel first</button></div>
+<p id="contractAdvice" role="status"></p>
+<details id="contractHistory"><summary>What if the same order returns after an upgrade?</summary>
+<p>This time all four calls use one store. Follow O-17 across the changes. Can the second reply prove the first write failed?</p>
+<table id="contractReplay" aria-label="Repeated order ID"></table>
+<p>A rejected retry leaves the earlier write intact. Check the original ID before sending a replacement. A changed quantity needs review.</p></details>
+<div class="actions"><button id="contractReset">Start over</button><button id="contractSkill">Practise a contract review</button></div>
+</div>
+</section>
+<section id="reservations" hidden>
+<div class="hero"><div class="kicker">LAB-008 · Synthetic cancellation</div>
+<h1>Can we close the order?</h1>
+<p>The carrier refuses R-17 after payment and reservation. Another order, R-18, already holds one of the ten units. Recover R-17 without touching R-18.</p></div>
+<div class="switches" id="reserveMode" aria-label="Recovery method"><button id="reserveManual">Manual recovery</button><button id="reserveSaga">Saga</button></div>
+<p id="reserveMethod" class="muted"></p>
+<div class="detail">
+<div>
+<div class="kicker" id="reserveStage"></div><h2 id="reserveQuestion" tabindex="-1"></h2>
+<p id="reserveStory"></p>
+<div class="actions" id="reserveOptions"></div>
+<p id="reserveFeedback" role="status"></p>
+<button id="reserveNext" class="primary" hidden></button>
+</div>
+<aside class="panel" aria-label="Recovery evidence">
+<h3 id="reserveStock"></h3>
+<div id="stockStrip" aria-hidden="true"></div>
+<p id="reserveHeld" class="muted"></p>
+<dl id="reserveBalances">
+<div><dt>Refund owed</dt><dd id="reserveOwed"></dd></div>
+<div><dt>Owner</dt><dd id="reserveOwner"></dd></div>
+<div><dt>Saved releases</dt><dd id="reserveReleases"></dd></div>
+<div><dt>Saved refunds</dt><dd id="reserveRefunds"></dd></div>
+</dl>
+</aside>
+</div>
+<div id="reserveComparison" hidden>
+<h3>Before anyone intervenes</h3>
+<table id="reserveCompare" aria-label="State before the first manual action"></table>
+<p class="muted">Both runs start with the same refusal. The manual checklist waits for a person. The saga runs until the first failed step.</p>
+</div>
+<h3>What the caller saw</h3>
+<table id="reserveLog" aria-label="Requests and replies"></table>
+<div class="actions"><button id="reserveReset">Start over</button><button id="reserveSkill">Review a process</button></div>
+</section>
+<section id="retries" hidden>
+<div class="hero"><div class="kicker">LAB-007 · Synthetic packing queue</div>
+<h1>When should retries stop?</h1>
+<p>The warehouse needs packing tasks for A, B and C. Order D asks for zero boxes.
+The service checks D first and rejects it even during an outage.</p></div>
+<div class="switches" id="retryCases" aria-label="Incident"></div>
+<p id="retryTarget" class="prompt"></p>
+<p class="muted">The clock starts at zero. Each call gets a reply within its tick. D counts as one call and never triggers a retry.</p>
+<div id="retryChoices" aria-label="Predict a policy"></div>
+<div id="retryResult" hidden>
+<div role="status"><h2 id="retryVerdict"></h2><p id="retryReason"></p></div>
+<table id="retryTable" aria-label="Measured results by policy"></table>
+<p class="muted">Choose a policy in the table to inspect its calls. A dash means no save was observed.</p>
+<div class="panel">
+<h3 id="retryTraceTitle"></h3>
+<div id="retryClock"></div>
+<p id="retryExplanation"></p>
+<details><summary>Inspect every request</summary><table id="retryLog"></table></details>
+</div>
+<h2>Hand over the queue</h2>
+<p id="retryOwner"></p>
+<p>What if the service saved A but lost its reply? Explain your next move before opening the answer.</p>
+<details><summary>Check your reasoning</summary><p>Look up A by its stable order ID. A missing reply leaves the write uncertain. If the receiver cannot confirm the outcome or prevent duplicate work, ask the operator to reconcile before sending again. The simulation only rejects calls before the write.</p></details>
+<div class="actions"><button class="primary" id="retryNext">Change the incident →</button><button id="retryReset">Predict again</button><button id="retrySkill">Review your own policy</button></div>
+</div>
+</section>
+<section id="skills" hidden>
+<div class="kicker">Field guide · Fourteen short lessons</div><h1>Skill Bytes</h1>
+<p>Choose a task. Read the diagram from left to right, then try the prompt in your project.</p>
+<div id="sectionMap"></div><div class="switches" id="lessonList"></div><article id="lesson" aria-live="polite"></article>
+</section>
+<section id="defence" hidden>
+<div class="hero"><div class="kicker" id="defenceStep"></div>
+<h1 id="defenceTitle" tabindex="-1"></h1><p id="defenceBrief"></p></div>
+<div id="defenceBody"></div>
+</section>
+<section id="race" hidden>
+<div class="hero">
+<div class="kicker">WB-103 · Concurrent requests</div>
+<h1>Two workers, one packing request</h1>
+<p>Both workers receive request R-17. How many tasks will the warehouse see?</p>
+</div>
+<div class="switches" aria-label="Request quantities">
+<button id="equal">Same quantity · 2 and 2</button><button id="different">Different quantities · 2 and 5</button>
+</div>
+<div class="releaseGrid">
+<section class="panel">
+<div class="kicker">01 · Choose the write rule</div>
+<div class="switches" aria-label="Write strategy">
+<button id="plain">Read first</button><button id="unique">Unique key</button><button id="guarded">Guarded insert</button>
+</div>
+<table id="workers" aria-label="Workers at the same point"></table>
+<div aria-live="polite"><h2 id="raceTitle"></h2><p id="raceText"></p></div>
+<div class="actions"><button class="primary" id="raceNext"></button><button id="raceReset">Reset</button></div>
+</section>
+<section class="panel">
+<div class="kicker">02 · Check the register</div>
+<h2 id="savedTitle"></h2>
+<table id="savedTasks" aria-label="Saved packing tasks"></table>
+<p id="verdict"></p>
+<details id="compare"><summary>Compare all three runs</summary><table id="comparison" aria-label="Three write strategies"></table></details>
+<details><summary>What if the database stays locked?</summary><p id="busy"></p></details>
+<p class="muted" id="engine"></p>
+</section>
+</div>
+</section>
+<section id="release" hidden>
+<div class="hero"><div class="kicker">WB-102 · Warehouse release</div>
+<h1>Can we release pickup P3?</h1>
+<p>The scanner says nine boxes. The approved list says one.</p></div>
+<div class="releaseGrid">
+<section class="panel">
+<div class="kicker">Recorded SQLite run · P3</div>
+<h2 id="outcome" aria-live="polite"></h2>
+<p id="reason"></p>
+<table id="audit" aria-label="Release history"></table>
+<div class="actions"><button class="primary" id="try"></button><button id="again">Reset</button></div>
+<p class="muted" id="proof"></p>
+</section>
+<section class="panel">
+<div class="kicker">Messaging options · Proposed</div>
+<div id="platforms" class="switches"></div>
+<h2 id="problem"></h2><p id="route"></p><p id="explain"></p><p id="fault"></p>
+<details id="experiment"><summary>How to test this with a broker</summary><p id="test"></p>
+<a id="source" target="_blank" rel="noopener noreferrer">Read the product documentation ↗</a></details>
+</section>
+</div>
+<button id="returnCase">← See how the dispute started</button>
+</section>
+<section id="show">
+<div class="hero">
+<div class="kicker" id="lab"></div>
+<h1 id="title"></h1>
+<p id="symptom"></p>
+<div class="track" id="steps" aria-label="Demo steps"></div>
+</div>
+<div class="detail">
+<section class="explain" aria-live="polite">
+<div class="kicker" id="count"></div><h2 id="heading"></h2>
+<p id="story"></p>
+<div class="actions"><button class="primary" id="advance"></button><button id="previous">Back</button><button id="reset">Restart</button></div>
+</section>
+<aside class="panel" id="aside">
+<div class="kicker" id="asideTitle"></div>
+<p class="prompt" id="prompt"></p>
+<div id="results" hidden><button id="openRelease" class="primary" hidden>Try the release and compare brokers →</button><table aria-label="Lab results" id="metrics"></table>
+<details id="watch"><summary>Extra demo · When should we alert?</summary>
+<p>In a separate run, one order finishes quickly. Another waits. We alert Order operations after five simulated minutes.</p>
+<table id="timeline" aria-label="Delay experiment"></table>
+<p>Look at minute six. Both confirmations exist, but one reply is missing. The alert clears after the next delivery. This watch keeps time in memory.</p>
+<button id="openAlerts" class="primary">Restart the watch at minute four</button>
+</details>
+<details><summary>See the original run data</summary><pre id="raw"></pre></details></div>
+</aside>
+</div>
+</section>
+<section id="design" hidden>
+<div class="kicker">Design exercise</div><h1 id="caseName"></h1>
+<p class="explain" id="rule"></p>
+<div class="builder">
+<div>
+<div class="row"><strong>Choose your blocks</strong><button id="clear">Clear all</button></div>
+<div class="picker" id="choices"></div>
+</div>
+<section class="panel">
+<div class="kicker">Design check</div><h2 id="owner"></h2>
+<div id="creditClock" hidden>
+<strong>Deadline after approval</strong>
+<div id="dueOptions" class="switches" role="group" aria-label="Deadline after approval"></div>
+<div id="creditBars" aria-live="polite"></div>
+<p class="muted">The vertical line marks the deadline. Each bar shows a separate run with the duplicate check. Times are simulated.</p>
+</div>
+<div aria-live="polite"><div id="state" class="status"></div>
+<ol id="chain"></ol><ul id="gaps" class="warn"></ul><p id="timing" hidden></p></div>
+<p id="designChallenge"></p>
+<details><summary>Available inputs and limits</summary><p id="inputs"></p></details>
+<div class="actions"><button class="primary" id="download">Save decision</button><button id="restore">Load lab design</button></div>
+<p class="muted">Save a Markdown draft with risks, gaps and acceptance checks.</p>
+</section>
+</div>
+</section>
+<footer id="scope"></footer>
+</main>
+<script>
+"use strict";
+const data = /*WORKSHOP_DATA*/;
+const el = id => document.getElementById(id);
+const put = (id, text) => { el(id).textContent = text; };
+function node(tag, text) {
+  const n = document.createElement(tag);
+  n.textContent = text;
+  return n;
+}
+let key, current, chosen, position, building = false;
+const caseButtons = new Map();
+function mode(design) {
+  for (const id of ["sensors","skills","models","retries","reservations","contracts","eventReplay","access","alerts","hosting","credits","usage","observability"]) {
+    el(id).hidden=true;
+    el(id+"Tab").setAttribute("aria-pressed","false");
+  }
+  el("defence").hidden=true;
+  el("defenceTab").setAttribute("aria-pressed","false");
+  el("race").hidden=true;
+  el("raceTab").setAttribute("aria-pressed","false");
+  el("releaseTab").setAttribute("aria-pressed","false");
+  el("release").hidden = true;
+  caseButtons.forEach((button,k)=>button.setAttribute("aria-pressed",String(key===k)));
+  building = design;
+  el("show").hidden = design;
+  el("design").hidden = !design;
+  el("present").setAttribute("aria-pressed", String(!design));
+  el("build").setAttribute("aria-pressed", String(design));
+  put("scope", design ? (current.clock ? "LAB-013 checks the relay and the scan separately. Using both together is an untested proposal." :
+    "Only the lab design has recorded results for this case. Other choices are proposals.") :
+    "This replay uses a saved local SQLite run. Rebuild with python3 tools/workbench.py cycle to run the experiments again.");
+}
+function fillTable(id,rows) {
+  const table = el(id);
+  table.replaceChildren();
+  rows.forEach((row,i) => {
+    const tr = table.insertRow();
+    row.forEach(cell => tr.append(node(i ? "td" : "th", cell)));
+  });
+}
+function step(index) {
+  position = index;
+  const stages = current.demo.steps;
+  const done = index === stages.length;
+  const start = index < 0;
+  Array.from(el("steps").children).forEach((button,i) => {
+    button.className = i === index ? "active" : i < index ? "past" : "";
+    button.setAttribute("aria-current", i === index ? "step" : "false");
+    button.firstChild.textContent = i < index ? "✓" : String(i+1).padStart(2,"0");
+  });
+  put("count", start ? "Make a prediction" : done ? "What the run shows" : "Step "+(index+1)+" of "+stages.length);
+  put("heading", start ? "What do you expect?" : done ? "Explain the result" : stages[index][0]);
+  put("story", start ? current.question : done ? current.lesson : stages[index][1]);
+  put("advance", start ? "Start demo →" : done ? "Explore the blocks →" : index === stages.length-1 ? "Reveal results →" : "Next step →");
+  el("previous").disabled = start;
+  el("reset").disabled = start;
+  put("asideTitle", done ? "Recorded results" : start ? "Business rule" : "Question for the room");
+  el("prompt").hidden = done;
+  el("results").hidden = !done;
+  put("prompt", start ? current.rule : current.challenge);
+  if (done) {
+    fillTable("metrics", [current.demo.columns,...current.demo.rows]);
+    const watch = current.demo.raw.watch;
+    el("watch").hidden = !watch;
+    el("watch").open = false;
+    if (watch) fillTable("timeline", [["Minute","Pending","Saved","Alerts"],
+      ...watch.timeline.map(row => [row.minute,row.pending,row.confirmations,row.alerts])]);
+    put("raw",JSON.stringify(current.demo.raw,null,2));
+    el("raw").parentElement.open = false;
+  }
+}
+let due;
+function setDeadline(value) {
+  due=value;
+  for(const button of el("dueOptions").children)
+    button.setAttribute("aria-pressed",String(Number(button.value)===due));
+  const paths=Object.values(current.demo.raw.paths);
+  const times=paths.map(path=>Math.max(...path.entries.map(row=>row.minute)));
+  const scale=Math.max(...Object.keys(current.deadlines).map(Number),...times);
+  const bars=el("creditBars");
+  bars.style.setProperty("--cutoff",100*due/scale+"%");
+  bars.replaceChildren();
+  paths.forEach((path,i)=>{
+    const minute=times[i], late=minute>due;
+    const label=node("div",data.blocks[path.blocks[0]].name+" · "+minute+" min · "+(late?"late":minute===due?"at limit":"on time"));
+    const bar=node("div","");
+    bar.className="bar"+(late?" late":"");
+    const fill=node("i","");
+    fill.style.width=100*minute/scale+"%";
+    bar.append(fill);
+    bars.append(label,bar);
+  });
+}
+function plan() {
+  const plans=current.deadlines ? current.deadlines[due] : current.plans;
+  return plans[Array.from(chosen).sort().join(",")];
+}
+function assess() {
+  const p = plan();
+  put("state", p.gaps.length ? "The design has gaps" : p.reference || p.recorded ? "Lab design · "+current.lab : "Requirements fit · Untested combination");
+  el("timing").hidden=!p.timing;
+  put("timing",p.timing||"");
+  el("state").classList.toggle("warn", Boolean(p.gaps.length));
+  el("chain").replaceChildren(...p.chain.map(id => node("li",data.blocks[id].name)));
+  el("gaps").replaceChildren(...p.gaps.map(gap => node("li",gap)));
+  let question = "How would you test this change? The recorded run covers a different design.";
+  if (p.recorded) question = "What would a one-minute delay change? Who should investigate late credits?";
+  else if (p.gaps.length) question = "Which input or block could close the gap?";
+  else if (p.reference) question = current.challenge;
+  put("designChallenge", question);
+}
+function select(ids) {
+  chosen = new Set(ids);
+  el("choices").replaceChildren();
+  for (const id of current.options) {
+    const b = data.blocks[id];
+    const label = document.createElement("label");
+    const box = document.createElement("input");
+    box.type = "checkbox";
+    box.checked = chosen.has(id);
+    box.onchange = () => { box.checked ? chosen.add(id) : chosen.delete(id); assess(); };
+    const text = document.createElement("span");
+    text.append(node("strong", b.name), node("small", b.action), node("small","Needs "+b.needs.join(", ") + "."),
+      node("small","Provides "+b.gives.join(", ") + "."));
+    label.append(box,text);
+    el("choices").append(label);
+  }
+  assess();
+}
+function load(id) {
+  key = id;
+  current = data.cases[id];
+  el("openRelease").hidden = !current.demo.raw.release;
+  caseButtons.forEach((button,k) => button.setAttribute("aria-pressed", String(id === k)));
+  put("lab", current.lab + "  /  " + current.owner);
+  put("title", current.title);
+  put("symptom", current.symptom);
+  put("caseName", current.title);
+  put("rule", current.rule);
+  put("owner", current.owner);
+  put("inputs", current.inputs.join(", ") + ". " + current.open);
+  el("creditClock").hidden=!current.clock;
+  el("dueOptions").replaceChildren();
+  if(current.clock){
+    for(const value of Object.keys(current.deadlines)){
+      const button=node("button",value+" min");
+      button.value=value;
+      button.onclick=()=>{setDeadline(Number(value));assess();};
+      el("dueOptions").append(button);
+    }
+    setDeadline(current.clock.due);
+  }
+  el("steps").replaceChildren();
+  current.demo.steps.forEach(([title],i) => {
+    const button = document.createElement("button");
+    const point = node("span",String(i+1));
+    point.className = "node";
+    button.append(point,node("span",title));
+    button.onclick = () => step(i);
+    el("steps").append(button);
+  });
+  step(-1);
+  select(current.blocks);
+  mode(building);
+}
+Object.keys(data.cases).forEach((id,i) => {
+  const button = node("button", String(i+1).padStart(2,"0")+"  "+id[0].toUpperCase()+id.slice(1));
+  caseButtons.set(id,button);
+  button.onclick = () => load(id);
+  el("cases").append(button);
+});
+el("advance").onclick = () => position === current.demo.steps.length ? mode(true) : step(position+1);
+el("previous").onclick = () => step(position-1);
+el("reset").onclick = () => step(-1);
+el("present").onclick = () => mode(false);
+el("build").onclick = () => mode(true);
+el("clear").onclick = () => select([]);
+el("restore").onclick = () => {
+  if(current.clock) setDeadline(current.clock.due);
+  select(current.blocks);
+};
+function saveMarkdown(filename, contents) {
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([contents],{type:"text/markdown"}));
+  link.download = filename;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+}
+el("download").onclick = () => saveMarkdown(key+"-decision.md",plan().adr);
+let cursor = 0;
+function replay(n) {
+  cursor = n;
+  const {steps,history} = current.demo.raw.release;
+  const row = steps[n-1];
+  const reasons = {
+    "held":"The quantities disagree. The register blocks the request until the warehouse lead decides.",
+    "denied":"A picker cannot approve a correction. P3 stays on hold.",
+    "approved":"The lead accepts the approved quantity. The decision is saved. Release is a separate action.",
+    "released":"One release is saved. What happens if the worker misses the reply?",
+    "already released":"The database reopened and the request came back. P3 already has a release, so the retry added nothing."
+  };
+  put("outcome",row ? row.result[0].toUpperCase()+row.result.slice(1) : "What would you do?");
+  put("reason",row ? reasons[row.result] : "A manual note depends on the next shift seeing it. Try releasing P3 with a check in the database.");
+  fillTable("audit",[["Action","Result","Releases"],...steps.slice(0,n).map(s=>[s.action,s.result,s.count])]);
+  put("proof", n === steps.length ?
+    "Original scan · "+history.observed+" boxes. Approved by "+history.approved_by+" · "+history.released+" box. No goods moved." :
+    "The buttons replay a local experiment with simulated roles.");
+  put("try",steps[n]?.action || "Explore the blocks →");
+  el("again").disabled = !n;
+}
+function platform(i) {
+  const row=data.messaging[i];
+  Array.from(el("platforms").children).forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));
+  put("problem",row.question);
+  for(const id of ["route","explain","fault","test"]) put(id,row[id]);
+  el("source").href=row.source;
+  el("experiment").open=false;
+}
+data.messaging.forEach((row,i)=>{
+  const btn=node("button",row.name);
+  btn.onclick=()=>platform(i);
+  el("platforms").append(btn);
+});
+function showRelease(){
+  load("pickups");
+  mode(false);
+  el("show").hidden=true;
+  el("release").hidden=false;
+  el("present").setAttribute("aria-pressed","false");
+  el("releaseTab").setAttribute("aria-pressed","true");
+  put("scope","The release history comes from SQLite. The four messaging options are separate design examples. No broker ran in this demo.");
+  replay(0);
+  platform(2);
+  window.scrollTo(0,0);
+}
+el("releaseTab").onclick=showRelease;
+el("openRelease").onclick=showRelease;
+el("returnCase").onclick=()=>{load("pickups");window.scrollTo(0,0);};
+el("try").onclick=()=>cursor===current.demo.raw.release.steps.length ? mode(true) : replay(cursor+1);
+el("again").onclick=()=>replay(0);
+const race = data.race;
+const rules = {plain:"Read first",unique:"Unique key",guarded:"Guarded insert"};
+let variant="equal", rule="plain", phase=0;
+function paintRace(stage) {
+  phase=stage;
+  const sample=race.cases[variant], run=sample[rule];
+  const done=stage===2, guarded=rule==="guarded";
+  for(const id of ["equal","different",...Object.keys(rules)])
+    el(id).setAttribute("aria-pressed",String(id===variant || id===rule));
+  fillTable("workers",[["Worker","Request","Boxes","State"],...sample.inputs.map((n,i)=>
+    [i?"B":"A","R-17",n,done?run.results[i]:!stage?"ready":guarded?"at insert":run.reads[i]+" found"])]);
+  const rows=done?run.saved:[];
+  put("savedTitle",rows.length+" saved "+(rows.length===1?"task":"tasks"));
+  fillTable("savedTasks",[["Request","Boxes"],...rows.map(q=>["R-17",q])]);
+  put("raceTitle",!stage?"Two independent connections":!done?
+    (guarded?"Both workers reach the insert":"Both workers see an empty register"):"Both writes finished");
+  put("raceText",!stage?"The two workers share one database. Each row represents a separate packing task.":
+    !done?(guarded?"Each worker asks the database to insert only if R-17 is new. Neither worker checks first.":
+      "Both reads finish before either write starts. Each worker now believes it can create the task."):
+    ({plain:"Each worker added a row. The earlier reads could not reserve R-17.",
+      unique:"The unique key rejected one write. The error alone cannot tell us whether the quantities agree.",
+      guarded:"The first insert wins. The other worker reads the saved quantity and compares it with its own."})[rule]);
+  put("verdict",!done?"Predict the result before revealing the writes.":run.results.includes("busy")?
+    "A worker reached the lock limit. Check the stored result before retrying.":rule==="plain"?
+    "Two tasks share one ID. A team following both rows could pack the order twice.":rule==="unique"?
+    "One task remains. The second worker still needs a way to handle the error.":variant==="equal"?
+    "The second request matches. It is safe to report a repeat.":"The quantities disagree. Keep the saved value and ask the order owner to check it. Winning the race does not prove the quantity is correct.");
+  put("raceNext",!stage?"Start both workers →":!done?"Reveal writes →":rule==="plain"?"Try a unique key →":rule==="unique"?"Try a guarded insert →":"Change quantities →");
+  el("raceReset").disabled=!stage;
+  el("compare").open=done;
+  fillTable("comparison",[["Rule","Worker A","Worker B","Tasks"],...Object.keys(rules).map(k=>
+    [rules[k],...sample[k].results,sample[k].saved.length])]);
+  el("comparison").rows[Object.keys(rules).indexOf(rule)+1].className="highlight";
+  put("engine","SQLite "+race.sqlite+" · "+race.wait_ms+" ms lock limit · no application retries");
+  put("busy","In a separate test a connection held the write lock. After a "+race.probe_ms+" ms wait limit the worker reported “"+race.lock.result+"”. Saved tasks · "+race.lock.rows+". Retries · "+race.lock.retries+". A lock timeout does not prove a duplicate.");
+}
+for(const k of Object.keys(rules)) el(k).onclick=()=>{rule=k;paintRace(0);};
+for(const k of ["equal","different"]) el(k).onclick=()=>{variant=k;paintRace(0);};
+el("raceNext").onclick=()=>{
+  if(phase<2) return paintRace(phase+1);
+  if(rule==="guarded") variant=variant==="equal"?"different":"equal";
+  else rule=rule==="plain"?"unique":"guarded";
+  paintRace(0);
+};
+el("raceReset").onclick=()=>paintRace(0);
+function showRace(){
+  mode(false);
+  el("show").hidden=true;
+  el("race").hidden=false;
+  el("present").setAttribute("aria-pressed","false");
+  el("raceTab").setAttribute("aria-pressed","true");
+  caseButtons.forEach(btn=>btn.setAttribute("aria-pressed","false"));
+  put("scope","Recorded SQLite experiments · Run python3 tools/workbench.py demo race for a fresh race. Either worker can win.");
+  paintRace(0);
+}
+el("raceTab").onclick=showRace;
+if(document.body.dataset.start==="race"){load("orders");showRace();}
+else if(document.body.dataset.start==="pickup") showRelease();
+else if(document.body.dataset.start==="returns") load("returns");
+else load(Object.keys(data.cases)[0]);
+/*DEFENCE_SCRIPT*/
+/*LESSONS*/
+/*MODELS*/
+/*RETRIES*/
+/*RESERVATIONS*/
+/*CONTRACTS*/
+/*REPLAY*/
+/*ACCESS*/
+/*ALERTS*/
+/*HOSTING*/
+/*CREDITS*/
+/*USAGE*/
+/*OBSERVABILITY*/
+</script>
+</body>
+</html>

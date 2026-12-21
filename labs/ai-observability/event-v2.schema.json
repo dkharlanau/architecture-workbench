@@ -1,0 +1,775 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Workbench restricted local event v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "timestamp",
+    "event_type",
+    "source",
+    "schema_version",
+    "provenance",
+    "project_id",
+    "repository",
+    "git_commit",
+    "environment",
+    "session_id",
+    "task_id",
+    "trace_id",
+    "span_id",
+    "parent_span_id",
+    "correlation_id",
+    "agent_name",
+    "agent_version",
+    "agent_provider",
+    "skill_id",
+    "skill_version",
+    "skill_detection_source",
+    "model_name",
+    "model_provider",
+    "tool_name",
+    "tool_type",
+    "mcp_server",
+    "mcp_tool",
+    "duration_ms",
+    "status",
+    "error_category",
+    "retry_count",
+    "input_tokens",
+    "output_tokens",
+    "cached_tokens",
+    "estimated_cost",
+    "currency",
+    "outcome",
+    "evaluation_score",
+    "confidence",
+    "attributes"
+  ],
+  "properties": {
+    "project_id": {
+      "type": "null"
+    },
+    "repository": {
+      "type": "null"
+    },
+    "git_commit": {
+      "type": "null"
+    },
+    "environment": {
+      "type": "null"
+    },
+    "session_id": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      ]
+    },
+    "task_id": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      ]
+    },
+    "trace_id": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      ]
+    },
+    "span_id": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      ]
+    },
+    "parent_span_id": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      ]
+    },
+    "correlation_id": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      ]
+    },
+    "agent_name": {
+      "enum": [
+        "claude-code",
+        "codex",
+        null
+      ]
+    },
+    "agent_version": {
+      "type": "null"
+    },
+    "agent_provider": {
+      "enum": [
+        "anthropic",
+        "openai",
+        null
+      ]
+    },
+    "skill_id": {
+      "enum": [
+        null,
+        "demo-diagnosis"
+      ]
+    },
+    "skill_version": {
+      "enum": [
+        null,
+        "1",
+        "2"
+      ]
+    },
+    "skill_detection_source": {
+      "enum": [
+        null,
+        "registry",
+        "explicit"
+      ]
+    },
+    "model_name": {
+      "type": "null"
+    },
+    "model_provider": {
+      "type": "null"
+    },
+    "tool_name": {
+      "enum": [
+        "Agent",
+        "Bash",
+        "Edit",
+        "Glob",
+        "Grep",
+        "Read",
+        "Skill",
+        "Task",
+        "WebFetch",
+        "WebSearch",
+        "Write",
+        "apply_patch",
+        "exec_command",
+        "shell",
+        null
+      ]
+    },
+    "tool_type": {
+      "type": "null"
+    },
+    "mcp_server": {
+      "enum": [
+        "workbench_demo",
+        null
+      ]
+    },
+    "mcp_tool": {
+      "enum": [
+        "simulate_sap_idoc_validation",
+        "simulate_integration_error",
+        null,
+        "simulate_return_credit"
+      ]
+    },
+    "duration_ms": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 86400000
+    },
+    "status": {
+      "enum": [
+        "error",
+        null,
+        "ok"
+      ]
+    },
+    "error_category": {
+      "enum": [
+        "validation",
+        "integration",
+        null,
+        "timeout",
+        "tool"
+      ]
+    },
+    "retry_count": {
+      "enum": [
+        null,
+        0,
+        1
+      ]
+    },
+    "input_tokens": {
+      "type": "null"
+    },
+    "output_tokens": {
+      "type": "null"
+    },
+    "cached_tokens": {
+      "type": "null"
+    },
+    "estimated_cost": {
+      "type": "null"
+    },
+    "currency": {
+      "type": "null"
+    },
+    "outcome": {
+      "enum": [
+        null,
+        "saved",
+        "repeat",
+        "not_saved"
+      ]
+    },
+    "evaluation_score": {
+      "type": "null"
+    },
+    "confidence": {
+      "type": "null"
+    },
+    "attributes": {
+      "type": "null"
+    },
+    "event_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "event_type": {
+      "enum": [
+        "PostToolUse",
+        "PostToolUseFailure",
+        "PreToolUse",
+        "SessionEnd",
+        "SessionStart",
+        "Stop",
+        "SubagentStart",
+        "SubagentStop",
+        "UserPromptSubmit",
+        "McpRequest",
+        "McpAttempt",
+        "SkillDiscovered",
+        "SkillInvoked",
+        "SkillCompleted",
+        "SkillFailed"
+      ]
+    },
+    "source": {
+      "enum": [
+        "claude-hook",
+        "codex-hook",
+        "mcp-sample",
+        "mcp-client",
+        "skill-demo"
+      ]
+    },
+    "schema_version": {
+      "const": 2
+    },
+    "provenance": {
+      "enum": [
+        "synthetic",
+        "observed"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "source": {
+            "const": "codex-hook"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "agent_name": {
+            "const": "codex"
+          },
+          "agent_provider": {
+            "const": "openai"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "source": {
+            "const": "claude-hook"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "agent_name": {
+            "const": "claude-code"
+          },
+          "agent_provider": {
+            "const": "anthropic"
+          },
+          "task_id": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "source": {
+            "enum": [
+              "mcp-sample",
+              "mcp-client"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "agent_name": {
+            "type": "null"
+          },
+          "agent_provider": {
+            "type": "null"
+          },
+          "session_id": {
+            "type": "null"
+          },
+          "task_id": {
+            "type": "null"
+          },
+          "correlation_id": {
+            "type": "null"
+          },
+          "tool_name": {
+            "type": "null"
+          },
+          "mcp_tool": {
+            "type": "string"
+          },
+          "trace_id": {
+            "type": "string"
+          },
+          "span_id": {
+            "type": "string"
+          },
+          "duration_ms": {
+            "type": "integer"
+          },
+          "provenance": {
+            "const": "synthetic"
+          }
+        },
+        "oneOf": [
+          {
+            "properties": {
+              "status": {
+                "const": "ok"
+              },
+              "error_category": {
+                "type": "null"
+              }
+            }
+          },
+          {
+            "properties": {
+              "status": {
+                "const": "error"
+              },
+              "error_category": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "if": {
+          "properties": {
+            "source": {
+              "const": "mcp-client"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "event_type": {
+              "const": "McpAttempt"
+            },
+            "mcp_tool": {
+              "const": "simulate_return_credit"
+            },
+            "parent_span_id": {
+              "const": null
+            },
+            "retry_count": {
+              "enum": [
+                0,
+                1
+              ]
+            },
+            "outcome": {
+              "const": null
+            },
+            "error_category": {
+              "enum": [
+                null,
+                "timeout",
+                "tool"
+              ]
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "event_type": {
+              "const": "McpRequest"
+            },
+            "retry_count": {
+              "const": null
+            },
+            "error_category": {
+              "enum": [
+                null,
+                "integration",
+                "validation"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "mcp_tool": {
+                "const": "simulate_return_credit"
+              }
+            }
+          },
+          "then": {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "ok"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "outcome": {
+                  "enum": [
+                    "saved",
+                    "repeat"
+                  ]
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "outcome": {
+                  "enum": [
+                    null,
+                    "not_saved"
+                  ]
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "outcome": {
+                "const": null
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "if": {
+          "properties": {
+            "source": {
+              "const": "skill-demo"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "provenance": {
+              "const": "synthetic"
+            },
+            "agent_name": {
+              "type": "null"
+            },
+            "agent_provider": {
+              "type": "null"
+            },
+            "tool_name": {
+              "type": "null"
+            },
+            "session_id": {
+              "type": "null"
+            },
+            "task_id": {
+              "type": "null"
+            },
+            "trace_id": {
+              "type": "null"
+            },
+            "span_id": {
+              "type": "null"
+            },
+            "parent_span_id": {
+              "type": "null"
+            },
+            "error_category": {
+              "type": "null"
+            },
+            "mcp_server": {
+              "type": "null"
+            },
+            "mcp_tool": {
+              "type": "null"
+            },
+            "retry_count": {
+              "type": "null"
+            },
+            "outcome": {
+              "type": "null"
+            },
+            "skill_id": {
+              "const": "demo-diagnosis"
+            },
+            "skill_version": {
+              "enum": [
+                "1",
+                "2"
+              ]
+            },
+            "event_type": {
+              "enum": [
+                "SkillDiscovered",
+                "SkillInvoked",
+                "SkillCompleted",
+                "SkillFailed"
+              ]
+            }
+          },
+          "oneOf": [
+            {
+              "properties": {
+                "event_type": {
+                  "const": "SkillDiscovered"
+                },
+                "skill_detection_source": {
+                  "const": "registry"
+                },
+                "correlation_id": {
+                  "type": "null"
+                },
+                "status": {
+                  "type": "null"
+                },
+                "duration_ms": {
+                  "type": "null"
+                }
+              }
+            },
+            {
+              "properties": {
+                "event_type": {
+                  "const": "SkillInvoked"
+                },
+                "skill_detection_source": {
+                  "const": "explicit"
+                },
+                "correlation_id": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "null"
+                },
+                "duration_ms": {
+                  "type": "null"
+                }
+              }
+            },
+            {
+              "properties": {
+                "event_type": {
+                  "const": "SkillCompleted"
+                },
+                "skill_detection_source": {
+                  "const": "explicit"
+                },
+                "correlation_id": {
+                  "type": "string"
+                },
+                "status": {
+                  "const": "ok"
+                },
+                "duration_ms": {
+                  "type": "integer"
+                }
+              }
+            },
+            {
+              "properties": {
+                "event_type": {
+                  "const": "SkillFailed"
+                },
+                "skill_detection_source": {
+                  "const": "explicit"
+                },
+                "correlation_id": {
+                  "type": "string"
+                },
+                "status": {
+                  "const": "error"
+                },
+                "duration_ms": {
+                  "type": "integer"
+                }
+              }
+            }
+          ]
+        },
+        "else": {
+          "properties": {
+            "trace_id": {
+              "type": "null"
+            },
+            "span_id": {
+              "type": "null"
+            },
+            "parent_span_id": {
+              "type": "null"
+            },
+            "duration_ms": {
+              "type": "null"
+            },
+            "error_category": {
+              "type": "null"
+            },
+            "provenance": {
+              "const": "observed"
+            },
+            "event_type": {
+              "not": {
+                "enum": [
+                  "McpAttempt",
+                  "McpRequest"
+                ]
+              }
+            },
+            "status": {
+              "enum": [
+                null,
+                "error"
+              ]
+            },
+            "outcome": {
+              "type": "null"
+            },
+            "retry_count": {
+              "type": "null"
+            }
+          }
+        }
+      }
+    },
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "mcp_tool": {
+              "type": "null"
+            },
+            "mcp_server": {
+              "type": "null"
+            }
+          }
+        },
+        {
+          "properties": {
+            "mcp_tool": {
+              "type": "string"
+            },
+            "mcp_server": {
+              "type": "string"
+            },
+            "event_type": {
+              "enum": [
+                "McpRequest",
+                "PreToolUse",
+                "PostToolUse",
+                "PostToolUseFailure",
+                "McpAttempt"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "if": {
+        "properties": {
+          "source": {
+            "not": {
+              "const": "skill-demo"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "skill_id": {
+            "type": "null"
+          },
+          "skill_version": {
+            "type": "null"
+          },
+          "skill_detection_source": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ]
+}

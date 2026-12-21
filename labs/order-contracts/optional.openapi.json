@@ -1,0 +1,65 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Workbench synthetic order API",
+    "version": "1.1.0"
+  },
+  "paths": {
+    "/orders": {
+      "post": {
+        "operationId": "createOrder",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "orderId",
+                  "quantity"
+                ],
+                "properties": {
+                  "orderId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "quantity": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 999
+                  },
+                  "channel": {
+                    "type": "string",
+                    "enum": [
+                      "web",
+                      "store"
+                    ]
+                  }
+                }
+              },
+              "example": {
+                "orderId": "O-17",
+                "quantity": 2
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Order and confirmation intent saved"
+          },
+          "200": {
+            "description": "Matching order already saved"
+          },
+          "409": {
+            "description": "Order ID reused with a different quantity"
+          },
+          "422": {
+            "description": "Request does not meet the order schema"
+          }
+        }
+      }
+    }
+  }
+}

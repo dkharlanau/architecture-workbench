@@ -1,0 +1,72 @@
+{
+  "reviewed_utc": "2026-12-21",
+  "scope": "Public documentation, not detection of an installed version, enabled settings, delivery or a complete audit trail. Recheck the exact client and deployment.",
+  "agents": [
+    {
+      "id": "codex",
+      "name": "OpenAI Codex",
+      "hooks": "Documentation describes trusted project lifecycle and tool hooks; event support depends on client and execution environment.",
+      "telemetry": "Configuration reference documents OpenTelemetry exporters; available fields and capture settings require version-specific review.",
+      "mcp": "Connecting Codex to MCP servers is documented; a tool call does not by itself prove end-to-end trace propagation.",
+      "skill_attribution": "A file read or hook registration is not proof of skill completion.",
+      "privacy": "Hook input and optional integrations can receive sensitive content. The Langfuse plugin documents transcript collection and is not enabled by this lab.",
+      "workbench_evidence": "Synthetic hook processes are tested. A disposable Codex 0.179.0-alpha.5.1 app-server probe on 2026-12-21 discovered six untrusted hooks and preserved trace context for one synthetic MCP call; trusted interactive hook execution and a real model turn remain unverified.",
+      "sources": ["https://developers.openai.com/codex/hooks/", "https://developers.openai.com/codex/config-reference/", "https://developers.openai.com/learn/docs-mcp", "https://langfuse.com/integrations/developer-tools/codex"]
+    },
+    {
+      "id": "claude",
+      "name": "Claude Code",
+      "hooks": "Documentation describes lifecycle and tool hooks, including tool failures; payloads and handler behavior vary by event.",
+      "telemetry": "Documentation describes opt-in OpenTelemetry metrics and events; do not assume hook payloads supply complete token usage.",
+      "mcp": "MCP tools can be used and matched in hooks; available hook context depends on lifecycle stage.",
+      "skill_attribution": "A skill or instruction file load is not proof of successful execution.",
+      "privacy": "Hook input can include prompts, paths, arguments and results; the Workbench adapter discards these fields.",
+      "workbench_evidence": "Synthetic payload parsing and local hook processing are tested; a live Claude session and native telemetry are unverified.",
+      "sources": ["https://code.claude.com/docs/en/hooks", "https://code.claude.com/docs/en/monitoring-usage", "https://code.claude.com/docs/en/features-overview"]
+    },
+    {
+      "id": "copilot",
+      "name": "GitHub Copilot",
+      "hooks": "CLI, app, cloud and editor hooks have different support and configuration; do not reuse one surface's schema without checking.",
+      "telemetry": "Documentation describes OpenTelemetry traces and metrics for the shared runtime, with client-specific settings and capture controls.",
+      "mcp": "MCP integration is documented; the client surface and permissions determine available tools.",
+      "skill_attribution": "Available skill signals and their meanings must be checked for the exact client and version.",
+      "privacy": "Enabled content capture can include prompts, source code, commands, paths and tool outputs.",
+      "workbench_evidence": "Executable presence may be detected by the doctor; no Copilot adapter or live telemetry integration has been tested here.",
+      "sources": ["https://docs.github.com/en/copilot/concepts/customizations/hooks", "https://docs.github.com/en/copilot/reference/enterprise-administrators/opentelemetry-reference", "https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers"]
+    },
+    {
+      "id": "opencode",
+      "name": "OpenCode",
+      "hooks": "Documentation describes project and package plugins; inspect the specific plugin API and event contract for the installed release.",
+      "telemetry": "A complete native telemetry contract was not established in this review; treat field and exporter support as unknown.",
+      "mcp": "Documentation describes MCP server configuration and tool calls.",
+      "skill_attribution": "Plugin events and skill discovery require version-specific validation; reading a file is not completion.",
+      "privacy": "Plugins execute code and may receive sensitive context; review their source, scope and destinations.",
+      "workbench_evidence": "Executable presence may be detected by the doctor; no OpenCode adapter or live telemetry integration has been tested here.",
+      "sources": ["https://opencode.ai/docs/plugins/", "https://opencode.ai/docs/mcp-servers/"]
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini CLI",
+      "hooks": "Documentation describes lifecycle, model and tool hooks with their own JSON and exit-code contract.",
+      "telemetry": "Documentation describes configurable OpenTelemetry logs, metrics and traces; fields and defaults depend on release and configuration.",
+      "mcp": "Documentation describes MCP servers and identifies MCP tools in tool-hook context.",
+      "skill_attribution": "A skill being present or read is not proof of successful execution.",
+      "privacy": "Tool hooks can receive raw arguments and results; telemetry configuration can include prompts and detailed content.",
+      "workbench_evidence": "Executable presence may be detected by the doctor; no Gemini adapter or live telemetry integration has been tested here.",
+      "sources": ["https://geminicli.com/docs/hooks/reference/", "https://geminicli.com/docs/cli/telemetry/", "https://geminicli.com/docs/tools/mcp-server/"]
+    },
+    {
+      "id": "codemie",
+      "name": "AI/Run CodeMie",
+      "hooks": "The public CLI documentation describes a wrapper around multiple coding agents; a common hook contract across deployments was not established.",
+      "telemetry": "Public CLI documentation describes session, tool and token statistics and estimated costs; availability depends on the deployment and enabled features.",
+      "mcp": "Public documentation describes managed MCP connections and a local proxy; server behavior depends on the deployment.",
+      "skill_attribution": "A deployment-specific analytics field does not by itself prove a skill completed; verify its source and semantics.",
+      "privacy": "Review local analytics, optional server-side collection, access and destination with the deployment owner; do not infer corporate settings from public docs.",
+      "workbench_evidence": "Public documentation only; this Workbench does not inspect CodeMie configuration or access a CodeMie server.",
+      "sources": ["https://docs.codemie.ai/user-guide/codemie-cli/", "https://docs.codemie.ai/user-guide/codemie-cli/analytics-privacy/"]
+    }
+  ]
+}

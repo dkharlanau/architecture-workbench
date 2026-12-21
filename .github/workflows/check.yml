@@ -12,7 +12,32 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python tools/check_catalog.py
-      - run: python -m unittest discover -s labs/order-confirmation -v
-      - run: python tools/check_models.py
-      - run: python -m unittest discover -s tests -v
+      - run: python tools/workbench.py cycle
+      - name: Check shared revisions across disposable containers
+        run: python labs/shared-sessions/lab.py docker
+      - name: Compare TLS and JWT decisions with the offline access lab
+        run: |
+          python -m pip install 'PyJWT==2.15.1' 'cryptography==51.0.1'
+          python labs/order-access/verify.py
+      - name: Check optional MCP, schema and local OTLP transport
+        run: |
+          python -m pip install 'mcp==1.30.0' 'jsonschema==4.26.0' 'opentelemetry-sdk==1.46.2' 'opentelemetry-exporter-otlp-proto-http==1.46.2'
+          python -m unittest discover -s tests -p 'test_obs*.py' -v
+      - name: Check local Collector forwarding
+        run: |
+          mkdir -p "$RUNNER_TEMP/workbench-collector"
+          curl --fail --location --silent --show-error https://github.com/open-telemetry/opentelemetry-collector-releases/releases/download/v0.167.0/otelcol_0.167.0_linux_amd64.tar.gz -o "$RUNNER_TEMP/workbench-collector/collector.tar.gz"
+          tar -xzf "$RUNNER_TEMP/workbench-collector/collector.tar.gz" -C "$RUNNER_TEMP/workbench-collector" otelcol
+          WORKBENCH_OTELCOL="$RUNNER_TEMP/workbench-collector/otelcol" python -m unittest discover -s tests -p 'test_obs_collector.py' -v
+      - name: Check file-backed Collector queue after restart
+        run: |
+          mkdir -p "$RUNNER_TEMP/workbench-collector-contrib"
+          curl --fail --location --silent --show-error https://github.com/open-telemetry/opentelemetry-collector-releases/releases/download/v0.167.0/otelcol-contrib_0.167.0_linux_amd64.tar.gz -o "$RUNNER_TEMP/workbench-collector-contrib/collector.tar.gz"
+          tar -xzf "$RUNNER_TEMP/workbench-collector-contrib/collector.tar.gz" -C "$RUNNER_TEMP/workbench-collector-contrib" otelcol-contrib
+          WORKBENCH_OTELCOL_CONTRIB="$RUNNER_TEMP/workbench-collector-contrib/otelcol-contrib" python -m unittest discover -s tests -p 'test_obs_collector_restart.py' -v
+      - name: Check local Jaeger ingestion, query and restart
+        run: |
+          mkdir -p "$RUNNER_TEMP/workbench-jaeger"
+          curl --fail --location --silent --show-error https://github.com/jaegertracing/jaeger/releases/download/v2.23.0/jaeger-2.23.0-linux-amd64.tar.gz -o "$RUNNER_TEMP/workbench-jaeger/jaeger.tar.gz"
+          tar -xzf "$RUNNER_TEMP/workbench-jaeger/jaeger.tar.gz" -C "$RUNNER_TEMP/workbench-jaeger" jaeger-2.23.0-linux-amd64/jaeger
+          WORKBENCH_OTELCOL="$RUNNER_TEMP/workbench-collector/otelcol" WORKBENCH_JAEGER="$RUNNER_TEMP/workbench-jaeger/jaeger-2.23.0-linux-amd64/jaeger" python -m unittest discover -s tests -p 'test_obs_jaeger.py' -v

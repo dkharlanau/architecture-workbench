@@ -40,6 +40,12 @@ If a model is missing, identify the gap rather than inventing it.
 ## Example and checks
 
 Read [the Order-to-Cash model pack](../../reference-architectures/order-to-cash/README.md).
+For an import review, follow [LAB-005](../../labs/model-import/README.md).
+Use `python3 tools/import_review.py` for saved evidence. For fresh results
+on a supported Mac run `./Run\ Model\ Import.command --no-open`.
+Compare labels, owners and endpoints. Follow f-14 to the Finance handover.
+State the limits of the C4 parse and separate practice edits from real changes.
+
 Run `python tools/check_models.py` on this pack when local execution is
 available. Passing the checker is not formal notation conformance or evidence
 of production correctness. Never publish proprietary client models or suggest

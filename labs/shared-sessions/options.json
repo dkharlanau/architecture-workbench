@@ -1,0 +1,26 @@
+{
+  "local": {
+    "label": "Local drafts",
+    "setup": "Run the workshop locally. Give one facilitator responsibility for merging drafts.",
+    "recovery": "Reopen both exports. Compare the blocks and agree which draft to keep.",
+    "operations": "Distribute the current build, reconcile copies and back up the chosen file.",
+    "evidence": "Fresh local exports. Two independent files and no shared revision.",
+    "setup_hours": 1, "monthly_hours": 0, "minutes_per_session": 10, "monthly_fee": 0
+  },
+  "container": {
+    "label": "One container",
+    "setup": "Build the Python image. Give a single host a persistent volume and an authenticated entry point.",
+    "recovery": "Replace the container with the same volume. A lost host needs a separate backup and restore.",
+    "operations": "Patch host and image, monitor disk space, manage access and rehearse restores.",
+    "evidence": "Fresh SQLite process test on the host. Docker and volume replacement require a separate run.",
+    "setup_hours": 8, "monthly_hours": 3, "minutes_per_session": 2, "monthly_fee": 30
+  },
+  "managed": {
+    "label": "Managed service",
+    "setup": "Bind a Worker to D1. Review access, data location and retention before hosting.",
+    "recovery": "Replace the Worker while retaining the database binding. Test database restore separately.",
+    "operations": "Manage identities, migrations, quotas, retention and recovery drills.",
+    "evidence": "Recorded Miniflare run with local D1 emulation. No cloud deployment or provider restore.",
+    "setup_hours": 12, "monthly_hours": 1, "minutes_per_session": 1, "monthly_fee": 60
+  }
+}

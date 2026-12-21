@@ -1,0 +1,419 @@
+{
+  "configuration" : { },
+  "description" : "Synthetic B2B distribution landscape",
+  "documentation" : { },
+  "id" : 0,
+  "model" : {
+    "people" : [ {
+      "description" : "Submits an order and expects fulfilment",
+      "id" : "1",
+      "name" : "B2B customer",
+      "properties" : {
+        "structurizr.dsl.identifier" : "customer"
+      },
+      "relationships" : [ {
+        "description" : "Submits order",
+        "destinationId" : "6",
+        "id" : "13",
+        "sourceId" : "1",
+        "tags" : "Relationship",
+        "technology" : "HTTPS"
+      }, {
+        "description" : "Submits order",
+        "destinationId" : "5",
+        "id" : "14",
+        "linkedRelationshipId" : "13",
+        "sourceId" : "1",
+        "technology" : "HTTPS"
+      } ],
+      "tags" : "Element,Person"
+    }, {
+      "description" : "Reviews held orders",
+      "id" : "2",
+      "name" : "Sales Operations",
+      "properties" : {
+        "structurizr.dsl.identifier" : "sales"
+      },
+      "relationships" : [ {
+        "description" : "Reviews held orders",
+        "destinationId" : "6",
+        "id" : "15",
+        "sourceId" : "2",
+        "tags" : "Relationship",
+        "technology" : "HTTPS"
+      }, {
+        "description" : "Reviews held orders",
+        "destinationId" : "5",
+        "id" : "16",
+        "linkedRelationshipId" : "15",
+        "sourceId" : "2",
+        "technology" : "HTTPS"
+      } ],
+      "tags" : "Element,Person"
+    }, {
+      "description" : "Manages physical fulfilment",
+      "id" : "3",
+      "name" : "Warehouse Operations",
+      "properties" : {
+        "structurizr.dsl.identifier" : "warehouse"
+      },
+      "relationships" : [ {
+        "description" : "Manages and confirms physical execution",
+        "destinationId" : "11",
+        "id" : "23",
+        "sourceId" : "3",
+        "tags" : "Relationship"
+      } ],
+      "tags" : "Element,Person"
+    }, {
+      "description" : "Owns payment exceptions",
+      "id" : "4",
+      "name" : "Finance Operations",
+      "properties" : {
+        "structurizr.dsl.identifier" : "finance"
+      },
+      "relationships" : [ {
+        "description" : "Reconciles payment exceptions",
+        "destinationId" : "10",
+        "id" : "26",
+        "sourceId" : "4",
+        "tags" : "Relationship"
+      } ],
+      "tags" : "Element,Person"
+    } ],
+    "softwareSystems" : [ {
+      "containers" : [ {
+        "description" : "Customer and sales operator interface",
+        "documentation" : { },
+        "id" : "6",
+        "name" : "Web UI",
+        "properties" : {
+          "structurizr.dsl.identifier" : "ui"
+        },
+        "relationships" : [ {
+          "description" : "Creates intake and requests state",
+          "destinationId" : "7",
+          "id" : "17",
+          "sourceId" : "6",
+          "tags" : "Relationship",
+          "technology" : "HTTPS/JSON"
+        } ],
+        "tags" : "Element,Container",
+        "technology" : "Web"
+      }, {
+        "description" : "Validates intake shape and records order intent",
+        "documentation" : { },
+        "id" : "7",
+        "name" : "Order API",
+        "properties" : {
+          "structurizr.dsl.identifier" : "api"
+        },
+        "relationships" : [ {
+          "description" : "Stores and reads intake state",
+          "destinationId" : "8",
+          "id" : "18",
+          "sourceId" : "7",
+          "tags" : "Relationship",
+          "technology" : "SQL"
+        } ],
+        "tags" : "Element,Container",
+        "technology" : "HTTP service"
+      }, {
+        "description" : "Intake, review state and outbound intent; not ERP order authority",
+        "documentation" : { },
+        "id" : "8",
+        "name" : "Portal database",
+        "properties" : {
+          "structurizr.dsl.identifier" : "db"
+        },
+        "tags" : "Element,Container",
+        "technology" : "Relational database"
+      }, {
+        "description" : "Submits committed intent and reconciles ERP outcomes",
+        "documentation" : { },
+        "id" : "9",
+        "name" : "Integration worker",
+        "properties" : {
+          "structurizr.dsl.identifier" : "relay"
+        },
+        "relationships" : [ {
+          "description" : "Reads pending intent and records outcome",
+          "destinationId" : "8",
+          "id" : "19",
+          "sourceId" : "9",
+          "tags" : "Relationship",
+          "technology" : "SQL"
+        }, {
+          "description" : "Submits order intent and queries outcome",
+          "destinationId" : "10",
+          "id" : "20",
+          "sourceId" : "9",
+          "tags" : "Relationship",
+          "technology" : "Approved interface; TBD"
+        } ],
+        "tags" : "Element,Container",
+        "technology" : "Worker"
+      } ],
+      "description" : "Owns intake and outbound intent",
+      "documentation" : { },
+      "id" : "5",
+      "name" : "Order portal",
+      "properties" : {
+        "structurizr.dsl.identifier" : "portal"
+      },
+      "relationships" : [ {
+        "description" : "Submits order intent and queries outcome",
+        "destinationId" : "10",
+        "id" : "21",
+        "linkedRelationshipId" : "20",
+        "sourceId" : "5",
+        "technology" : "Approved interface; TBD"
+      } ],
+      "tags" : "Element,Software System"
+    }, {
+      "description" : "Owns sales orders, billing and accounting state",
+      "documentation" : { },
+      "id" : "10",
+      "name" : "ERP",
+      "properties" : {
+        "structurizr.dsl.identifier" : "erp"
+      },
+      "relationships" : [ {
+        "description" : "Releases fulfilment request",
+        "destinationId" : "11",
+        "id" : "22",
+        "sourceId" : "10",
+        "tags" : "Relationship",
+        "technology" : "Approved interface; TBD"
+      } ],
+      "tags" : "Element,Software System"
+    }, {
+      "description" : "Owns physical fulfilment execution records",
+      "documentation" : { },
+      "id" : "11",
+      "name" : "Warehouse system",
+      "properties" : {
+        "structurizr.dsl.identifier" : "wms"
+      },
+      "relationships" : [ {
+        "description" : "Provides shipment confirmation",
+        "destinationId" : "10",
+        "id" : "24",
+        "sourceId" : "11",
+        "tags" : "Relationship",
+        "technology" : "Approved interface; TBD"
+      } ],
+      "tags" : "Element,Software System"
+    }, {
+      "description" : "Supplies payment evidence",
+      "documentation" : { },
+      "id" : "12",
+      "name" : "Bank feed",
+      "properties" : {
+        "structurizr.dsl.identifier" : "bank"
+      },
+      "relationships" : [ {
+        "description" : "Provides payment advice",
+        "destinationId" : "10",
+        "id" : "25",
+        "sourceId" : "12",
+        "tags" : "Relationship",
+        "technology" : "Approved interface; TBD"
+      } ],
+      "tags" : "Element,Software System"
+    } ]
+  },
+  "name" : "Order-to-Cash",
+  "properties" : {
+    "structurizr.inspection.error" : "5",
+    "structurizr.dsl" : "d29ya3NwYWNlICJPcmRlci10by1DYXNoIiAiU3ludGhldGljIEIyQiBkaXN0cmlidXRpb24gbGFuZHNjYXBlIiB7CgogICAgbW9kZWwgewogICAgICAgIGN1c3RvbWVyID0gcGVyc29uICJCMkIgY3VzdG9tZXIiICJTdWJtaXRzIGFuIG9yZGVyIGFuZCBleHBlY3RzIGZ1bGZpbG1lbnQiCiAgICAgICAgc2FsZXMgPSBwZXJzb24gIlNhbGVzIE9wZXJhdGlvbnMiICJSZXZpZXdzIGhlbGQgb3JkZXJzIgogICAgICAgIHdhcmVob3VzZSA9IHBlcnNvbiAiV2FyZWhvdXNlIE9wZXJhdGlvbnMiICJNYW5hZ2VzIHBoeXNpY2FsIGZ1bGZpbG1lbnQiCiAgICAgICAgZmluYW5jZSA9IHBlcnNvbiAiRmluYW5jZSBPcGVyYXRpb25zIiAiT3ducyBwYXltZW50IGV4Y2VwdGlvbnMiCgogICAgICAgIHBvcnRhbCA9IHNvZnR3YXJlU3lzdGVtICJPcmRlciBwb3J0YWwiICJPd25zIGludGFrZSBhbmQgb3V0Ym91bmQgaW50ZW50IiB7CiAgICAgICAgICAgIHVpID0gY29udGFpbmVyICJXZWIgVUkiICJDdXN0b21lciBhbmQgc2FsZXMgb3BlcmF0b3IgaW50ZXJmYWNlIiAiV2ViIgogICAgICAgICAgICBhcGkgPSBjb250YWluZXIgIk9yZGVyIEFQSSIgIlZhbGlkYXRlcyBpbnRha2Ugc2hhcGUgYW5kIHJlY29yZHMgb3JkZXIgaW50ZW50IiAiSFRUUCBzZXJ2aWNlIgogICAgICAgICAgICBkYiA9IGNvbnRhaW5lciAiUG9ydGFsIGRhdGFiYXNlIiAiSW50YWtlLCByZXZpZXcgc3RhdGUgYW5kIG91dGJvdW5kIGludGVudDsgbm90IEVSUCBvcmRlciBhdXRob3JpdHkiICJSZWxhdGlvbmFsIGRhdGFiYXNlIgogICAgICAgICAgICByZWxheSA9IGNvbnRhaW5lciAiSW50ZWdyYXRpb24gd29ya2VyIiAiU3VibWl0cyBjb21taXR0ZWQgaW50ZW50IGFuZCByZWNvbmNpbGVzIEVSUCBvdXRjb21lcyIgIldvcmtlciIKICAgICAgICB9CiAgICAgICAgZXJwID0gc29mdHdhcmVTeXN0ZW0gIkVSUCIgIk93bnMgc2FsZXMgb3JkZXJzLCBiaWxsaW5nIGFuZCBhY2NvdW50aW5nIHN0YXRlIgogICAgICAgIHdtcyA9IHNvZnR3YXJlU3lzdGVtICJXYXJlaG91c2Ugc3lzdGVtIiAiT3ducyBwaHlzaWNhbCBmdWxmaWxtZW50IGV4ZWN1dGlvbiByZWNvcmRzIgogICAgICAgIGJhbmsgPSBzb2Z0d2FyZVN5c3RlbSAiQmFuayBmZWVkIiAiU3VwcGxpZXMgcGF5bWVudCBldmlkZW5jZSIKCiAgICAgICAgY3VzdG9tZXIgLT4gdWkgIlN1Ym1pdHMgb3JkZXIiICJIVFRQUyIKICAgICAgICBzYWxlcyAtPiB1aSAiUmV2aWV3cyBoZWxkIG9yZGVycyIgIkhUVFBTIgogICAgICAgIHVpIC0+IGFwaSAiQ3JlYXRlcyBpbnRha2UgYW5kIHJlcXVlc3RzIHN0YXRlIiAiSFRUUFMvSlNPTiIKICAgICAgICBhcGkgLT4gZGIgIlN0b3JlcyBhbmQgcmVhZHMgaW50YWtlIHN0YXRlIiAiU1FMIgogICAgICAgIHJlbGF5IC0+IGRiICJSZWFkcyBwZW5kaW5nIGludGVudCBhbmQgcmVjb3JkcyBvdXRjb21lIiAiU1FMIgogICAgICAgIHJlbGF5IC0+IGVycCAiU3VibWl0cyBvcmRlciBpbnRlbnQgYW5kIHF1ZXJpZXMgb3V0Y29tZSIgIkFwcHJvdmVkIGludGVyZmFjZTsgVEJEIgogICAgICAgIGVycCAtPiB3bXMgIlJlbGVhc2VzIGZ1bGZpbG1lbnQgcmVxdWVzdCIgIkFwcHJvdmVkIGludGVyZmFjZTsgVEJEIgogICAgICAgIHdhcmVob3VzZSAtPiB3bXMgIk1hbmFnZXMgYW5kIGNvbmZpcm1zIHBoeXNpY2FsIGV4ZWN1dGlvbiIKICAgICAgICB3bXMgLT4gZXJwICJQcm92aWRlcyBzaGlwbWVudCBjb25maXJtYXRpb24iICJBcHByb3ZlZCBpbnRlcmZhY2U7IFRCRCIKICAgICAgICBiYW5rIC0+IGVycCAiUHJvdmlkZXMgcGF5bWVudCBhZHZpY2UiICJBcHByb3ZlZCBpbnRlcmZhY2U7IFRCRCIKICAgICAgICBmaW5hbmNlIC0+IGVycCAiUmVjb25jaWxlcyBwYXltZW50IGV4Y2VwdGlvbnMiCiAgICB9CgogICAgdmlld3MgewogICAgICAgIHN5c3RlbUxhbmRzY2FwZSAiTGFuZHNjYXBlIiB7CiAgICAgICAgICAgIGluY2x1ZGUgKgogICAgICAgICAgICBhdXRvTGF5b3V0IGxyCiAgICAgICAgfQogICAgICAgIHN5c3RlbUNvbnRleHQgcG9ydGFsICJQb3J0YWxDb250ZXh0IiB7CiAgICAgICAgICAgIGluY2x1ZGUgKgogICAgICAgICAgICBhdXRvTGF5b3V0IGxyCiAgICAgICAgfQogICAgICAgIGNvbnRhaW5lciBwb3J0YWwgIlBvcnRhbENvbnRhaW5lcnMiIHsKICAgICAgICAgICAgaW5jbHVkZSAqCiAgICAgICAgICAgIGF1dG9MYXlvdXQgbHIKICAgICAgICB9CiAgICAgICAgc3R5bGVzIHsKICAgICAgICAgICAgZWxlbWVudCAiUGVyc29uIiB7CiAgICAgICAgICAgICAgICBzaGFwZSBQZXJzb24KICAgICAgICAgICAgICAgIGJhY2tncm91bmQgIzMzNDE1NQogICAgICAgICAgICAgICAgY29sb3IgI2ZmZmZmZgogICAgICAgICAgICB9CiAgICAgICAgICAgIGVsZW1lbnQgIlNvZnR3YXJlIFN5c3RlbSIgewogICAgICAgICAgICAgICAgYmFja2dyb3VuZCAjMTU1ZTc1CiAgICAgICAgICAgICAgICBjb2xvciAjZmZmZmZmCiAgICAgICAgICAgIH0KICAgICAgICAgICAgZWxlbWVudCAiQ29udGFpbmVyIiB7CiAgICAgICAgICAgICAgICBiYWNrZ3JvdW5kICMwZTc0OTAKICAgICAgICAgICAgICAgIGNvbG9yICNmZmZmZmYKICAgICAgICAgICAgfQogICAgICAgIH0KICAgIH0KfQ==",
+    "structurizr.inspection.info" : "0",
+    "structurizr.inspection.ignore" : "0",
+    "structurizr.inspection.warning" : "0"
+  },
+  "views" : {
+    "configuration" : {
+      "branding" : { },
+      "styles" : {
+        "elements" : [ {
+          "background" : "#0e7490",
+          "color" : "#ffffff",
+          "tag" : "Container"
+        }, {
+          "background" : "#334155",
+          "color" : "#ffffff",
+          "shape" : "Person",
+          "tag" : "Person"
+        }, {
+          "background" : "#155e75",
+          "color" : "#ffffff",
+          "tag" : "Software System"
+        } ]
+      },
+      "terminology" : { }
+    },
+    "containerViews" : [ {
+      "automaticLayout" : {
+        "applied" : false,
+        "edgeSeparation" : 0,
+        "implementation" : "Graphviz",
+        "nodeSeparation" : 300,
+        "rankDirection" : "LeftRight",
+        "rankSeparation" : 300,
+        "vertices" : false
+      },
+      "elements" : [ {
+        "id" : "1",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "2",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "6",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "7",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "8",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "9",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "10",
+        "x" : 0,
+        "y" : 0
+      } ],
+      "externalSoftwareSystemBoundariesVisible" : false,
+      "key" : "PortalContainers",
+      "name" : "Container View: Order portal",
+      "order" : 3,
+      "relationships" : [ {
+        "id" : "13"
+      }, {
+        "id" : "15"
+      }, {
+        "id" : "17"
+      }, {
+        "id" : "18"
+      }, {
+        "id" : "19"
+      }, {
+        "id" : "20"
+      } ],
+      "softwareSystemId" : "5"
+    } ],
+    "systemContextViews" : [ {
+      "automaticLayout" : {
+        "applied" : false,
+        "edgeSeparation" : 0,
+        "implementation" : "Graphviz",
+        "nodeSeparation" : 300,
+        "rankDirection" : "LeftRight",
+        "rankSeparation" : 300,
+        "vertices" : false
+      },
+      "elements" : [ {
+        "id" : "1",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "2",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "5",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "10",
+        "x" : 0,
+        "y" : 0
+      } ],
+      "enterpriseBoundaryVisible" : true,
+      "key" : "PortalContext",
+      "name" : "System Context View: Order portal",
+      "order" : 2,
+      "relationships" : [ {
+        "id" : "14"
+      }, {
+        "id" : "16"
+      }, {
+        "id" : "21"
+      } ],
+      "softwareSystemId" : "5"
+    } ],
+    "systemLandscapeViews" : [ {
+      "automaticLayout" : {
+        "applied" : false,
+        "edgeSeparation" : 0,
+        "implementation" : "Graphviz",
+        "nodeSeparation" : 300,
+        "rankDirection" : "LeftRight",
+        "rankSeparation" : 300,
+        "vertices" : false
+      },
+      "elements" : [ {
+        "id" : "1",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "2",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "3",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "4",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "5",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "10",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "11",
+        "x" : 0,
+        "y" : 0
+      }, {
+        "id" : "12",
+        "x" : 0,
+        "y" : 0
+      } ],
+      "enterpriseBoundaryVisible" : true,
+      "key" : "Landscape",
+      "name" : "System Landscape View",
+      "order" : 1,
+      "relationships" : [ {
+        "id" : "14"
+      }, {
+        "id" : "16"
+      }, {
+        "id" : "21"
+      }, {
+        "id" : "22"
+      }, {
+        "id" : "23"
+      }, {
+        "id" : "24"
+      }, {
+        "id" : "25"
+      }, {
+        "id" : "26"
+      } ]
+    } ]
+  }
+}

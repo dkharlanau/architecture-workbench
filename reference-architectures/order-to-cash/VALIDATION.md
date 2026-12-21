@@ -1,5 +1,14 @@
 # Validation record
 
+## 2026-12-20 · WB-106
+
+[LAB-005](../../labs/model-import/README.md) adds Structurizr CLI 2025.11.09,
+bpmn-js 18.33.1 and Archi 5.12.1 checks with returned files and rendered views.
+The checks preserved all three outcomes, 15 BPMN flows, 43 ArchiMate
+relationships and 11 explicit C4 links. Graphical C4 layout remains open.
+
+## Earlier baseline
+
 Date: 2026-12-16. Status: local checks completed; no production system involved.
 
 | Check | Result | Scope |
