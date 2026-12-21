@@ -16,7 +16,7 @@ from workshop import (DEMOS, OUTPUT, ROOT, alert_runs, backlog, compose, contrac
 def check():
     for argv in (["tools/check_catalog.py"], ["tools/check_models.py"],
                  *[["-m", "unittest", "discover", "-s", folder, "-v"]
-                   for folder in ("labs/order-confirmation", "labs/pickup-recovery", "labs/worker-race",
+                   for folder in ("labs/order-confirmation", "labs/technology-api", "labs/pickup-recovery", "labs/worker-race",
                                   "labs/retry-policy", "labs/reservation-recovery", "labs/order-contracts",
                                   "labs/event-replay", "labs/order-access", "labs/shared-sessions",
                                   "labs/return-deadline", "labs/sensor-handoff", "tests")]):

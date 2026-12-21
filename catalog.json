@@ -566,6 +566,14 @@
       "maturity": "proposed",
       "business_symptom": "Agent telemetry is missing or conflicting and an operator needs a safe next check before retrying",
       "related": ["LAB-006", "SKILL-008", "GUIDE-001"]
+    },
+    {
+      "id": "LAB-014",
+      "type": "lab",
+      "path": "labs/technology-api/README.md",
+      "maturity": "tested",
+      "business_symptom": "Need to practice API requests against a reproducible local service",
+      "related": ["LAB-001", "LAB-009"]
     }
   ]
 }

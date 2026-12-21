@@ -210,6 +210,7 @@ the simulated finish time. Each lab labels the combinations it exercises.
 | Make a decision | [Reliable integration](decision-playbooks/reliable-integration.md) · [Decision template](templates/adr.md) · [Calls or messages](technology-comparisons/sync-vs-async.md) |
 | Explain a system | [Order diagram](reference-architectures/order-confirmation.md) · [Order-to-Cash models](reference-architectures/order-to-cash/README.md) · [Compare notations](technology-comparisons/architecture-notations.md) |
 | Explore messaging | [Kafka, TIBCO EMS, RabbitMQ and HiveMQ](projects/messaging-platforms/README.md) |
+| Practise technologies | [Technology learning path](technologies/README.md) · [Local order API](labs/technology-api/README.md) · [Technology radar](radar/README.md) |
 | Work with an assistant | [Fourteen skills and example prompts](skills/README.md) |
 | Improve the library | [Factory guide](factory/README.md) · [Roadmap](ROADMAP.md) · [Open backlog](BACKLOG.md) |
 

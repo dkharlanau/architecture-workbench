@@ -415,3 +415,10 @@
 - SQLite-backed order confirmation failure experiment.
 - Idempotency, outbox, blind retry, integration decision guide and model.
 - Catalog validator and reproducible unit tests.
+
+## Unreleased — technology practice foundation
+
+- Add technology learning path, initial radar and Factory workflow.
+- Add synthetic local order API and unit tests. At branch creation runtime
+  verification was pending; the merge later ran the tests and checked the
+  three HTTP responses on loopback. Client collections remain unverified.

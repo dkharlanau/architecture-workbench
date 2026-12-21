@@ -56,6 +56,12 @@ Local votes survive a rebuild. CI uses the shared backlog without local votes.
 
 ## How a question becomes a change
 
+For a technology practice task, start with a synthetic problem and compare
+alternatives, licensing, resource needs and maintainability. Build an
+isolated demo with start, stop and cleanup instructions. Record the actual
+tool versions, results and blocked checks. Ask a learner to operate and
+explain it independently; a generated artifact is not evidence of mastery.
+
 1. **Listen.** Suppose someone asks, “Can we release the disputed pickup?”
    Search `python3 tools/workbench.py find pickup` and read the matching card.
    Compare the question with [open work](../BACKLOG.md).

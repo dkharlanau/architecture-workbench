@@ -39,3 +39,12 @@ viewer labels missing and ambiguous links in a partial recording.
 
 Use the [factory guide](factory/README.md) to take one item through a full
 cycle. The [change log](CHANGELOG.md) keeps completed work separate.
+
+## Technology practice track
+
+The [local API lab](labs/technology-api/README.md) provides a starting point
+for Bruno and Postman practice. Collections and an OpenAPI contract for this
+mock remain to be built. The [sensor lab](labs/sensor-handoff/README.md) has
+separate Kafka and HiveMQ experiments; customer replication, learner outcomes
+and a physical-device test remain open. Use the [technology radar](radar/README.md)
+to distinguish candidates from demonstrated skills.
