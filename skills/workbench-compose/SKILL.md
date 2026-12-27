@@ -9,6 +9,12 @@ Read [the catalog](../../catalog.json) and the relevant cards. State the
 operation, its stable key, the record that proves completion and its owner.
 Mark unknowns. Treat a missing capability as an open question.
 
+In the [decision inventory](../../decision-playbooks/decision-inventory.md),
+select a proposal and try **Test in builder** where available. Keep any
+reported gap in the draft. For a manual option, give the operator the
+corresponding acceptance check. Confirm the deadline with the owner before
+interpreting a late result as acceptable.
+
 Run `python3 tools/workbench.py blocks`. Match the situation to
 [case inputs](../../factory/cases.json) before borrowing a solution.
 For a supported case use, for example,

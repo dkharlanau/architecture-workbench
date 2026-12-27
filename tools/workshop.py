@@ -357,9 +357,11 @@ def model_material(imports=None):
 def render(blocks, cases, tasks, output=OUTPUT, *, recordings=None, run_id=None, imports=None,
            local_observability=None):
     if __package__:
+        from . import inventory
         from .obs_cost import report as cost_report
         from .obs_eval import evaluate as evaluate_observability
     else:
+        import inventory
         from obs_cost import report as cost_report
         from obs_eval import evaluate as evaluate_observability
     for key in cases:
@@ -388,9 +390,20 @@ def render(blocks, cases, tasks, output=OUTPUT, *, recordings=None, run_id=None,
                        "cost": None, "backend_verified": None},
         "local": local_observability,
     }
+    models = model_material(imports)
+    sensors = recordings if recordings is not None else sensor_runs()
+    cards = inventory.cards(read_json(ROOT / "catalog.json")["artifacts"], cases)
+    results = inventory.observations(data, runs, sensors, models)
+    for card in cards:
+        card["result"] = results[card["id"]]
+        if ((card["id"] == "sensors" and recordings is not None)
+                or (card["id"] == "models" and imports is not None)):
+            card["limit"] += " This page uses a supplied run. The command displays the repository reference."
     payload = json.dumps({**runs,
-                          "models": model_material(imports), "map": section_map(), "runId": run_id,
-                          "sensors": recordings if recordings is not None else sensor_runs(),
+                          "inventory": cards,
+                          "inventoryToken": inventory.TOKEN,
+                          "models": models, "map": section_map(), "runId": run_id,
+                          "sensors": sensors,
                           "bytes": skill_bytes(), "defence": defence_material(),
                           "cases": data, "blocks": blocks,
                           "messaging": read_json(ROOT / "factory/messaging.json")}, ensure_ascii=False).replace("<", "\\u003c")
@@ -407,12 +420,14 @@ def render(blocks, cases, tasks, output=OUTPUT, *, recordings=None, run_id=None,
         template = template.replace(token, b64encode((assets / filename).read_bytes()).decode("ascii"))
     licenses = "\n".join(path.read_text(encoding="utf-8") for path in sorted(assets.glob("*-LICENSE.txt")))
     template = template.replace("</head>", "<!--\n" + licenses + "\n-->\n</head>")
+    template = template.replace("/*INVENTORY_STYLE*/", (ROOT / "tools/inventory.css").read_text(encoding="utf-8"))
     template = template.replace("/*DEFENCE_SCRIPT*/", (ROOT / "tools/defence.js").read_text(encoding="utf-8"))
-    for script in ("lessons", "models", "retries", "reservations", "contracts", "replay", "access", "alerts", "hosting", "credits", "usage", "observability"):
+    for script in ("lessons", "models", "retries", "reservations", "contracts", "replay", "access", "alerts", "hosting", "credits", "usage", "observability", "inventory"):
         template = template.replace(f"/*{script.upper()}*/", (ROOT / f"tools/{script}.js").read_text(encoding="utf-8"))
     html = template.replace("/*WORKSHOP_DATA*/", payload)
     output.mkdir(parents=True, exist_ok=True)
-    (output / "index.html").write_text(html, encoding="utf-8")
+    (output / "index.html").write_text(
+        html.replace("<body>", '<body data-start="inventory">', 1), encoding="utf-8")
     (output / "pickup-demo.html").write_text(
         html.replace("<body>", '<body data-start="pickup">', 1), encoding="utf-8")
     (output / "race-demo.html").write_text(

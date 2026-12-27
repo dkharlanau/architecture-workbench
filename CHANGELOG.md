@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Completed WB-161 with the [decision inventory](decision-playbooks/decision-inventory.md).
+  Search a symptom, predict a result and choose a proposal with its own
+  acceptance check. The 19 cases cover 14 labs and 14 suggested skills.
+  The returns scan missed a five-minute promise and met a ten-minute
+  promise with the same saved credits. All 276 checks passed with optional
+  dependencies. Offline Chrome, Firefox and WebKit checks covered the
+  routes and Markdown drafts at 320, 375 and 1280 pixels. WB-115 remains
+  a plan. Learner outcomes and production behaviour remain unverified.
+
 - Completed WB-160 with an [observability maturity exercise](labs/ai-observability/MATURITY.md).
   A synthetic-only assessment reports declared checks, gaps and unknowns with
   evidence requirements, without assigning a score or claiming verification.

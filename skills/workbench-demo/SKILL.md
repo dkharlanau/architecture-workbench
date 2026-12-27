@@ -5,6 +5,12 @@ description: Prepare or rehearse an Architecture Workbench demo with a live SQLi
 
 # Show the failure first
 
+For a quick rehearsal, use the [decision inventory](../../decision-playbooks/decision-inventory.md).
+Open the case, read the three steps and ask for a prediction. Keep the
+result hidden until the audience has a reason for its choice. If the
+card says **Plan only**, present the unanswered question and the missing
+evidence. A different broker's trace cannot fill that gap.
+
 Read [the catalog](../../catalog.json) and the matched lab. Choose orders for
 a lost reply or pickups for a missing task and a conflict. Choose race for two simultaneous requests.
 For race, use `python3 tools/workbench.py demo race --json` or the recorded

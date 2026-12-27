@@ -34,6 +34,7 @@
 
   for (const [key,title] of Object.entries(labels)) {
     const button = node("button",title);
+    button.value = key;
     button.onclick = () => show(key);
     el("alertCases").append(button);
     buttons[key] = button;

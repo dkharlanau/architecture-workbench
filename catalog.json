@@ -574,6 +574,14 @@
       "maturity": "tested",
       "business_symptom": "Need to practice API requests against a reproducible local service",
       "related": ["LAB-001", "LAB-009"]
+    },
+    {
+      "id": "GUIDE-002",
+      "type": "guide",
+      "path": "decision-playbooks/decision-inventory.md",
+      "maturity": "demonstrated",
+      "business_symptom": "Find a demo, compare options and turn a business symptom into a decision with evidence and a check",
+      "related": ["GUIDE-001", "DEC-001", "DEC-002", "LAB-013", "SKILL-003", "SKILL-004", "SKILL-005", "EX-001"]
     }
   ]
 }

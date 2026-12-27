@@ -1,0 +1,511 @@
+[
+  {
+    "id": "orders",
+    "lab": "LAB-001",
+    "skill": "SKILL-004",
+    "topic": "Orders",
+    "label": "No order confirmation",
+    "terms": "receipt receipts inbox email customer notification missing lost order orders confirmation outbox crash unsent waiting transactional",
+    "title": "The order is here. Where’s the receipt?",
+    "flow": ["Order saved", "Process stops", "Customer retries"],
+    "options": [
+      {
+        "title": "Save the intent with the order",
+        "blocks": ["PAT-001", "PAT-002"],
+        "reason": "Keep the order and a reminder to send together. A relay can then resume after a crash. It may send twice, so check the order ID at the receiver.",
+        "check": "Stop after the order commits. Restart, lose the first reply and retry. Count one confirmation for the order ID."
+      },
+      {
+        "title": "Compare two lists at closing time",
+        "blocks": ["PAT-003", "PAT-002"],
+        "reason": "If a day’s wait is acceptable, compare saved orders with confirmations and resend only the gaps. Someone must own the daily check.",
+        "check": "At closing time, leave one order without a confirmation. Run the comparison twice. Check for one recorded repair and measure the longest wait against the agreed limit."
+      }
+    ],
+    "limit": "A saved record tells us nothing about the customer’s inbox. The daily check is a proposal.",
+    "challenge": "Suppose the store can only export a file each night. What promise could you still make?"
+  },
+  {
+    "id": "pickups",
+    "lab": "LAB-002",
+    "skill": "SKILL-003",
+    "topic": "Warehouse",
+    "label": "A pickup is missing",
+    "terms": "missing pickup pickups batch incomplete import reconciliation warehouse lost boxes quantities dispute restore p2",
+    "title": "Three IDs, three good pickups?",
+    "flow": ["Freeze approvals", "Compare records", "Check quantities"],
+    "options": [
+      {
+        "title": "Repair gaps and hold disputes",
+        "blocks": ["PAT-003", "PAT-002", "PAT-004"],
+        "reason": "Compare the closed batch by pickup ID. Restore missing rows, keep both values for a dispute and give it to the warehouse lead.",
+        "check": "Process P1 twice, omit P2 and change P3. Restart after repair. Expect one P1, one P2 and one open dispute for P3."
+      },
+      {
+        "title": "Check each batch by hand",
+        "reason": "A small batch may fit a shift checklist. Keep the original scan and record a decision for each mismatch. A missed line can delay a pickup.",
+        "check": "Give a shift lead a batch with a missing pickup and a wrong quantity. Check the signed list for one repair, both disputed values and a named reviewer."
+      }
+    ],
+    "limit": "The approved list is fixed. The database cannot tell us whether a truck actually left.",
+    "challenge": "What if a supervisor can edit yesterday’s approvals while you compare the lists?"
+  },
+  {
+    "id": "returns",
+    "lab": "LAB-013",
+    "skill": "SKILL-004",
+    "topic": "Orders",
+    "label": "A refund arrived late",
+    "terms": "refund refunds credit credits late return returns money waiting deadline balance on time partial five minutes overdue delayed payment two same order",
+    "title": "The balance is right. Was the refund late?",
+    "flow": ["Two approvals", "One batch", "Check both times"],
+    "options": [
+      {
+        "title": "Start from a saved intent",
+        "blocks": ["PAT-001", "PAT-002"],
+        "reason": "The relay can begin at minute one. Save both return IDs with the approvals and budget for monitoring the relay.",
+        "check": "Approve two returns on one order. Check both first writes against the deadline. Lose the reply and retry. Keep the original times and flag any change in amount."
+      },
+      {
+        "title": "Use the existing scan",
+        "blocks": ["PAT-003", "PAT-002"],
+        "reason": "With a ten-minute deadline, the scan at minute eight can just make it. One extra minute in the queue would break the promise.",
+        "check": "Start the scan at minute eight. Compare both first credit times with the agreed deadline. Run it again and check that neither time changes."
+      }
+    ],
+    "limit": "The clock is simulated. A ledger entry cannot confirm bank settlement or a real queue delay.",
+    "challenge": "Tomorrow the batch takes one minute longer. Which path still meets your deadline?"
+  },
+  {
+    "id": "credits",
+    "lab": "LAB-006",
+    "skill": "SKILL-014",
+    "topic": "AI tools",
+    "label": "A credit tool timed out",
+    "terms": "credit payment timeout lost reply mcp tool call timed out uncertain outcome double charge retry ledger server agent trace",
+    "title": "Both calls timed out. Did either credit land?",
+    "flow": ["Call the tool", "Lose the reply", "Reopen the ledger"],
+    "owner": "Payments team",
+    "rule": "One return earns one credit. A retry must keep the original amount and first save time.",
+    "predict": "Both callers see a timeout. What can you tell about the two credits before you open the ledgers?",
+    "options": [
+      {
+        "title": "Check the ledger by return ID",
+        "reason": "If the service can recognise repeats, retry with the original key and compare the saved time with the deadline.",
+        "check": "Interrupt one call before saving and one after. Retry each with the same key. Expect one entry per return and the original time on the repeat."
+      },
+      {
+        "title": "Hand uncertain credits to Payments",
+        "reason": "If you cannot check the ledger or protect the write, hold the request for review. The queue needs an owner before credits become overdue.",
+        "check": "Send a timeout to the review queue twice. Check for one open case, an assigned owner and no new payment until the original credit is reconciled."
+      }
+    ],
+    "limit": "This is a recorded synthetic MCP run. No money moved. A successful server response alone cannot establish settlement.",
+    "challenge": "The provider now accepts partial credits. Which ID would distinguish two valid payments?"
+  },
+  {
+    "id": "reservations",
+    "lab": "LAB-008",
+    "skill": "SKILL-001",
+    "topic": "Orders",
+    "label": "A cancellation still holds stock",
+    "terms": "cancel cancelled canceled cancellation stock held inventory reservation reservations refund payment carrier saga compensation reverse charge order",
+    "title": "The carrier said no. Can we close the order?",
+    "flow": ["Charge €120", "Carrier refuses", "Undo two effects"],
+    "owner": "Fulfilment lead and Payments team",
+    "rule": "Release only R-17’s stock and reverse its charge once. Keep R-18’s unit reserved until its own order changes.",
+    "predict": "The refund reply disappears after the write. How much do we owe, and who can prove it?",
+    "options": [
+      {
+        "title": "Save each recovery step",
+        "reason": "A coordinator tracks the release and refund separately. It can resume after a restart, but every reversal needs a stable key and an owner.",
+        "check": "Reject a refund, then lose the successful reply. Reopen both ledgers. Expect one release, one refund, nine free units and R-18’s hold."
+      },
+      {
+        "title": "Use a signed checklist",
+        "reason": "For rare cancellations a person can compare both ledgers and record each step. Stock stays tied up until someone acts.",
+        "check": "Stop the checklist after releasing stock, then hand it to a second operator. Verify one release, one refund and the untouched R-18 reservation."
+      }
+    ],
+    "limit": "The lab assumes one full refund per order. It measures neither bank settlement nor time spent waiting for a person.",
+    "challenge": "A customer wants two partial refunds. Which part of the recovery key has to change?"
+  },
+  {
+    "id": "race",
+    "lab": "LAB-003",
+    "skill": "SKILL-001",
+    "topic": "Warehouse",
+    "label": "Two workers saved the same task",
+    "terms": "duplicate repeated twice double concurrent concurrency race workers two write same request payment idempotency idempotent conflict packing quantity",
+    "title": "Both workers saw an empty register. Who wins?",
+    "flow": ["One request ID", "Two workers", "Count saved tasks"],
+    "owner": "Integration engineer",
+    "rule": "A request ID can create one packing task. A changed quantity needs a visible conflict.",
+    "predict": "If both workers read before either writes, will a check for an existing ID stop the second task?",
+    "options": [
+      {
+        "title": "Let the store guard the write",
+        "reason": "Use a unique key and compare quantities on a repeat. Send differences to the packing lead. A busy store still needs a retry limit.",
+        "check": "Start two workers together. Send two boxes twice, then two and five under one ID in a fresh run. Expect a repeat in the first run and a conflict in the second."
+      },
+      {
+        "title": "Keep one writer",
+        "reason": "If one worker can keep up, process the queue in order. Keep the repeat check across restarts and verify that a second writer cannot start.",
+        "check": "Stop the single writer just after it saves. Restart with the same request, then change the quantity. Count one task and one visible conflict."
+      }
+    ],
+    "limit": "These are local SQLite writes. The winning worker can vary. A packing row cannot prove a remote payment or shipment happened once.",
+    "challenge": "What happens when the winning worker commits and stops before it can answer?"
+  },
+  {
+    "id": "release",
+    "lab": "LAB-002",
+    "skill": "SKILL-005",
+    "topic": "Warehouse",
+    "label": "A picker disputes the quantity",
+    "terms": "release p3 picker dispute disputed conflict correction approval boxes nine warehouse wrong quantity approve held",
+    "title": "One box or nine. Who can let P3 leave?",
+    "flow": ["Scan nine", "Batch says one", "Ask the lead"],
+    "owner": "Warehouse lead",
+    "rule": "Keep both readings. Only the lead can approve a correction. A repeated release must leave one release record.",
+    "predict": "The picker tries to approve one box. What will the next worker see after a restart?",
+    "options": [
+      {
+        "title": "Keep a decision history",
+        "reason": "Preserve the original scan, the expected quantity and the lead’s decision together. Check the release key on every retry.",
+        "check": "Deny the picker, let the lead approve one box, release, restart and repeat. Look for one release and both original values."
+      },
+      {
+        "title": "Use an existing hold queue",
+        "reason": "Reuse it if it keeps both quantities, restricts approval to the lead and can show a prior release. Otherwise keep P3 on hold.",
+        "check": "Try the existing queue with a picker, then a lead. Repeat the release after a restart and inspect the two original readings and the single release record."
+      }
+    ],
+    "limit": "Roles are simulated. A recorded release gives no proof of a physical handover.",
+    "challenge": "The lead is away for a shift. Who may accept the risk, and how would you record that?"
+  },
+  {
+    "id": "replay",
+    "lab": "LAB-010",
+    "skill": "SKILL-010",
+    "topic": "Warehouse",
+    "label": "Replay skipped an approval",
+    "terms": "replay backfill cdc missing approval event version events schema changed unreadable decode feed pickup cutoff data history stream",
+    "title": "Did the approval vanish, or can’t we read it?",
+    "flow": ["Fix the cutoff", "Decode the feed", "Compare approvals"],
+    "owner": "Data owner",
+    "rule": "Repair only missing approvals in the closed batch. Keep unreadable events visible and leave later work alone.",
+    "predict": "The old reader leaves two holes. Which one needs a backfill and which one needs a new reader?",
+    "options": [
+      {
+        "title": "Separate missing and unreadable records",
+        "reason": "Hold unknown versions, try a reader that understands both and backfill only gaps confirmed by the approved list.",
+        "check": "Deliver one record twice, omit P2 and change P3’s format. Replay twice. Check that P4 stays outside the batch and the second pass adds no rows."
+      },
+      {
+        "title": "Pause and reconcile by hand",
+        "reason": "If the list is short, stop the batch and check each source approval. This delays valid pickups but avoids guessing at a new format.",
+        "check": "Give a reviewer the frozen list and a feed with a missing approval and an unreadable event. Require a recorded source for each repair and no change to P4."
+      }
+    ],
+    "limit": "These are two synthetic feeds. The exercise assumes a reliable closed list and a known cutoff for each feed.",
+    "challenge": "The source can no longer produce a frozen list. Which repairs would you still authorise?"
+  },
+  {
+    "id": "retries",
+    "lab": "LAB-007",
+    "skill": "SKILL-008",
+    "topic": "Reliability",
+    "label": "Retries are swamping a service",
+    "terms": "retry retries stop outage overload traffic calls slow unavailable failure circuit breaker backoff budget packing rush storm queue",
+    "title": "Eight seconds, ten calls. Do we pause the queue?",
+    "flow": ["Service down", "Three valid orders", "Watch the clock"],
+    "owner": "Service operator",
+    "rule": "Save A, B and C by second eight, aim for at most ten calls and return D to its owner for correction.",
+    "predict": "Packing recovers at second five. Will trying every second meet both targets?",
+    "options": [
+      {
+        "title": "Pause after two temporary failures",
+        "reason": "A circuit breaker pauses the queue and sends a test call later. A short outage can end long before that probe.",
+        "check": "Compare total calls and the last saved second. Try a one-second outage with a two-second deadline. Check that D is rejected once."
+      },
+      {
+        "title": "Limit attempts per order",
+        "reason": "A small retry budget is easy to explain. It may run out before the service returns, so assign unfinished work to an operator.",
+        "check": "Count the calls per order. When the budget runs out, check that each unfinished order has a named owner and D has one rejection."
+      }
+    ],
+    "limit": "The virtual clock assumes immediate replies. It cannot predict network delay, real traffic or the outcome of a lost reply.",
+    "challenge": "A reply can now disappear after the save. What must you check before sending another request?"
+  },
+  {
+    "id": "alerts",
+    "lab": "LAB-001",
+    "skill": "SKILL-012",
+    "topic": "Reliability",
+    "label": "An alert opened late",
+    "terms": "alert alerts restart monitor overdue incident threshold late delay stuck alarm deadline missing lost scan outage timer",
+    "title": "Whose five minutes are we counting?",
+    "flow": ["Order at 0", "First scan at 3", "Restart at 4"],
+    "owner": "Order operations",
+    "rule": "If work is still pending five minutes after commit, operations needs one incident with the original due time.",
+    "predict": "The first scan is three minutes late. If we save the scan time, will the alert open on time?",
+    "options": [
+      {
+        "title": "Start the clock at commit",
+        "reason": "Keep a trusted commit time and a stable incident key. A late scan can then report how far past the deadline the work is.",
+        "check": "Delay the first scan, restart at minute four and repeat the check. Compare the due time, first observed opening and number of incidents."
+      },
+      {
+        "title": "Start at first observation",
+        "reason": "A saved first scan survives a restart. Use it only if the owner accepts a promise that starts when monitoring sees the work.",
+        "check": "Delay the first scan to minute three and restart at four. Confirm that the stored scan survives, then ask the owner to accept the extra three minutes."
+      }
+    ],
+    "limit": "These are simulated minutes and recorded incidents. The lab sends no page and measures no operator response.",
+    "challenge": "The monitor is offline at minute five. How will you tell a late observation from a late deadline?"
+  },
+  {
+    "id": "contracts",
+    "lab": "LAB-009",
+    "skill": "SKILL-009",
+    "topic": "Services",
+    "label": "An old till can’t submit an order",
+    "terms": "old tills till upgrade broke rollout client server api contract compatibility openapi migration required field channel rejected 422 rollback order orders",
+    "title": "Can the oldest till sell on Monday?",
+    "flow": ["Queue a sale", "Upgrade the server", "Retry O-17"],
+    "owner": "API owner",
+    "rule": "Keep every valid sale while old and new tills coexist. One sale must leave one order and one confirmation intent.",
+    "predict": "An old till retries after an upgrade and gets 422. Can the order still exist?",
+    "options": [
+      {
+        "title": "Accept both formats first",
+        "reason": "Make channel optional on every server before updating the tills. Keep the transition open until queued requests have drained.",
+        "check": "Try both client versions against every live and rollback contract. Replay a queued sale and check the order count after a rejection."
+      },
+      {
+        "title": "Keep the original format",
+        "reason": "Delay channel reporting if the team can wait. Prevent new clients from sending the field while any strict old server remains.",
+        "check": "Run the oldest queued sale against the original server. Confirm it saves once. Check that updated tills still omit the new field while any old server is live."
+      }
+    ],
+    "limit": "The lab checks local request rules and saved rows. It does not deploy a gateway or connect to a till.",
+    "challenge": "A server rolls back while new tills are live. Which request will it refuse first?"
+  },
+  {
+    "id": "access",
+    "lab": "LAB-011",
+    "skill": "SKILL-011",
+    "topic": "Services",
+    "label": "A valid token gets a refusal",
+    "terms": "access permissions permission denied forbidden role scope token trust jwt identity authentication authorization authorisation tls 403 order release sales dispatch",
+    "title": "Sales can read R17. Can it release it?",
+    "flow": ["Check caller", "Check the order", "Count writes"],
+    "owner": "Identity architect and order service owner",
+    "rule": "Only an authorised dispatcher at the right site may release a ready order. A refusal must leave the order unchanged.",
+    "predict": "Sales has a valid token with both scopes. Which check still stands between Sales and release?",
+    "options": [
+      {
+        "title": "Check the action at the order service",
+        "reason": "Use the caller, scope and role, then check site and current state where the write happens. Keep those rules consistent across callers.",
+        "check": "Change the role, site and order state one at a time. Confirm zero writes on each refusal and one release on the valid path, even after a repeat."
+      },
+      {
+        "title": "Keep release with Dispatch",
+        "reason": "If another service only needs status, leave it read-only and keep the existing dispatch workflow. Measure the extra handoff time.",
+        "check": "Ask Sales to read and then release R17. Check that only the read succeeds. Time the handoff to Dispatch and count the final release writes."
+      }
+    ],
+    "limit": "This is the offline policy exercise. It uses synthetic identities and cannot validate a deployed gateway or identity provider.",
+    "challenge": "A proxy now terminates the connection. What evidence of the original caller can the order service trust?"
+  },
+  {
+    "id": "hosting",
+    "lab": "LAB-012",
+    "skill": "SKILL-013",
+    "topic": "Services",
+    "label": "Two people edited a stale draft",
+    "terms": "hosting sessions session stale edit draft edits shared conflict save cost cloud deployment simultaneous restore storage collaboration revision",
+    "title": "A saved first. Can B overwrite the draft?",
+    "flow": ["Both read 0", "A loses a reply", "B saves from 0"],
+    "owner": "Platform lead",
+    "rule": "If the team needs one current draft, a repeated save must keep its revision and a stale edit must leave the newer work intact.",
+    "predict": "The service restarts after A saves. Will B’s edit replace A’s work?",
+    "options": [
+      {
+        "title": "Share a versioned store",
+        "reason": "Compare the expected revision on every save and recognise repeated request IDs. Name the person who will restore the store before comparing hosting fees.",
+        "check": "Lose A’s reply, restart and retry. Submit B’s stale edit, refresh and save again. Compare the retained store with empty storage."
+      },
+      {
+        "title": "Keep local exports",
+        "reason": "If a facilitator can merge both drafts after the session, skip shared hosting. Agree who decides which version to keep.",
+        "check": "Export two conflicting drafts, reopen them offline and ask the facilitator to merge both changes. Check for one agreed copy by the next session."
+      }
+    ],
+    "limit": "The SQLite run and saved emulator trace are separate. Fees and effort are illustrative. A restart with retained data does not prove backup recovery.",
+    "challenge": "External hosting is now off limits. How does the decision change if manual handover is allowed?"
+  },
+  {
+    "id": "models",
+    "lab": "LAB-005",
+    "skill": "SKILL-002",
+    "topic": "Orders",
+    "label": "An imported diagram looks right",
+    "terms": "model models diagram import payment finance invoice advice cleared decision handover bpmn archimate c4 notation architecture process export arrows",
+    "title": "All fifteen arrows survived. Did the decision?",
+    "flow": ["Payment advice", "Cleared? No", "Follow the export"],
+    "owner": "Finance process owner",
+    "rule": "An unmatched payment must reach Finance for investigation. Only the cleared branch may mark cash as received.",
+    "predict": "Swap the Yes and No labels without moving an arrow. Would a count of the flows catch it?",
+    "options": [
+      {
+        "title": "Compare routes and owners",
+        "reason": "Check each branch label, destination and responsible lane after import. Check the same responsibility in the other views.",
+        "check": "Follow No from Cleared? through investigation to the Finance handover. Reverse the labels in a practice copy and verify that the check detects both changes."
+      },
+      {
+        "title": "Keep the original model",
+        "reason": "If the new tool cannot preserve the decision, share a read-only view and keep one editable source. The team loses native editing in the other tool.",
+        "check": "Open a read-only copy in the exercise. Trace the unpaid branch to Finance, then check that an edit can only change the designated source."
+      }
+    ],
+    "limit": "These are saved model exports. A correct route says nothing about how a live finance system handles a payment.",
+    "challenge": "Every branch is correct, but the Finance lane disappears. Who can now take the exception?"
+  },
+  {
+    "id": "sensors",
+    "lab": "LAB-004",
+    "skill": "SKILL-007",
+    "topic": "Reliability",
+    "label": "A sensor reading disappeared",
+    "terms": "sensor reading gap missing minute mqtt kafka rabbitmq hivemq device duplicate bridge acknowledgement message expiry telemetry temperature greenhouse replay redelivery",
+    "title": "The sensor has a receipt. Why is the chart blank?",
+    "flow": ["HiveMQ receives", "Bridge replies", "Check Kafka"],
+    "owner": "Integration team",
+    "rule": "Keep one saved reading per event ID. If the last copy is gone, show a gap and ask the device team about its buffer.",
+    "predict": "The bridge replies before it sends evt-42 to Kafka. How many copies can a Kafka replay recover?",
+    "options": [
+      {
+        "title": "Confirm the next write first",
+        "reason": "If independent readers need history, wait for Kafka before replying to HiveMQ. A lost reply can create extra records, so check IDs at the sink.",
+        "check": "Compare an early reply with a lost reply. Count evt-42 at each hop, exclude control-43 and check the final row count."
+      },
+      {
+        "title": "Keep one direct writer",
+        "reason": "For one dashboard, write to its store before acknowledging the message. You avoid a bridge but need a separate source if a new reader wants history.",
+        "check": "Disconnect the direct writer after the save. Reconnect and repeat the reading. Check for one row, then ask whether a new reader can recover it later."
+      }
+    ],
+    "limit": "The recorded bridge uses synthetic readings. It cannot prove physical device behaviour, server failover or EMS delivery.",
+    "challenge": "The same event ID returns with a new temperature. Which value do you keep, and who investigates?"
+  },
+  {
+    "id": "usage",
+    "lab": "LAB-006",
+    "skill": "SKILL-014",
+    "topic": "AI tools",
+    "label": "A model cost is missing",
+    "terms": "model costs cost rate rates price pricing total subtotal billing usage tokens unpriced estimate ai spend invoice money budget",
+    "title": "Would you sign off on three prices for four calls?",
+    "flow": ["Read call dates", "Match rates", "Check coverage"],
+    "owner": "AI platform owner",
+    "rule": "Use the rate that applies on the call date. Keep the total unknown while any required price is missing.",
+    "predict": "A rate changes on February 1 and M3 has no price. Which amount can you report?",
+    "options": [
+      {
+        "title": "Show the known subtotal",
+        "reason": "Name the unpriced calls and keep the total open. An owner must still track down the missing rate before closing the period.",
+        "check": "Price calls on both sides of the date boundary. Remove one rate. Verify that priced calls still contribute and that the total stays unknown."
+      },
+      {
+        "title": "Report usage only",
+        "reason": "When rate history is unreliable, share the counts and ask for a reconciled bill. Cost comparisons will have to wait.",
+        "check": "Compare request counts with a complete synthetic bill. Hold the cost comparison until each missing price is accounted for."
+      }
+    ],
+    "limit": "All rates and calls are fictional. No provider bill or actual usage was read.",
+    "challenge": "All calls now have prices, but one has no task ID. Can you sign off on each task total?"
+  },
+  {
+    "id": "observability",
+    "lab": "LAB-006",
+    "skill": "SKILL-014",
+    "topic": "AI tools",
+    "label": "An agent finished with a bad answer",
+    "terms": "agent tool wrong result missing diagnosis evaluation trace traces telemetry observability ai model quality correctness skills skill trust completion workflow evidence failed output",
+    "title": "The run finished. Did the diagnosis help?",
+    "flow": ["Read the run", "Check the answer", "Find the gap"],
+    "owner": "Workflow owner",
+    "rule": "Track execution and answer quality separately. Keep an unobserved result unknown and show which checks ran.",
+    "predict": "Workflow A completed case C2. Did it give the right severity and next action?",
+    "options": [
+      {
+        "title": "Check each answer against a case",
+        "reason": "Keep cause, severity and action visible beside execution status. Someone has to maintain the expected answers when the process changes.",
+        "check": "Compare C2 with C3 in workflow A. Separate a completed but incorrect answer from an execution error with unknown quality."
+      },
+      {
+        "title": "Report execution only",
+        "reason": "If there is no agreed answer, count completed runs and leave quality open. Ask a domain owner to review a sample before using it for a decision.",
+        "check": "Run a completed case with a deliberately wrong answer. Count it as completed, leave quality unverified and record who will review it."
+      }
+    ],
+    "limit": "The fixture contains synthetic answers. The cost and timeout examples are separate. Real agent performance and human review remain unknown.",
+    "challenge": "A workflow returns fewer answers but makes fewer mistakes. What denominator would make that comparison fair?"
+  },
+  {
+    "id": "api",
+    "lab": "LAB-014",
+    "skill": "SKILL-003",
+    "topic": "Services",
+    "label": "The API is up but an order is missing",
+    "terms": "bruno postman curl get health 404 missing endpoint orders 1001 9999 api client mock requests practice rest response status",
+    "title": "Health is green. Is order 9999 there?",
+    "flow": ["Check health", "Read 1001", "Change the ID"],
+    "owner": "API consumer",
+    "rule": "A health check answers a different question from an order lookup. Verify the requested ID and business status.",
+    "predict": "Health returns 200. What will the same service say about 1001 and 9999?",
+    "options": [
+      {
+        "title": "Check the response body too",
+        "reason": "Use a known order and an absent ID as controls. Verify the returned ID and status. Keep the fixtures in sync with the contract.",
+        "check": "Check that 1001 returns its own ID and confirmed status. Change the ID to 9999 and expect 404 with not_found."
+      },
+      {
+        "title": "Keep a health probe",
+        "reason": "For a quick availability check, health alone is enough. Leave order availability unknown until someone checks the order endpoint.",
+        "check": "Keep health green while requesting a missing order. Confirm the health display makes no claim that an individual order exists."
+      }
+    ],
+    "limit": "The inventory calls the mock response function in Python. It does not start an HTTP server or run a Bruno or Postman collection.",
+    "challenge": "A proxy returns 200 with the wrong order ID. Which assertion would catch it?"
+  },
+  {
+    "id": "ems",
+    "lab": "LAB-004",
+    "skill": "SKILL-006",
+    "topic": "Reliability",
+    "label": "EMS redelivery is unverified",
+    "terms": "tibco ems jms redelivery client acknowledge expiry expired interrupted wb-115 licensed queue missing message reading",
+    "title": "Will EMS send the reading again?",
+    "flow": ["Save evt-42", "Withhold reply", "Inspect redelivery"],
+    "owner": "Platform engineer",
+    "rule": "Before relying on redelivery, check a licensed disposable server and matching client. Keep one saved row per reading ID.",
+    "predict": "The consumer closes after saving, before acknowledging. Which flag and which row count would you inspect on reconnect?",
+    "options": [
+      {
+        "title": "Keep the decision open",
+        "reason": "Use the five-case plan on the intended release. Record versioned evidence, IDs, flags and queue depth before accepting a recovery claim.",
+        "check": "Run unsent, offline, redelivery, early acknowledgement and expiry cases on separate queues. A missing control marker leaves the case inconclusive."
+      },
+      {
+        "title": "Keep the current route",
+        "reason": "If it already meets the recovery promise, defer migration. Record any gaps it leaves and who will monitor them.",
+        "check": "Test the current route against the same outage and expiry limits. Document any gaps separately. Leave EMS recovery unverified."
+      }
+    ],
+    "limit": "WB-115 is open. No EMS observation is available. Results from Kafka, HiveMQ or RabbitMQ cannot answer this question.",
+    "challenge": "The queue expires a reading before the reader returns. Where else could a verified copy exist?"
+  }
+]

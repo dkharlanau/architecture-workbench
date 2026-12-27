@@ -245,10 +245,17 @@ def main():
         if args.action == 'privacy-check' and result['state'] in {'invalid', 'unavailable'}:
             return 1
     elif args.command == "find":
-        found = search(catalog, " ".join(args.query))
+        import inventory
+        query = " ".join(args.query)
+        routes = inventory.match(inventory.cards(catalog, cases), query)
+        if routes:
+            print(inventory.describe(routes[0]))
+            for item in routes[1:3]:
+                print(f"  Related · {item['label']} · {item['kind']} · .workbench/index.html#{item['id']}")
+        found = search(catalog, query)
         for row in found:
             print(f"{row['id']}  {row['business_symptom']}  [{row['maturity']}]  {row['path']}")
-        if not found:
+        if not found and not routes:
             print("No matching symptom. Try missing, duplicate, order or payment.")
     elif args.command == "blocks":
         for key, block in blocks.items():

@@ -2,12 +2,26 @@
 
 **Learn a concept. Break a system. Defend a decision.**
 
-An order is saved. The customer is still waiting. A retry finds the same
-order. Will that bring back the missing confirmation?
+## Start with the decision in front of you
 
-Make a prediction, run the case and see what changes when you remove one
-part of the design. Then try a warehouse problem where the same idea has
-a different limit.
+Double-click [Open Workbench.command](Open%20Workbench.command) on a Mac
+to check the labs and build the **Decision inventory**. For quick access
+after a successful build, reopen `.workbench/index.html` directly.
+The page works offline. Rebuild after changes to refresh the evidence.
+
+Type **no receipt**. An order exists, but the customer is still waiting.
+Will retrying the order send the missing confirmation? Make a prediction,
+then **Open demo** or **Reveal result**. Choose a proposal, add your
+reasoning and **Save decision**. Each option has its own acceptance check.
+
+Try **late refund** next. The [two-minute walkthrough](decision-playbooks/decision-inventory.md)
+shows how a different deadline changes the decision. **Skill prompt and sources**
+gives you a question to copy into a project session and a way to check the answer.
+
+```sh
+python3 tools/workbench.py find no receipt
+python3 tools/workbench.py find late refund
+```
 
 ## Where should a shared session live?
 
@@ -124,7 +138,7 @@ of the last local SQLite run. **Sensor lab** replays [saved broker evidence](lab
 | 5 minutes | Choose a [Skill Byte](skills/BYTES.md) and try its command. | How to configure a skill and check the result. |
 | 3 minutes | Open **Reservations**. Compare the refund ledger with the caller's reply. | Why a recorded refund can leave a case open. |
 | 3 minutes | Open **Orders**, predict the outcome and reveal the results. | How two delivery attempts can leave one confirmation. |
-| 5 minutes | Choose **Build a solution**. Remove the outbox. Add reconciliation. | Why a daily comparison may work if the customer can wait. |
+| 5 minutes | Open **Orders**, then **Build a solution**. Remove the outbox. Add reconciliation. | Why a daily comparison may work if the customer can wait. |
 | 5 minutes | Open **Pickups**. Find the missing task and the disputed quantity. | Why three IDs can still mean only two correct records. |
 | 5 minutes | Open **Returns**. Keep the same two credits and change the deadline. | Why the right final balance can hide a late credit. |
 | 2 minutes | Use **Save decision**. Tell a colleague when you would change it. | The owner, the main risk and the next acceptance check. |
@@ -205,6 +219,7 @@ the simulated finish time. Each lab labels the combinations it exercises.
 
 | Goal | Start here |
 |---|---|
+| Find a case quickly | [Decision inventory and worked example](decision-playbooks/decision-inventory.md) |
 | Understand the project | [Manifesto](MANIFESTO.md) · [Project review](factory/REVIEW.md) |
 | Practise | [Order confirmation and delay](labs/order-confirmation/README.md) · [Pickup recovery](labs/pickup-recovery/README.md) · [Blind retry](anti-patterns/blind-retry.md) |
 | Make a decision | [Reliable integration](decision-playbooks/reliable-integration.md) · [Decision template](templates/adr.md) · [Calls or messages](technology-comparisons/sync-vs-async.md) |

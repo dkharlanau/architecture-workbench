@@ -44,7 +44,7 @@ checks the available block choices and writes the following local files.
 | `observability.html` and `observability.json` | Compare separate synthetic MCP, cost and diagnosis evidence; see which production measures remain unknown. |
 | `observability-local.html` | Created separately by `obs dashboard`: a private, dated aggregate snapshot plus the synthetic overview. The cycle does not refresh it. |
 | `workbench-embed.html` | Embed the workshop inside a page that already has navigation. |
-| `index.html` | Open a self-contained replay, choose blocks and save a decision. |
+| `index.html` | Search the [decision inventory](../decision-playbooks/decision-inventory.md), open a demo and save a draft with the check for your choice. |
 | `orders.json`, `pickups.json` and `returns.json` | Inspect the observations behind each table. |
 | `orders.md`, `pickups.md` and `returns.md` | Review the reference decisions before a meeting. |
 | `questions.md` | See what fails when one block is removed. Try a different chain that fits the inputs. |
@@ -53,6 +53,28 @@ checks the available block choices and writes the following local files.
 A failed check stops the build. An older output folder may still be present.
 Each successful build replaces generated files. Save your own drafts elsewhere.
 Local votes survive a rebuild. CI uses the shared backlog without local votes.
+
+## Check the decision inventory
+
+Keep the symptom, two alternatives and their acceptance checks together
+in [inventory.json](inventory.json). Use IDs from the catalog. The
+[inventory code](../tools/inventory.py) reads observations from the same
+data as the demos. A route can be a plan even if its parent lab has run.
+Keep that distinction visible in the search result and exported draft.
+The builder links use the block IDs from [cases.json](cases.json).
+
+Run `python3 -m unittest discover -s tests -p test_inventory.py -v` before
+the full cycle. To check the generated page on a Mac with Chrome and the
+[model lab](../labs/model-import/README.md) dependencies installed, run
+
+```sh
+NODE_PATH="$PWD/.workbench/model-kit/node_modules" node tests/check_inventory.cjs .workbench
+```
+
+For WebKit or Firefox, append `webkit` or `firefox` if the matching Playwright
+browser is installed. The optional check works offline at 320, 375 and 1280
+pixels. It opens each demo or plan, checks the proposed skill, tries both
+options and reads the downloaded Markdown. The regular cycle needs no browser.
 
 ## How a question becomes a change
 

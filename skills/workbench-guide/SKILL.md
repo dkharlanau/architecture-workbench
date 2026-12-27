@@ -9,6 +9,11 @@ From the Workbench root, read [the catalog](../../catalog.json). Match a
 business symptom first. Use `python3 tools/workbench.py find missing pickup`
 or a similar short query. Follow the selected card to its example and limits.
 
+When two cases fit, use the [decision inventory](../../decision-playbooks/decision-inventory.md)
+to ask which record would settle the question. A missing reply calls for a
+ledger check. A late credit needs the first write time. Let the learner
+predict before revealing a result. Explain what remains unknown for a plan.
+
 For late credits, try [Returns](../../labs/return-deadline/README.md).
 Ask which ID distinguishes two returns on the same order. Reveal the
 final balances first, then the saved minutes. Have the learner explain

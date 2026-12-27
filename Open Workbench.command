@@ -3,7 +3,7 @@ set -eu
 export PATH="/opt/homebrew/bin:$HOME/.local/bin:$PATH"
 cd "$(dirname "$0")"
 mkdir -p .workbench
-echo "Checking the Workbench and running both labs…"
+echo "Checking the labs and rebuilding the decision inventory…"
 if python3 -B tools/workbench.py cycle > .workbench/checks.log 2>&1; then
     tail -3 .workbench/checks.log
     open .workbench/index.html

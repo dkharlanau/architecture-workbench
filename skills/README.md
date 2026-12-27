@@ -2,6 +2,12 @@
 
 Read the [fourteen illustrated Skill Bytes](BYTES.md) or open **Skill Bytes** in the workshop.
 
+If you have a symptom in mind, start with the
+[Decision inventory](../decision-playbooks/decision-inventory.md). Search for
+`lost reply` and check which record matters. **Open $observability-review**
+takes you to the lesson for the credit tool. **Skill prompt and sources**
+gives you a case-specific prompt to use in a project session.
+
 Start with the decision you face. You can copy a request into a project
 session, or open a skill file and follow the steps yourself. The fourteen files
 live here. The links under `.agents/skills/` point to the same files for

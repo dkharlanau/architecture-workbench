@@ -378,6 +378,7 @@ nav #cases button{padding:7px 4px;font-size:13px}
 .labLinks button{padding:9px 1px;font-size:13px}
 .labLinks button:last-child{grid-column:2}
 }
+/*INVENTORY_STYLE*/
 </style>
 </head>
 <body>
@@ -392,11 +393,12 @@ nav #cases button{padding:7px 4px;font-size:13px}
 <div class="crumbs"><a href="https://dkharlanau.github.io/">Home</a> / <a href="https://dkharlanau.github.io/labs/solution-architecture-bytes/">Solution Architecture Bytes</a> / <span>Architecture Workbench</span></div>
 <nav aria-label="Workshop">
 <div class="modes" role="group" aria-label="Workshop activities">
+<button id="inventoryTab">Decision inventory</button>
 <button id="present">Show demo</button><button id="build">Build a solution</button>
 <button id="defenceTab">Defend a decision</button><button id="skillsTab">Skill Bytes</button>
 </div>
 <div id="cases" class="switches" role="group" aria-label="Demo and builder cases"></div>
-<div class="modes labLinks" role="group" aria-label="Experiments">
+<div id="experiments" class="modes labLinks" role="group" aria-label="Experiments">
 <button id="alertsTab">Alerts</button><button id="releaseTab">Release P3</button><button id="raceTab">Two workers</button>
 <button id="creditsTab">MCP timeout</button>
 <button id="usageTab">Model costs</button>
@@ -405,6 +407,74 @@ nav #cases button{padding:7px 4px;font-size:13px}
 <button id="contractsTab">API contracts</button><button id="eventReplayTab">Replay</button>
 <button id="accessTab">Order access</button><button id="sensorsTab">Sensor lab</button><button id="modelsTab">Model lab</button><button id="hostingTab">Hosting</button>
 </div></nav>
+<section id="inventory" hidden aria-label="Decision inventory">
+<div class="invLayout">
+  <div class="invIndex">
+    <label for="invQuery">Find a case</label>
+    <div class="invSearch">
+      <input type="search" id="invQuery" placeholder="Try “no receipt” or “lost reply”" autocomplete="off" maxlength="120">
+      <button id="invClear" hidden>Clear</button>
+    </div>
+    <div class="invFilter">
+      <select id="invTopic" aria-label="Filter by area"><option value="">All areas</option></select>
+      <span id="invCount" class="muted" role="status"></span>
+    </div>
+    <div id="invList" role="group" aria-label="Matching decisions"></div>
+    <select id="invMobile" aria-label="Choose a matching decision"></select>
+  </div>
+  <div id="invEmpty" hidden>
+    <h1>No matching case</h1>
+    <p>Try a shorter symptom like “refund”, “late alert” or “two workers”.</p>
+    <button id="invReset" class="primary">Show all decisions</button>
+  </div>
+  <article id="invCard" aria-labelledby="invTitle">
+    <div class="invMeta"><span id="invOrigin" class="kicker"></span><span id="invOwner"></span></div>
+    <h1 id="invTitle" tabindex="-1"></h1>
+    <p id="invRule"></p>
+    <ol id="invFlow" aria-label="Case sequence"></ol>
+    <div class="invPractice">
+      <p id="invPredict"></p>
+      <div class="actions">
+        <button id="invDemo" class="primary">Open demo</button>
+        <button id="invReveal" aria-controls="invResult" aria-expanded="false">Reveal result</button>
+        <button id="invSkill">Open skill</button>
+      </div>
+      <p id="invResult" hidden></p>
+      <p id="invLimit"></p>
+      <details id="invTools">
+        <summary>Skill prompt and sources</summary>
+        <p id="invPrompt" tabindex="0"></p>
+        <button id="invCopy">Copy prompt</button> <span id="invCopied" role="status"></span>
+        <p id="invPath"></p>
+        <code id="invCommand"></code>
+      </details>
+    </div>
+    <div class="invDraft">
+      <h2>Make a decision</h2>
+      <p class="muted">Choose a proposal or leave both options open for review.</p>
+      <label id="invDeadline" hidden>Deadline for your draft
+        <select id="invMinutes"></select>
+      </label>
+      <div id="invOptions" role="group" aria-label="Proposed options"></div>
+      <div id="invPlan">
+        <p id="invFit" role="status"></p>
+        <button id="invBuilder">Build a solution</button>
+      </div>
+      <div id="invCheck" aria-live="polite"></div>
+      <h3>Change one assumption</h3>
+      <p id="invChallenge"></p>
+      <label for="invReason">Your reasoning <span class="muted">Optional · Synthetic details only</span></label>
+      <textarea id="invReason" rows="2" maxlength="1000" autocomplete="off" placeholder="What would have to be true for your choice to work?"></textarea>
+      <div class="actions">
+        <button class="primary" id="invSave">Save decision</button>
+        <button id="invUndo">Clear choice</button>
+        <span class="muted">Markdown draft · Edits stay in this tab until reload.</span>
+      </div>
+    </div>
+  </article>
+</div>
+<div id="invShortcuts" role="group" aria-label="Workshop shortcuts"></div>
+</section>
 <section id="observability" hidden>
 <div class="hero"><div class="kicker" id="obsOrigin">LAB-006 · Synthetic evidence · Offline overview</div>
 <h1>What can the evidence show?</h1>
@@ -869,6 +939,12 @@ function node(tag, text) {
 let key, current, chosen, position, building = false;
 const caseButtons = new Map();
 function mode(design) {
+  if (!el("inventory").hidden) {
+    el("inventoryTab").closest("nav").append(el("cases"), el("experiments"));
+  }
+  document.body.classList.remove("browsing");
+  el("inventory").hidden = true;
+  el("inventoryTab").setAttribute("aria-pressed", "false");
   for (const id of ["sensors","skills","models","retries","reservations","contracts","eventReplay","access","alerts","hosting","credits","usage","observability"]) {
     el(id).hidden=true;
     el(id+"Tab").setAttribute("aria-pressed","false");
@@ -1170,6 +1246,7 @@ else load(Object.keys(data.cases)[0]);
 /*CREDITS*/
 /*USAGE*/
 /*OBSERVABILITY*/
+/*INVENTORY*/
 </script>
 </body>
 </html>
