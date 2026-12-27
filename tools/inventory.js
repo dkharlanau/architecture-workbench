@@ -7,28 +7,60 @@
   const query = el("invQuery"), topic = el("invTopic"), list = el("invList"), mobile = el("invMobile");
   let currentCard;
 
-  function matches(item, terms) {
-    // Keep the small offline ranking in step with tools/inventory.py.
-    return terms.reduce((total, word) => total + (item.terms.includes(word) ? 2 :
-      word.length >= 3 && item.terms.some(other => other.startsWith(word)) ? 1 : 0), Number(terms.includes(item.id)));
+  const ignore = new Set(data.inventoryIgnore);
+  const token = new RegExp(data.inventoryToken, "g");
+
+  // Keep the ranking in step with tools/inventory.py.
+  function weight(item, word) {
+    if (item.terms.includes(word)) return 4;
+    if (item.mentions.includes(word)) return 3;
+    if (word.length < 3) return 0;
+    if (item.terms.some(t => t.startsWith(word))) return 2;
+    return Number(item.mentions.some(t => t.startsWith(word)));
+  }
+
+  function matches() {
+    const text = query.value.trim().toLowerCase();
+    if (!text) return cards;
+    const tokens = text.match(token) || [];
+    const phrase = tokens.join(" ");
+    const exact = cards.filter(item => phrase && item.phrases.includes(phrase));
+    if (exact.length) return exact;
+    const terms = [...new Set(tokens.filter(word => !ignore.has(word)))];
+    return cards.map(item => {
+      const score = terms.reduce((sum, word) => sum + weight(item, word), 0);
+      return {item, score:score + Number(terms.includes(item.id))};
+    }).filter(hit => hit.score).sort((a,b) => b.score - a.score).map(hit => hit.item);
+  }
+
+  function showCaseStart() {
+    // When the search box sticks, keep the result beside it without moving focus.
+    const start = el(currentCard ? "invCard" : "invEmpty");
+    if (start.getBoundingClientRect().top < 0 && getComputedStyle(query.closest(".invIndex")).position === "sticky") {
+      start.scrollIntoView({block:"start"});
+    }
   }
 
   function renderMatches(preferred) {
-    const text = query.value.trim().toLowerCase();
-    const terms = [...new Set(text.match(new RegExp(data.inventoryToken, "g")) || [])];
-    const hits = cards.filter(item => !topic.value || item.topic === topic.value)
-      .map(item => ({item, score: matches(item, terms)}))
-      .filter(hit => !text || hit.score)
-      .sort((a,b) => b.score - a.score).map(hit => hit.item);
+    // Search first. A filter must not turn an exact match into a guess.
+    const all = matches();
+    const hits = all.filter(item => !topic.value || item.topic === topic.value);
     list.replaceChildren();
     mobile.replaceChildren();
     list.scrollTop = 0;
-    put("invCount", hits.length + (hits.length === 1 ? " case" : " cases"));
+    put("invTotal", hits.length + (hits.length === 1 ? " case" : " cases"));
     el("invClear").hidden = !query.value;
     el("invCard").hidden = mobile.hidden = list.hidden = !hits.length;
     el("invEmpty").hidden = !!hits.length;
     if (!hits.length) {
       currentCard = null;
+      const hint = all.length ? (all.length === 1 ? "One match" : all.length + " matches") +
+        " outside " + topic.value + "." : "";
+      put("invCurrent", hint ? ". " + hint : "");
+      put("invEmptyTitle", hint ? "No match in " + topic.value : "No matching case");
+      put("invEmptyHint", hint || "Try a shorter symptom like “refund”, “late alert” or “two workers”.");
+      el("invWiden").hidden = !hint;
+      showCaseStart();
       return;
     }
     for (const item of hits) {
@@ -37,7 +69,7 @@
       b.append(node("small", item.lab + " · " + item.kind));
       b.onclick = () => {
         choose(item);
-        if (el("invTitle").getBoundingClientRect().top < 0) el("invCard").scrollIntoView();
+        showCaseStart();
       };
       list.append(b);
       const option = node("option", item.label);
@@ -45,6 +77,7 @@
       mobile.append(option);
     }
     choose(hits.find(item => item.id === preferred) || hits[0]);
+    showCaseStart();
     if (preferred && list.clientHeight) {
       const selected = list.querySelector('[aria-pressed="true"]');
       list.scrollTop = selected.getBoundingClientRect().top - list.getBoundingClientRect().top - 5;
@@ -86,6 +119,7 @@
 
   function choose(item) {
     currentCard = item;
+    put("invCurrent", ". Showing " + item.label);
     const draft = drafts.get(item.id);
     for (const b of list.children) {
       b.setAttribute("aria-pressed", String(b.value === item.id));
@@ -245,6 +279,7 @@
     if (event.key === "Escape") el("invClear").click();
   };
   mobile.onchange = () => choose(cards.find(item => item.id === mobile.value));
+  el("invWiden").onclick = () => { topic.value = ""; renderMatches(); query.focus(); };
   el("invReset").onclick = () => { topic.value = ""; el("invClear").click(); };
   el("invClear").onclick = () => { query.value = ""; renderMatches(); query.focus(); };
   el("inventoryTab").onclick = () => {

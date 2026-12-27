@@ -10,8 +10,17 @@ which solution you can defend.
 
 Open `.workbench/index.html`. On a fresh checkout, run
 `python3 tools/workbench.py cycle` first. Search by what went wrong.
-The search uses words and short prefixes. It cannot judge which case
-matches your situation. Check the rule and the owner before borrowing a design.
+You can also paste a question you remember from a demo. Try **Whose five
+minutes are we counting?** The alert case asks when the clock starts.
+**Late refund** asks when the first credit landed. Both mention five
+minutes, but the owner and the evidence differ.
+
+A full title, prediction, follow-up question or skill name brings back
+its matching cases. For fragments, the inventory favours whole words
+over prefixes and gives extra weight to the terms chosen for each case.
+With an area filter active, **Search all areas** keeps the question when
+a match is elsewhere. Check the rule and the owner before using a design.
+The search cannot judge whether it fits your situation.
 
 | What you hear | Search for | What to put on screen |
 |---|---|---|

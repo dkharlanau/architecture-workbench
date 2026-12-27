@@ -63,6 +63,12 @@ data as the demos. A route can be a plan even if its parent lab has run.
 Keep that distinction visible in the search result and exported draft.
 The builder links use the block IDs from [cases.json](cases.json).
 
+Keep the short symptom terms specific. The build indexes the displayed
+questions, option names, owner roles and skills automatically. The terminal
+and offline page use the same words to find an exact phrase first, then
+rank partial matches. If you change the ranking, run both checks below.
+Try a long question, a short symptom and a case outside the selected area.
+
 Run `python3 -m unittest discover -s tests -p test_inventory.py -v` before
 the full cycle. To check the generated page on a Mac with Chrome and the
 [model lab](../labs/model-import/README.md) dependencies installed, run

@@ -18,6 +18,9 @@
 #invTopic{width:auto;padding:6px 8px;font-size:14px}
 #inventory :is(select,textarea,summary,[tabindex="0"]):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 #invMobile{display:none}
+#invCount{position:relative}
+#invCurrent{position:absolute;top:0;left:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#invCard,#invEmpty{scroll-margin-top:20px}
 #invList{overflow-y:auto;max-height:clamp(270px,calc(100vh - 380px),650px);padding:4px;border-block:1px solid var(--line);
   scrollbar-width:thin;overscroll-behavior:contain}
 #invList button{display:block;width:100%;padding:12px;text-align:left;line-height:1.4;border-radius:5px;
@@ -63,6 +66,7 @@
 .invDraft label .muted{font-weight:400}
 #invReason{display:block;resize:vertical}
 #invEmpty button{margin:18px 0}
+#invReset{color:var(--accent)}
 @media(max-width:900px){
   #invOptions{grid-template-columns:1fr}
   .invMeta{align-items:start;flex-direction:column}

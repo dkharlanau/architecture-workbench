@@ -7,6 +7,7 @@ const {chromium, firefox, webkit} = require("playwright");
 const root = path.resolve(process.argv[2] || ".workbench");
 const url = name => pathToFileURL(path.join(root, name + ".html")).href;
 const cards = JSON.parse(fs.readFileSync("factory/inventory.json", "utf8"));
+const cases = JSON.parse(fs.readFileSync("factory/cases.json", "utf8"));
 const catalog = JSON.parse(fs.readFileSync("catalog.json", "utf8")).artifacts;
 
 async function exercise(browser, width) {
@@ -67,13 +68,58 @@ async function exercise(browser, width) {
     await page.fill("#invQuery", query);
     await expectCard(id);
   }
+  for (const [query, id] of [["Whose five minutes are we counting?", "alerts"],
+    ["one row is absent from the pickup manifest", "pickups"],
+    ["four calls and only three prices", "usage"], ["carrier refused and refund reply lost", "reservations"],
+    ["first scan after the order commits", "alerts"], ["chart blank sensor receipt", "sensors"]]) {
+    await page.fill("#invQuery", query);
+    await expectCard(id);
+    assert((await page.textContent("#invCount")).includes(cards.find(c => c.id === id).label));
+  }
+  for (const card of cards) {
+    for (const text of [card.title, card.label, card.predict || cases[card.id].question, card.challenge]) {
+      await page.fill("#invQuery", text);
+      assert.equal(await page.inputValue("#invQuery"), text);
+      await expectCard(card.id);
+      assert.equal(await page.locator("#invMobile option").count(), 1);
+    }
+  }
+  if (width > 760) {
+    await page.fill("#invQuery", "late alert");
+    await page.locator("#invReason").focus();
+    await page.evaluate(() => window.scrollTo(0, document.querySelector("#invReason").offsetTop - 200));
+    assert((await page.locator("#invTitle").boundingBox()).y < 0);
+    await page.fill("#invQuery", "no receipt");
+    await expectCard("orders");
+    await page.locator("#invQuery:focus").waitFor();
+    for (const id of ["invQuery", "invOwner", "invTitle"]) {
+      const box = await page.locator("#" + id).boundingBox();
+      assert(box.y >= 0 && box.y + box.height <= 900, id + " must stay visible after the search changes");
+    }
+  }
   await page.fill("#invQuery", "zqxj");
   await visible("invEmpty");
+  assert(!await page.isVisible("#invWiden"));
   assert(!await page.isVisible("#invCard"));
   assert(!page.url().includes("zqxj"));
   await page.click("#invReset");
+  const question = "Whose five minutes are we counting?";
+  await page.selectOption("#invTopic", {label:"Orders"});
+  await page.fill("#invQuery", question);
+  await visible("invEmpty");
+  assert.equal(await page.innerText("#invEmptyHint"), "One match outside Orders.");
+  assert(!await page.isVisible("#invCard"));
+  await fits("outside area");
+  await page.click("#invWiden");
+  await page.locator("#invQuery:focus").waitFor();
+  assert.equal(await page.inputValue("#invQuery"), question);
+  await expectCard("alerts");
+  await page.click("#invClear");
   await page.selectOption("#invTopic", {label:"Warehouse"});
   assert.equal(await page.locator("#invMobile option").count(), cards.filter(c => c.topic === "Warehouse").length);
+  // A full question outside the chosen area must not fall through to an unrelated partial match.
+  await page.fill("#invQuery", "The order is here. Where’s the receipt?");
+  await visible("invEmpty");
   await page.fill("#invQuery", "bruno");
   await visible("invEmpty");
   await page.click("#invReset");

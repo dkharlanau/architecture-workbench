@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Completed WB-162 in the [decision inventory](decision-playbooks/decision-inventory.md).
+  Paste a question, follow-up or skill name to find its case. If an area
+  filter hides the match, widen the search without retyping. In 18 cases
+  with evidence, the right case came first for all 18 titles and all 18
+  follow-up questions, up from 13 and 4 respectively. These are synthetic
+  checks. No learner trial measured how fast the search feels. All 278
+  tests passed with optional tools. Offline Chrome, Firefox and WebKit
+  checks covered the new search at 320, 375 and 1280 pixels.
+
 - Completed WB-161 with the [decision inventory](decision-playbooks/decision-inventory.md).
   Search a symptom, predict a result and choose a proposal with its own
   acceptance check. The 19 cases cover 14 labs and 14 suggested skills.

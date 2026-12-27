@@ -42,11 +42,22 @@ COMMANDS = {
 
 # Keep IDs intact. LAB-004 and SKILL-004 lead to different activities.
 TOKEN = r"(?:lab|skill|wb)-[0-9]+|[a-z0-9]+"
-IGNORE = set("a an and are at can did for has in is it no of on or still the to with".split())
+# Filter the same filler words on both sides of the search. For example, "can"
+# in "Who can release an order?" must not count as a prefix of "cancellation".
+IGNORE = set("""
+    a about after all am an and any are as at be been before both but by can could did do does each
+    either for from had has have he her here how i if in into is it may me much my no now of off on one only
+    or our over s she should so some still such t than that the their them then there these they this
+    those to us was we were what when where which while who whose why will with would you your
+""".split())
+
+
+def phrase(text):
+    return " ".join(re.findall(TOKEN, text.lower()))
 
 
 def words(text):
-    return set(re.findall(TOKEN, text.lower()))
+    return set(phrase(text).split()) - IGNORE
 
 
 def complete(row, fields):
@@ -91,8 +102,14 @@ def cards(catalog, cases, *, path=ROOT / "factory/inventory.json"):
                     raise ValueError(f"Invalid inventory blocks for {key}")
         name = Path(skill["path"]).parent.name
         tokens = words(" ".join((row.pop("terms"), key, row["label"], lab["id"], skill["id"], name)))
+        # Keep the displayed text and the search index together. A question
+        # pasted in full should recover its source even if the wording changes.
+        shown = [row[f] for f in ("label", "title", "predict", "challenge", "owner")]
+        shown.extend(option["title"] for option in row["options"])
         row.update(source=lab["path"], skillName=name, skillPath=skill["path"],
-                   kind=ROUTES[key][1], terms=sorted(tokens - IGNORE),
+                   kind=ROUTES[key][1], terms=sorted(tokens),
+                   phrases=[phrase(text) for text in [*shown, name]],
+                   mentions=sorted(words(" ".join(shown + row["flow"])) - tokens),
                    command=COMMANDS.get(key, f"python3 tools/workbench.py demo {key}"))
         result.append(row)
     if seen != set(ROUTES):
@@ -100,14 +117,29 @@ def cards(catalog, cases, *, path=ROOT / "factory/inventory.json"):
     return result
 
 
+def weight(item, term):
+    """Exact words outrank prefixes. Curated symptoms win within each pair."""
+    if term in item["terms"]:
+        return 4
+    if term in item["mentions"]:
+        return 3
+    if len(term) < 3:
+        return 0
+    if any(word.startswith(term) for word in item["terms"]):
+        return 2
+    return int(any(word.startswith(term) for word in item["mentions"]))
+
+
 def match(items, query):
-    """Use the same exact-word and short prefix ranking as the offline search."""
+    """Keep the offline and terminal searches in step."""
+    text = phrase(query)
+    exact = [item for item in items if text and text in item["phrases"]]
+    if exact:
+        return exact
     terms = words(query)
     scored = []
     for item in items:
-        tokens = item["terms"]
-        score = sum(2 if term in tokens else 1 if len(term) >= 3 and any(
-            token.startswith(term) for token in tokens) else 0 for term in terms)
+        score = sum(weight(item, term) for term in terms)
         if score:
             scored.append((score + int(item["id"] in terms), item))
     return [item for _, item in sorted(scored, key=lambda row: -row[0])]

@@ -412,20 +412,21 @@ nav #cases button{padding:7px 4px;font-size:13px}
   <div class="invIndex">
     <label for="invQuery">Find a case</label>
     <div class="invSearch">
-      <input type="search" id="invQuery" placeholder="Try “no receipt” or “lost reply”" autocomplete="off" maxlength="120">
+      <input type="search" id="invQuery" placeholder="Try “no receipt” or a question" autocomplete="off" maxlength="256">
       <button id="invClear" hidden>Clear</button>
     </div>
     <div class="invFilter">
       <select id="invTopic" aria-label="Filter by area"><option value="">All areas</option></select>
-      <span id="invCount" class="muted" role="status"></span>
+      <span id="invCount" class="muted" role="status" aria-atomic="true"><span id="invTotal"></span><span id="invCurrent"></span></span>
     </div>
     <div id="invList" role="group" aria-label="Matching decisions"></div>
     <select id="invMobile" aria-label="Choose a matching decision"></select>
   </div>
   <div id="invEmpty" hidden>
-    <h1>No matching case</h1>
-    <p>Try a shorter symptom like “refund”, “late alert” or “two workers”.</p>
-    <button id="invReset" class="primary">Show all decisions</button>
+    <h1 id="invEmptyTitle"></h1>
+    <p id="invEmptyHint"></p>
+    <button id="invWiden" class="primary" hidden>Search all areas</button>
+    <button id="invReset">Show all decisions</button>
   </div>
   <article id="invCard" aria-labelledby="invTitle">
     <div class="invMeta"><span id="invOrigin" class="kicker"></span><span id="invOwner"></span></div>

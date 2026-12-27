@@ -107,6 +107,38 @@ class InventoryTests(unittest.TestCase):
             self.assertEqual(len(matches), 2)
             self.assertTrue(all(item[field] == query for item in matches))
 
+    def test_a_question_from_the_screen_returns_the_right_case(self):
+        catalog, _, cases = library()
+        items = inventory.cards(catalog, cases)
+        for item in items:
+            for field in ("label", "title", "predict", "challenge"):
+                with self.subTest(case=item["id"], field=field):
+                    query = item[field].upper().replace("’", "'").rstrip("?")
+                    self.assertEqual([i["id"] for i in inventory.match(items, query)], [item["id"]])
+        self.assertIn("index.html#alerts", self.find("Whose five minutes are we counting?").splitlines()[0])
+
+    def test_remembered_fragments_and_conflicting_symptoms(self):
+        catalog, _, cases = library()
+        items = inventory.cards(catalog, cases)
+        for query, key in [
+            ("Which copy can the team trust?", "hosting"),
+            ("one row is absent from the pickup manifest", "pickups"),
+            ("two items came back but only one was credited on time", "returns"),
+            ("four calls and only three prices", "usage"), ("first scan after the order commits", "alerts"),
+            ("chart blank sensor receipt", "sensors"), ("carrier refused and refund reply lost", "reservations"),
+            ("frozen list", "replay"), ("clock after restart", "alerts"), ("minutes are we counting", "alerts"),
+            ("who can release an order", "access"), ("what if the reader skips an approval", "replay"),
+        ]:
+            with self.subTest(query=query):
+                self.assertEqual(inventory.match(items, query)[0]["id"], key)
+        self.assertFalse(inventory.match(items, "What can I do?"))
+        broad = {row["id"] for row in inventory.match(items, "lost reply")}
+        self.assertTrue({"credits", "reservations", "returns", "orders"} <= broad)
+        for item in items:
+            hits = inventory.match(items, "$" + item["skillName"])
+            expected = {row["id"] for row in items if row["skill"] == item["skill"]}
+            self.assertEqual({row["id"] for row in hits}, expected)
+
     def test_rendered_observations_use_the_selected_build(self):
         _, blocks, cases = library()
         recordings = sensor_runs()
